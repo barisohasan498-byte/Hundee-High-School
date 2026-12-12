@@ -222,9 +222,19 @@
     .reader-chapter p { margin: 0; color: #56625b; font-size: 13px; line-height: 1.65; }
     .reader-list { margin: 0; padding-left: 20px; color: #56625b; font-size: 13px; line-height: 1.8; }
     .paper-question { margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: white; }
+    .paper-question legend { max-width: 100%; padding: 0 4px; color: var(--ink); font-size: 14px; font-weight: 700; }
     .paper-question h4 { margin: 0 0 10px; color: var(--ink); font-size: 14px; }
-    .paper-options { margin: 0; padding-left: 22px; color: #56625b; font-size: 13px; line-height: 1.9; }
+    .paper-options { display: grid; gap: 7px; }
+    .paper-option { display: flex; align-items: flex-start; gap: 9px; border: 1px solid var(--line); border-radius: 7px; padding: 9px 11px; color: #56625b; cursor: pointer; font-size: 13px; }
+    .paper-option:has(input:checked) { border-color: #75b296; background: #edf7f2; }
+    .paper-option input { margin-top: 3px; accent-color: var(--green); }
+    .paper-submit-row { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
+    .paper-message { margin: 12px 0 0; color: #a33b35; font-size: 13px; font-weight: 700; }
+    .paper-result { margin-top: 24px; border-top: 2px solid var(--line); padding-top: 8px; }
+    .paper-score { border-radius: 10px; padding: 18px; background: var(--green-soft); color: var(--green); text-align: center; }
+    .paper-score strong { display: block; font-family: Georgia, serif; font-size: 30px; }
     .answer-key-item { margin: 10px 0; border-left: 3px solid #75b296; padding: 10px 13px; background: white; color: #56625b; font-size: 13px; line-height: 1.6; }
+    .answer-key-item.incorrect { border-left-color: #d58b7d; }
     .reader-footer { display: flex; justify-content: space-between; gap: 12px; padding: 14px 26px; border-top: 1px solid var(--line); background: white; }
     .reader-footer .button { min-height: 40px; }
     body.reader-open { overflow: hidden; }
@@ -541,38 +551,268 @@
       "11": ["Advanced concepts and models", "Multi-step applications", "Independent analysis and review"],
       "12": ["Concept consolidation", "Exam-style applications", "Revision, evaluation and next steps"]
     };
-    const examQuestions = [
-      [
-        ["Which sentence uses the present continuous tense?", ["He reads every day.","He is reading now.","He read yesterday.","He will read tomorrow."], 1, "“Is reading” uses be + the -ing form, which expresses an action happening now."],
-        ["Choose the correct synonym for “rapid”.", ["Slow","Quick","Quiet","Heavy"], 1, "“Rapid” means happening quickly; “quick” is its closest synonym."],
-        ["Choose the sentence with correct subject–verb agreement.", ["The list of items are long.","The list of items is long.","The list were long.","The list be long."], 1, "The subject is the singular noun “list,” so it takes “is.”"],
-        ["Which word is an adjective?", ["Beautiful","Run","Tomorrow","Because"], 0, "“Beautiful” describes a person, place, thing, or idea, so it is an adjective."],
-        ["Which punctuation mark completes a direct question?", ["Comma","Exclamation mark","Question mark","Full stop"], 2, "A direct question ends with a question mark."],
-        ["What is the plural of “child”?", ["Childs","Childes","Children","Childrens"], 2, "“Children” is the irregular plural form of “child.”"],
-        ["Choose the correctly spelled word.", ["Beutiful","Beautifull","Beautiful","Beatiful"], 2, "The standard spelling is “beautiful.”"],
-        ["Which sentence is in the passive voice?", ["Students read books.","Books are read by students.","Students are reading.","The book is interesting."], 1, "The subject “Books” receives the action; “are read” is passive voice."],
-        ["What does the prefix “un-” usually communicate?", ["Again","Opposite","Before","Very"], 1, "The prefix “un-” commonly gives a word a negative or opposite meaning."],
-        ["Choose the correct article: ___ earth moves around the sun.", ["A","An","The","No article"], 2, "Use “the” for the unique planet Earth in this sentence."]
-      ],
-      [
-        ["Choose the correct past tense: They ____ the museum yesterday.", ["visit","visited","visiting","have visit"], 1, "“Yesterday” signals a completed past action; the past form is “visited.”"],
-        ["Which word is closest in meaning to “assist”?", ["Help","Hide","Delay","Refuse"], 0, "“Assist” means to help or support someone."],
-        ["Choose the correct sentence.", ["Each student have a book.","Each student has a book.","Each students has a book.","Each student having a book."], 1, "“Each” is singular, so it takes the singular verb “has.”"],
-        ["What is the main purpose of a topic sentence?", ["Introduce the paragraph's main idea","List every detail","End the whole essay","Give a page number"], 0, "A topic sentence introduces the central idea developed in that paragraph."],
-        ["Which is a conjunction?", ["Although","Carefully","Blue","Quickly"], 0, "“Although” joins clauses and signals contrast."],
-        ["Choose the correct comparative form of “good”.", ["Gooder","More good","Better","Best"], 2, "The irregular comparative form of “good” is “better.”"],
-        ["What does “borrow” mean?", ["Give something temporarily","Take something temporarily and return it","Buy something","Lose something"], 1, "To borrow is to receive something temporarily with the intention of returning it."],
-        ["Select the correctly punctuated sentence.", ["Where are you going.","Where are you going?","Where are you going,","Where are you going!"], 1, "This is a direct question, so it ends with a question mark."],
-        ["Which word is a pronoun?", ["Teacher","They","Careful","Under"], 1, "“They” is a pronoun that can stand in for a noun phrase."],
-        ["Choose the correct article: She ate ___ apple.", ["a","an","the","no article"], 1, "“An” is used before a vowel sound; “apple” begins with one."]
-      ]
-    ].flat(1).map((item, index) => ({
-      number: index + 1,
-      question: item[0],
-      options: item[1],
-      answer: item[2],
-      explanation: item[3]
-    }));
+    function makeMcq(category, question, correct, distractors, explanation, seed) {
+      const answerIndex = (seed * 7 + category.length) % 4;
+      const options = distractors.slice();
+      options.splice(answerIndex, 0, correct);
+      return { category, question, options, answer: answerIndex, explanation };
+    }
+
+    const questionCategories = [
+      {
+        name: "Synonyms",
+        questions: [
+          ["abundant","plentiful",["scarce","empty","narrow"]],
+          ["accurate","exact",["careless","vague","late"]],
+          ["ancient","very old",["modern","brief","recent"]],
+          ["assist","help",["hinder","refuse","delay"]],
+          ["brave","courageous",["fearful","calm","quiet"]],
+          ["brief","short",["lengthy","distant","noisy"]],
+          ["calm","peaceful",["agitated","rough","busy"]],
+          ["cease","stop",["begin","continue","expand"]],
+          ["diligent","hardworking",["idle","careless","weak"]],
+          ["eager","keen",["reluctant","bored","tired"]],
+          ["fragile","delicate",["sturdy","heavy","rough"]],
+          ["generous","charitable",["selfish","stingy","cautious"]],
+          ["genuine","authentic",["false","copied","ordinary"]],
+          ["hostile","unfriendly",["kind","welcoming","peaceful"]],
+          ["immense","enormous",["tiny","average","narrow"]],
+          ["journey","trip",["obstacle","arrival","delay"]],
+          ["maintain","preserve",["destroy","neglect","replace"]],
+          ["observe","notice",["ignore","forget","conceal"]],
+          ["permit","allow",["forbid","remove","deny"]],
+          ["rapid","swift",["slow","steady","delayed"]]
+        ].map(([word, correct, wrong], i) => makeMcq("Synonyms", `Choose the closest meaning of “${word}”.`, correct, wrong, `“${word}” means “${correct}” in this context.`, i))
+      },
+      {
+        name: "Antonyms",
+        questions: [
+          ["accept","reject",["receive","admit","approve"]],
+          ["ancient","modern",["old","historic","former"]],
+          ["arrive","depart",["reach","enter","appear"]],
+          ["bright","dull",["shiny","clear","vivid"]],
+          ["complex","simple",["difficult","detailed","involved"]],
+          ["create","destroy",["build","design","invent"]],
+          [" expand","contract",["extend","increase","spread"]],
+          ["frequent","rare",["regular","common","usual"]],
+          ["generous","selfish",["kind","giving","helpful"]],
+          ["guilty","innocent",["responsible","ashamed","blamed"]],
+          ["include","exclude",["contain","involve","admit"]],
+          ["major","minor",["important","main","serious"]],
+          ["maximum","minimum",["highest","greatest","largest"]],
+          ["permanent","temporary",["lasting","fixed","enduring"]],
+          ["polite","rude",["courteous","civil","respectful"]],
+          ["private","public",["personal","secret","hidden"]],
+          ["strengthen","weaken",["reinforce","support","improve"]],
+          ["success","failure",["achievement","victory","progress"]],
+          ["visible","hidden",["clear","obvious","apparent"]],
+          ["voluntary","compulsory",["optional","willing","chosen"]]
+        ].map(([word, correct, wrong], i) => {
+          const cleanWord = word.trim();
+          return makeMcq("Antonyms", `Choose the opposite of “${cleanWord}”.`, correct, wrong, `“${correct}” is the opposite of “${cleanWord}”; the other choices have different meanings.`, i + 20);
+        })
+      },
+      {
+        name: "Prepositions",
+        questions: [
+          ["She is interested ___ biology.","in",["on","at","by"],"The usual collocation is “interested in” a subject."],
+          ["The students arrived ___ the station early.","at",["in","on","to"],"Use “arrive at” for a specific place such as a station."],
+          ["The meeting begins ___ 8 o’clock.","at",["in","on","for"],"Use “at” with a specific clock time."],
+          ["Our examination is ___ Monday.","on",["at","in","by"],"Use “on” with a day of the week."],
+          ["The library is closed ___ the evening.","in",["on","at","for"],"Use “in” with parts of the day, such as “in the evening.”"],
+          ["He apologized ___ being late.","for",["to","at","with"],"“Apologize for” introduces the action or reason."],
+          ["This book belongs ___ our teacher.","to",["for","with","at"],"The verb “belong” is followed by “to.”"],
+          ["She is good ___ solving puzzles.","at",["in","on","for"],"The standard phrase is “good at” an activity."],
+          ["They have lived here ___ 2020.","since",["for","during","from"],"Use “since” with the starting point of an action continuing to now."],
+          ["We waited ___ two hours.","for",["since","during","by"],"Use “for” with a duration of time."],
+          ["The bird flew ___ the river.","across",["between","beside","under"],"“Across” means from one side of the river to the other."],
+          ["Divide the sweets ___ the four children.","among",["between","beside","across"],"Use “among” when sharing with more than two people."],
+          ["The ball rolled ___ the table.","under",["above","through","between"],"“Under” means below the table."],
+          ["Please listen ___ the instructions.","to",["at","for","with"],"The verb “listen” takes the preposition “to.”"],
+          ["The teacher was pleased ___ our progress.","with",["at","to","by"],"“Pleased with” is the usual phrase for satisfaction about something."],
+          ["She depends ___ her family for support.","on",["at","to","from"],"The verb “depend” is followed by “on.”"],
+          ["He is afraid ___ dogs.","of",["from","with","by"],"The common expression is “afraid of” something."],
+          ["We travelled ___ Addis Ababa ___ Hawassa.","from / to",["between / at","by / into","in / from"],"Use “from” for the starting point and “to” for the destination."],
+          ["The keys are ___ the drawer.","inside",["across","above","between"],"“Inside” indicates that the keys are within the drawer."],
+          ["She congratulated him ___ his success.","on",["for","at","with"],"The standard collocation is “congratulate someone on” an achievement."]
+        ].map(([prompt, correct, wrong, explanation], i) => makeMcq("Prepositions", `Complete the sentence: ${prompt}`, correct, wrong, explanation, i + 40))
+      },
+      {
+        name: "Subject–verb agreement",
+        questions: [
+          ["The news ___ surprising.","is",["are","were","have been"],"“News” is an uncountable singular noun and takes “is.”"],
+          ["Neither the teacher nor the students ___ late.","are",["is","was","has been"],"With “neither … nor,” the verb agrees with the nearer subject, “students.”"],
+          ["Every student ___ a notebook.","has",["have","are having","were having"],"“Every student” is grammatically singular, so use “has.”"],
+          ["Mathematics ___ my favourite subject.","is",["are","were","have been"],"The subject name “Mathematics” is singular and takes “is.”"],
+          ["Several of the answers ___ correct.","are",["is","was","has been"],"“Several” is plural, so it takes “are.”"],
+          ["Each of these books ___ a glossary.","has",["have","are having","were having"],"“Each” is singular and takes “has.”"],
+          ["The team ___ practising after school.","is",["are","were","have"],"In standard usage here, the team is treated as one group: “is practising.”"],
+          ["Either of the routes ___ safe.","is",["are","were","have been"],"“Either” is singular, so it takes “is.”"],
+          ["The scissors ___ in the drawer.","are",["is","was","has been"],"“Scissors” is a plural-form noun and takes “are.”"],
+          ["A number of learners ___ joined the club.","have",["has","is","was"],"“A number of” means several and takes a plural verb: “have.”"],
+          ["The number of learners ___ increasing.","is",["are","have","were"],"The head noun is singular “number,” so use “is.”"],
+          ["One of my friends ___ in Adama.","lives",["live","are living","have lived"],"The subject is singular “one,” so the verb is “lives.”"],
+          ["Neither the boys nor their coach ___ arrived.","has",["have","are","were"],"The verb agrees with the nearer singular subject “coach.”"],
+          ["Neither the coach nor the boys ___ arrived.","have",["has","is","was"],"The verb agrees with the nearer plural subject “boys.”"],
+          ["Many a learner ___ hard before exams.","works",["work","are working","have worked"],"“Many a” is followed by a singular noun and singular verb."],
+          ["Those pairs of shoes ___ expensive.","are",["is","was","has been"],"The demonstrative subject “pairs” is plural, so use “are.”"],
+          ["Economics ___ taught this term.","is",["are","were","have"],"The academic subject “Economics” is singular in this sentence."],
+          ["The committee ___ submitted its report.","has",["have","are","were"],"The committee is treated as one body here, so use “has.”"],
+          ["Ten kilometres ___ a long distance to walk.","is",["are","were","have been"],"A distance considered as one amount takes a singular verb."],
+          ["A little water ___ in the bottle.","remains",["remain","are remaining","were remaining"],"“Water” is uncountable and singular, so use “remains.”"]
+        ].map(([prompt, correct, wrong, explanation], i) => makeMcq("Subject–verb agreement", `Choose the correct verb: ${prompt}`, correct, wrong, explanation, i + 60))
+      },
+      {
+        name: "Verb tenses",
+        questions: [
+          ["By the time we arrived, the bus ___.","had left",["leaves","has leave","was leave"],"The earlier of two past actions uses the past perfect: “had left.”"],
+          ["Listen! Someone ___ at the door.","is knocking",["knocks","knocked","has knock"],"“Listen!” signals an action happening now; use present continuous."],
+          ["She ___ her homework before she went outside.","had finished",["finishes","has finish","is finishing"],"The homework was completed before another past action, so use past perfect."],
+          ["They ___ to school every weekday.","walk",["are walk","walked now","has walked"],"A regular habit uses the simple present; plural “they” takes “walk.”"],
+          ["I ___ my aunt tomorrow afternoon.","am visiting",["visited yesterday","visit now","have visit"],"A planned future arrangement can use the present continuous."],
+          ["He ___ in this town since 2021.","has lived",["lives since","lived since","is live"],"An action continuing from a past starting point uses present perfect."],
+          ["While the children ___, it began to rain.","were playing",["play","have played","are play"],"An ongoing past action interrupted by another uses past continuous."],
+          ["Water ___ at 100°C at sea level.","boils",["is boiling yesterday","boiled every day","has boil"],"A general scientific fact uses the simple present."],
+          ["We ___ the new teacher last Monday.","met",["meet","have meet","are meeting yesterday"],"A completed action at a definite past time uses simple past."],
+          ["By next June, she ___ Grade 12.","will have completed",["completed","will completing","has complete"],"An action finished before a future time uses future perfect."],
+          ["The phone rang while I ___ dinner.","was cooking",["cook","am cooking","have cooked"],"Use past continuous for an action in progress when another past event occurred."],
+          ["He usually ___ tea, but today he is drinking coffee.","drinks",["drink","is drink","drank tomorrow"],"A repeated habit uses the simple present; “he” takes “drinks.”"],
+          ["The guests ___ before we reached the hall.","had arrived",["arrive","have arrive","are arriving"],"The guests' arrival happened before another past event; use past perfect."],
+          ["Look at those clouds! It ___.","is going to rain",["rained last week","rain every day","has raining"],"A prediction based on present evidence uses “be going to.”"],
+          ["I ___ this book twice already.","have read",["read tomorrow","am read","has reading"],"“Already” with an experience up to now commonly takes present perfect."],
+          ["When the bell rang, the students ___ quietly.","were studying",["study","are study","have studied tomorrow"],"The study action was in progress at a past moment; use past continuous."],
+          ["The train ___ at 6:30 every morning.","leaves",["leave now","left tomorrow","has leaving"],"A regular timetable is expressed with the simple present."],
+          ["She ___ for the exam all week.","has been preparing",["prepare yesterday","is prepare","have prepared tomorrow"],"An activity continuing over a period up to now uses present perfect continuous."],
+          ["If you heat ice, it ___.","melts",["melted yesterday","is melt","has melting"],"A general result of a condition uses the simple present in both clauses."],
+          ["At 9 p.m. tonight, we ___ the final match.","will be watching",["watched yesterday","watch now","have watch"],"An action in progress at a specific future time uses future continuous."]
+        ].map(([prompt, correct, wrong, explanation], i) => makeMcq("Verb tenses", `Choose the correct form: ${prompt}`, correct, wrong, explanation, i + 80))
+      },
+      {
+        name: "Plural forms",
+        questions: [
+          ["child","children",["childs","childes","childrens"]],
+          ["leaf","leaves",["leafs","leafes","leavs"]],
+          ["mouse","mice",["mouses","mousees","meese"]],
+          ["tooth","teeth",["tooths","toothes","teeths"]],
+          ["woman","women",["womans","womanes","womens"]],
+          ["city","cities",["citys","cityes","cityies"]],
+          ["knife","knives",["knifes","knifees","knivs"]],
+          ["hero","heroes",["heros","heroies","heroe"]],
+          ["foot","feet",["foots","footes","feets"]],
+          ["sheep","sheep",["sheeps","sheepes","sheepen"]],
+          ["tomato","tomatoes",["tomatos","tomatoies","tomatoe"]],
+          ["baby","babies",["babys","babyes","babyies"]],
+          ["person","people",["persons only","peoples","persones"]],
+          ["ox","oxen",["oxes","oxs","oxens"]],
+          ["half","halves",["halfs","halfes","halvs"]],
+          ["potato","potatoes",["potatos","potatoies","potatoe"]],
+          ["deer","deer",["deers","deeres","deeren"]],
+          ["wife","wives",["wifes","wifees","wifs"]],
+          ["class","classes",["class's","classeses","class"]],
+          ["analysis","analyses",["analysises","analysis","analysies"]]
+        ].map(([word, correct, wrong], i) => makeMcq("Plural forms", `What is the plural form of “${word}”?`, correct, wrong, `“${correct}” is the standard plural form of “${word}”; this word follows an irregular or spelling-change pattern.`, i + 100))
+      },
+      {
+        name: "Articles",
+        questions: [
+          ["She waited for ___ hour.","an",["a","the","no article"],"Use “an” because “hour” begins with a vowel sound."],
+          ["He studies at ___ university in the capital.","a",["an","the","no article"],"“University” begins with the consonant /y/ sound, so use “a.”"],
+          ["___ Nile is one of Africa’s major rivers.","The",["A","An","No article"],"The names of rivers are commonly used with “the.”"],
+          ["My sister wants to become ___ engineer.","an",["a","the","no article"],"“Engineer” begins with a vowel sound, so use “an.”"],
+          ["We had ___ breakfast before school.","no article",["a","an","the"],"Meals used in a general sense normally take no article."],
+          ["Please close ___ door near the window.","the",["a","an","no article"],"“The” identifies a particular door known from the context."],
+          ["I saw ___ elephant at the wildlife centre.","an",["a","the","no article"],"Use “an” before the vowel sound at the start of “elephant.”"],
+          ["She bought ___ useful dictionary.","a",["an","the","no article"],"“Useful” begins with the consonant /y/ sound, so use “a.”"],
+          ["___ sun gives Earth light and heat.","The",["A","An","No article"],"The unique star in our solar system takes the definite article “the.”"],
+          ["He hopes to study at ___ university abroad.","a",["an","the","no article"],"“University” begins with a /y/ consonant sound, so use “a.”"],
+          ["They adopted ___ honest approach to the problem.","an",["a","the","no article"],"The “h” in “honest” is silent; the word starts with a vowel sound."],
+          ["We visited ___ museum that opened last month.","the",["a","an","no article"],"The relative clause identifies a specific museum, so “the” is appropriate."],
+          ["She can play ___ piano very well.","the",["a","an","no article"],"Musical instruments are commonly used with “the” after “play.”"],
+          ["There is ___ orange in my lunch bag.","an",["a","the","no article"],"“Orange” begins with a vowel sound, so use “an.”"],
+          ["They travelled by ___ bus to the next town.","no article",["a","an","the"],"Transport with “by” generally takes no article: “by bus.”"],
+          ["He is ___ European student.","a",["an","the","no article"],"“European” begins with a /y/ consonant sound, so use “a.”"],
+          ["___ Addis Ababa is Ethiopia’s capital.","no article",["a","an","the"],"Most city names are used without an article."],
+          ["We need ___ information about the scholarship.","no article",["a","an","the"],"“Information” is uncountable here and used generally, so no article is needed."],
+          ["She found ___ answer to the final question.","the",["a","an","no article"],"“The” points to the specific answer to a particular question."],
+          ["He packed ___ uniform for the trip.","a",["an","the","no article"],"“Uniform” begins with a /y/ consonant sound, so use “a.”"]
+        ].map(([prompt, correct, wrong, explanation], i) => makeMcq("Articles", `Complete the sentence: ${prompt}`, correct, wrong, explanation, i + 120))
+      },
+      {
+        name: "Connectors",
+        questions: [
+          ["It was raining, ___ we continued the match.","but",["because","so that","unless"],"“But” joins two contrasting ideas."],
+          ["She studied carefully ___ she wanted to pass.","because",["although","unless","whereas"],"“Because” introduces the reason she studied."],
+          ["You will miss the bus ___ you leave now.","unless",["because","although","while"],"“Unless” means “if not”; leaving now prevents missing the bus."],
+          ["He is both intelligent ___ hardworking.","and",["but","or","nor"],"The paired conjunction is “both … and.”"],
+          ["We stayed indoors ___ the storm had passed.","until",["because of","despite","whereas"],"“Until” marks the time when the situation changed."],
+          ["___ she was tired, she finished her assignment.","Although",["Because","Therefore","Unless"],"“Although” introduces a contrast between being tired and finishing."],
+          ["The road was blocked; ___, we took another route.","therefore",["however","otherwise","meanwhile"],"“Therefore” introduces the result of the road being blocked."],
+          ["Hurry up, ___ you will be late.","or",["and","because","although"],"“Or” presents the consequence if the instruction is not followed."],
+          ["He practised every day ___ he could improve.","so that",["even though","unless","whereas"],"“So that” introduces the purpose of practising."],
+          ["I will call you ___ I reach home.","when",["unless","although","despite"],"“When” introduces the time of the call."],
+          ["She likes reading, ___ her brother prefers sports.","whereas",["because","therefore","unless"],"“Whereas” contrasts the preferences of two people."],
+          ["The team won ___ they worked together.","because",["although","unless","instead"],"“Because” introduces the reason for the team's success."],
+          ["You may choose tea ___ coffee.","or",["nor","but","although"],"“Or” links alternatives."],
+          ["He missed the lesson; ___, he asked a classmate for notes.","so",["although","unless","whereas"],"“So” introduces the action taken as a result."],
+          ["___ the task was difficult, the group completed it.","Although",["Because","Therefore","Unless"],"“Although” signals contrast between difficulty and completion."],
+          ["We can start the meeting ___ everyone is ready.","once",["despite","whereas","unless"],"“Once” means as soon as the condition is met."],
+          ["Take an umbrella ___ it rains later.","in case",["even though","so that","whereas"],"“In case” introduces a precaution for a possible event."],
+          ["She neither complained ___ gave up.","nor",["or","and","but"],"The paired conjunction is “neither … nor.”"],
+          ["The store was closed, ___ we returned the next day.","so",["although","unless","whereas"],"“So” links the closure to the resulting decision."],
+          ["He speaks slowly ___ everyone can understand him.","so that",["even though","unless","whereas"],"“So that” introduces the intended purpose."]
+        ].map(([prompt, correct, wrong, explanation], i) => makeMcq("Connectors", `Choose the best connector: ${prompt}`, correct, wrong, explanation, i + 140))
+      },
+      {
+        name: "Passive voice",
+        questions: [
+          ["The students clean the classroom.","The classroom is cleaned by the students.",["The classroom cleans the students.","The classroom was clean by students.","The students are cleaned by the classroom."],"Simple present passive uses am/is/are + past participle; the object becomes the subject."],
+          ["The chef prepared the meal.","The meal was prepared by the chef.",["The meal is prepare by the chef.","The chef was prepared by the meal.","The meal prepared the chef."],"Simple past passive uses was/were + past participle."],
+          ["They will announce the results tomorrow.","The results will be announced tomorrow.",["The results are announce tomorrow.","They will be announced the results.","The results were announcing tomorrow."],"Future passive uses will be + past participle."],
+          ["Someone has stolen my bicycle.","My bicycle has been stolen.",["My bicycle have stolen someone.","Someone has been stolen my bicycle.","My bicycle was stealing."],"Present perfect passive uses has/have been + past participle."],
+          ["The workers are repairing the bridge.","The bridge is being repaired by the workers.",["The bridge repairs the workers.","The bridge has repaired the workers.","The workers are being repaired by the bridge."],"Present continuous passive uses is/are being + past participle."],
+          ["People speak Afaan Oromo in this area.","Afaan Oromo is spoken in this area.",["Afaan Oromo speaks people in this area.","People are spoken by Afaan Oromo.","Afaan Oromo was speaking in this area."],"Simple present passive uses is/are + past participle; the general agent can be omitted."],
+          ["The teacher had checked the papers.","The papers had been checked by the teacher.",["The papers have checked the teacher.","The teacher had been checked by the papers.","The papers were checking."],"Past perfect passive uses had been + past participle."],
+          ["They are building a new library.","A new library is being built.",["A new library is building them.","They are being built a new library.","A new library has build."],"The present continuous passive is is/are being + past participle."],
+          ["The committee chose Hana as captain.","Hana was chosen as captain by the committee.",["Hana chose the committee as captain.","The committee was chosen by Hana as captain.","Hana is choose as captain."],"The object “Hana” becomes the subject; simple past passive is was + chosen."],
+          ["You must submit the form today.","The form must be submitted today.",["The form must submitted you today.","You must be submitted by the form.","The form is must submit today."],"Modal passive uses modal + be + past participle."],
+          ["The storm damaged several houses.","Several houses were damaged by the storm.",["Several houses damaged the storm.","The storm was damaged by houses.","Several houses are damage."],"Plural subject “houses” takes “were”; the past participle is “damaged.”"],
+          ["The school will publish the timetable.","The timetable will be published by the school.",["The timetable will publish the school.","The school will be published by the timetable.","The timetable is publish."],"Future passive is will be + past participle."],
+          ["The nurse is helping the patient.","The patient is being helped by the nurse.",["The patient helps the nurse.","The nurse is being helped by the patient.","The patient has help."],"Present continuous passive is is being + past participle."],
+          ["They have planted many trees.","Many trees have been planted.",["Many trees has planted them.","They have been planted many trees.","Many trees were planting."],"Present perfect passive uses have been + past participle for plural “trees.”"],
+          ["The police arrested the suspect.","The suspect was arrested by the police.",["The suspect arrested the police.","The police were arrested by the suspect.","The suspect is arrest."],"The object “suspect” becomes the subject and takes “was arrested.”"],
+          ["Students use computers in the laboratory.","Computers are used in the laboratory.",["Computers use students in the laboratory.","Students are used by computers.","Computers were using."],"Simple present passive uses are + past participle for plural “computers.”"],
+          ["The company sent her an invitation.","She was sent an invitation by the company.",["She sent the company an invitation.","An invitation sent her the company.","She is send an invitation."],"The indirect object “her” can become the passive subject: was sent."],
+          ["The mechanic is fixing our car.","Our car is being fixed by the mechanic.",["Our car fixes the mechanic.","The mechanic is being fixed by our car.","Our car has fixing."],"Present continuous passive uses is being + fixed."],
+          ["They had completed the road before June.","The road had been completed before June.",["The road completed them before June.","They had been completed the road.","The road has complete before June."],"Past perfect passive uses had been + past participle."],
+          ["We can solve this problem.","This problem can be solved by us.",["This problem can solve us.","We can be solved by this problem.","This problem can solved."],"Modal passive uses can be + past participle."]
+        ].map(([active, correct, wrong, explanation], i) => makeMcq("Passive voice", `Choose the correct passive form of: “${active}”`, correct, wrong, explanation, i + 160))
+      },
+      {
+        name: "Reported speech",
+        questions: [
+          ["Mimi said, “I am tired.”","Mimi said that she was tired.",["Mimi said that I am tired.","Mimi says she tired.","Mimi said that she is tire."],"In reported speech after a past reporting verb, “am” usually backshifts to “was,” and “I” changes to “she.”"],
+          ["Dawit said, “I have finished my work.”","Dawit said that he had finished his work.",["Dawit said that I have finished my work.","Dawit says he finished tomorrow.","Dawit said that he has finish work."],"Present perfect usually backshifts to past perfect; pronouns change to match the speaker."],
+          ["Sara said, “I will call you tomorrow.”","Sara said that she would call me the next day.",["Sara said that I will call you tomorrow.","Sara said she calls me yesterday.","Sara said that she would call you tomorrow."],"“Will” changes to “would,” “tomorrow” to “the next day,” and pronouns follow context."],
+          ["The teacher said, “The earth moves around the sun.”","The teacher said that the earth moves around the sun.",["The teacher said the earth moved yesterday.","The teacher says the sun moves around Earth.","The teacher said that earth move."],"A universal scientific fact can remain in the simple present in reported speech."],
+          ["He said, “I can swim.”","He said that he could swim.",["He said that I can swim.","He says he can swimming.","He said he will swim."],"“Can” normally backshifts to “could” after a past reporting verb."],
+          ["Aster said, “We are studying now.”","Aster said that they were studying then.",["Aster said that we study now.","Aster says they are studied.","Aster said they have studied then."],"Present continuous backshifts to past continuous; “now” changes to “then.”"],
+          ["The boy said, “I saw a bird yesterday.”","The boy said that he had seen a bird the day before.",["The boy said he sees a bird tomorrow.","The boy says I saw a bird yesterday.","The boy said he has saw a bird."],"Simple past commonly backshifts to past perfect; “yesterday” becomes “the day before.”"],
+          ["She said, “I may visit my aunt.”","She said that she might visit her aunt.",["She said that I may visit my aunt.","She says she will visits her aunt.","She said she must visited her aunt."],"“May” usually changes to “might” in reported speech."],
+          ["Bekele said, “I must leave early.”","Bekele said that he had to leave early.",["Bekele said I must leaves early.","Bekele says he leaving early.","Bekele said he has leave early."],"“Must” expressing obligation commonly changes to “had to.”"],
+          ["The coach said, “You should practise daily.”","The coach said that I should practise daily.",["The coach said you should practised daily.","The coach says I will practise daily.","The coach said that I should to practise."],"“Should” usually remains unchanged; the pronoun is adjusted for the listener."],
+          ["She said, “I was reading a novel.”","She said that she had been reading a novel.",["She said that I am reading a novel.","She says she reads a novel tomorrow.","She said she has read novel."],"Past continuous commonly backshifts to past perfect continuous."],
+          ["Abel said, “I have never eaten sushi.”","Abel said that he had never eaten sushi.",["Abel said that I never eat sushi.","Abel says he has never ate sushi.","Abel said he will never eat sushi."],"Present perfect changes to past perfect; “eaten” is the correct past participle."],
+          ["She said, “I live near the school.”","She said that she lived near the school.",["She said that I live near school.","She says she living near school.","She said she will live near school."],"Simple present commonly backshifts to simple past after a past reporting verb."],
+          ["They said, “We will help our neighbours.”","They said that they would help their neighbours.",["They said we will help our neighbours.","They says they helped tomorrow.","They said they can helps neighbours."],"“Will” becomes “would,” and “our” changes to “their.”"],
+          ["The student said, “I cannot solve this equation.”","The student said that he could not solve that equation.",["The student said I cannot solve this equation.","The student says he cannot solved it.","The student said he will not solve that."],"“Cannot” commonly becomes “could not”; “this” can change to “that.”"],
+          ["Hana said, “I bought these books.”","Hana said that she had bought those books.",["Hana said I buy these books.","Hana says she bought tomorrow.","Hana said she has buy those books."],"Simple past backshifts to past perfect; “these” changes to “those.”"],
+          ["He said, “I am going to travel next week.”","He said that he was going to travel the following week.",["He said I am travel next week.","He says he travels last week.","He said he will travelled the next week."],"“Am going to” backshifts to “was going to”; “next week” becomes “the following week.”"],
+          ["The guide said, “We have been walking for an hour.”","The guide said that they had been walking for an hour.",["The guide said we walk for an hour.","The guide says they have walk an hour.","The guide said they were walk an hour."],"Present perfect continuous changes to past perfect continuous."],
+          ["She said, “I would like some water.”","She said that she would like some water.",["She said I will liked water.","She says she would likes water.","She said she likes water yesterday."],"“Would” generally remains unchanged in reported speech."],
+          ["The teacher said, “You are making good progress.”","The teacher said that we were making good progress.",["The teacher said you are make progress.","The teacher says we made progress tomorrow.","The teacher said we have making progress."],"Present continuous backshifts to past continuous; the pronoun reflects the people addressed."]
+        ].map(([direct, correct, wrong, explanation], i) => makeMcq("Reported speech", `Choose the correct reported form of: ${direct}`, correct, wrong, explanation, i + 180))
+      }
+    ];
 
     const noteResources = [];
     for (let grade = 9; grade <= 12; grade++) {
@@ -611,6 +851,10 @@
       ["04", "English Entrance 2018", "Paper 4 — Practice set"],
       ["05", "English Entrance 2018", "Paper 5 — Practice set"]
     ];
+    const entrancePapers = exams.map((paper, paperIndex) => ({
+      title: `${paper[1]} — ${paper[2]}`,
+      questions: questionCategories.flatMap(category => category.questions.slice(paperIndex * 4, paperIndex * 4 + 4))
+    }));
     document.getElementById("examList").innerHTML = exams.map((e, index) =>
       `<article class="card exam-item"><div class="exam-number">${e[0]}</div><div><h3>${e[1]}</h3><p>${e[2]}</p></div><button class="small-button" type="button" data-paper="${index}">View Paper</button></article>`
     ).join("");
@@ -706,6 +950,7 @@
       readerTitle.textContent = title;
       readerSubtitle.textContent = subtitle;
       readerBody.innerHTML = content;
+      readerBody.scrollTop = 0;
       reader.hidden = false;
       reader.setAttribute("aria-hidden", "false");
       document.body.classList.add("reader-open");
@@ -739,22 +984,24 @@
     }
 
     function openPaper(paperIndex) {
-      const paper = exams[paperIndex];
-      const start = paperIndex * 2;
-      const selectedQuestions = Array.from({ length: 10 }, (_, index) => examQuestions[(start + index) % examQuestions.length]);
+      const paper = entrancePapers[paperIndex];
+      const selectedQuestions = paper.questions;
       const questionsHtml = selectedQuestions.map((question, index) =>
-        `<article class="paper-question"><h4>${index + 1}. ${question.question}</h4><ol class="paper-options" type="A">${question.options.map(option => `<li>${option}</li>`).join("")}</ol></article>`
-      ).join("");
-      const keyHtml = selectedQuestions.map((question, index) =>
-        `<div class="answer-key-item"><strong>${index + 1}. ${String.fromCharCode(65 + question.answer)} — ${question.options[question.answer]}.</strong> ${question.explanation}</div>`
+        `<fieldset class="paper-question"><legend>${index + 1}. ${question.question}</legend><div class="paper-options">${question.options.map((option, optionIndex) =>
+          `<label class="paper-option"><input type="radio" name="answer-${index}" value="${optionIndex}"><span><strong>${String.fromCharCode(65 + optionIndex)}.</strong> ${option}</span></label>`
+        ).join("")}</div></fieldset>`
       ).join("");
       openReader({
         kicker: "Practice paper • Not an official past paper",
-        title: `${paper[1]} — ${paper[2]}`,
-        subtitle: "10 multiple-choice questions • Answer key with explanations",
-        content: `<p class="reader-intro">Choose one answer for each question. The answer key and explanations are provided after the paper for self-review.</p>
-          <h3>Practice questions</h3>${questionsHtml}
-          <h3>Answer key and explanations</h3>${keyHtml}`
+        title: paper.title,
+        subtitle: "40 multiple-choice questions • Submit to see your score and explanations",
+        content: `<p class="reader-intro">Select one answer (A–D) for every question, then submit your paper. Your score is out of 40; the answer key and explanations appear after submission.</p>
+          <form id="paperForm" data-paper-index="${paperIndex}">
+            <h3>Practice questions</h3>${questionsHtml}
+            <div class="paper-submit-row"><button class="button button-primary" type="submit">Submit paper</button></div>
+            <p class="paper-message" id="paperMessage" role="status" hidden></p>
+          </form>
+          <div id="paperResults" aria-live="polite"></div>`
       });
     }
 
@@ -813,6 +1060,50 @@
       }
       const scrollButton = event.target.closest("[data-scroll]");
       if (scrollButton) document.getElementById(scrollButton.dataset.scroll).scrollIntoView({behavior:"smooth"});
+    });
+
+    document.addEventListener("submit", event => {
+      const form = event.target.closest("#paperForm");
+      if (!form) return;
+      event.preventDefault();
+
+      const questions = entrancePapers[Number(form.dataset.paperIndex)].questions;
+      const selectedAnswers = questions.map((_, index) =>
+        form.querySelector(`input[name="answer-${index}"]:checked`)
+      );
+      const unansweredIndex = selectedAnswers.findIndex(answer => !answer);
+      const message = form.querySelector("#paperMessage");
+      if (unansweredIndex !== -1) {
+        message.textContent = `Please answer all questions. Question ${unansweredIndex + 1} is unanswered.`;
+        message.hidden = false;
+        form.querySelector(`input[name="answer-${unansweredIndex}"]`).focus();
+        return;
+      }
+
+      const score = selectedAnswers.reduce((total, answer, index) =>
+        total + (Number(answer.value) === questions[index].answer ? 1 : 0), 0
+      );
+      const review = questions.map((question, index) => {
+        const selectedIndex = Number(selectedAnswers[index].value);
+        const isCorrect = selectedIndex === question.answer;
+        const correctLetter = String.fromCharCode(65 + question.answer);
+        const selectedLetter = String.fromCharCode(65 + selectedIndex);
+        return `<div class="answer-key-item ${isCorrect ? "" : "incorrect"}">
+          <strong>${index + 1}. ${isCorrect ? "Correct" : "Review"} — answer ${correctLetter}: ${question.options[question.answer]}</strong>
+          <p><strong>Your answer:</strong> ${selectedLetter}. ${question.options[selectedIndex]}</p>
+          <p><strong>Explanation:</strong> ${question.explanation}</p>
+        </div>`;
+      }).join("");
+
+      form.querySelectorAll("input").forEach(input => { input.disabled = true; });
+      form.querySelector("[type='submit']").disabled = true;
+      message.hidden = true;
+      document.getElementById("paperResults").innerHTML = `
+        <section class="paper-result">
+          <div class="paper-score"><span>Your total score</span><strong>${score} / 40</strong><span>${Math.round(score / 40 * 100)}% correct</span></div>
+          <h3>Answer review and explanations</h3>${review}
+        </section>`;
+      document.getElementById("paperResults").scrollIntoView({ block: "start", behavior: "smooth" });
     });
 
     document.addEventListener("keydown", event => {
