@@ -3,308 +3,401 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hundee High School - Study Notes, Entrance & Viidiyoo</title>
+  <meta name="theme-color" content="#153c32">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23153c32'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='58' fill='white' font-family='Georgia'%3EH%3C/text%3E%3C/svg%3E">
+  <title>Hundee High School | Barnoota fi Qophii Entrance</title>
   <style>
+    :root {
+      --green: #153c32;
+      --green-2: #1d5948;
+      --green-soft: #edf5f1;
+      --gold: #dfa94a;
+      --ink: #18251f;
+      --muted: #6d7872;
+      --line: #dde6e1;
+      --surface: #ffffff;
+      --background: #f6f8f7;
+    }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f0f4f8;
-      color: #222;
       margin: 0;
-      padding: 0;
+      background: var(--background);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      line-height: 1.5;
     }
-    header {
-      background-color: #0b6e4f;
-      color: white;
-      text-align: center;
-      padding: 28px 15px;
-    }
-    header h1 { margin: 0; font-size: 26px; }
-    header p { margin: 8px 0 0; font-size: 14px; opacity: 0.95; }
-    nav {
-      background-color: #084c37;
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      height: 34px;
       display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 10px;
+      align-items: center;
+      background: #102e26;
+      color: #dfeae5;
+      font-size: 12px;
+    }
+    .topbar .container { display: flex; justify-content: space-between; }
+    header {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 50;
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
     }
-    nav a {
-      color: white;
+    .navbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-right: auto;
       text-decoration: none;
-      padding: 7px 14px;
-      border-radius: 5px;
-      font-size: 14px;
-      font-weight: bold;
-      background-color: rgba(255,255,255,0.12);
     }
-    nav a:hover { background-color: #14966d; }
-    .container {
-      max-width: 820px;
-      margin: 20px auto;
-      padding: 0 15px;
-    }
-    .card {
-      background: white;
-      padding: 20px;
-      margin-bottom: 20px;
-      border-radius: 10px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-    }
-    h2 {
-      color: #0b6e4f;
-      margin-top: 0;
-      border-bottom: 2px solid #e6f2ee;
-      padding-bottom: 8px;
-    }
-    .grid {
+    .brand-mark {
+      width: 48px;
+      height: 48px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .box-item {
-      background: #f8fbfa;
-      border: 1px solid #d5e6e0;
-      padding: 14px;
-      border-radius: 8px;
-    }
-    .box-item h3 { margin: 0 0 6px; font-size: 16px; color: #084c37; }
-    .box-item p { margin: 0 0 10px; font-size: 13px; color: #444; }
-    .btn {
-      display: inline-block;
-      background-color: #0b6e4f;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
       color: white;
+      border: 3px solid #d6e3de;
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: 800;
+    }
+    .brand-copy strong { display: block; color: var(--green); font-family: Georgia, serif; font-size: 19px; line-height: 1.1; }
+    .brand-copy span { color: var(--muted); font-size: 11px; letter-spacing: .5px; text-transform: uppercase; }
+    nav { display: flex; align-items: center; gap: 5px; }
+    nav a {
+      padding: 10px 11px;
+      border-radius: 7px;
+      color: #46534d;
       text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 6px;
       font-size: 13px;
-      font-weight: bold;
+      font-weight: 700;
     }
-    .quiz-q {
-      background: #f9fbfb;
-      padding: 14px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      border-left: 4px solid #0b6e4f;
-    }
-    .quiz-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: white;
-      border: 1px solid #ccc;
-      padding: 9px 12px;
-      margin: 6px 0;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 14px;
-    }
-    .quiz-btn:hover { background: #eef7f4; }
-    .feedback {
-      font-weight: bold;
-      margin-top: 8px;
-      font-size: 14px;
-    }
-    .exp-box {
-      display: none;
-      margin-top: 8px;
-      padding: 10px;
-      background-color: #eef7f4;
-      border-radius: 6px;
-      font-size: 13.5px;
-      color: #1b4332;
-      border: 1px solid #b7e4c7;
-    }
-    .video-box {
+    nav a:hover, nav a.active { background: var(--green-soft); color: var(--green); }
+    .menu-button { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+    .hero {
+      min-height: 430px;
+      display: grid;
+      align-items: center;
       position: relative;
-      padding-bottom: 56.25%;
-      height: 0;
       overflow: hidden;
-      border-radius: 8px;
-      margin-top: 10px;
+      background:
+        linear-gradient(90deg, rgba(15,48,38,.96) 0%, rgba(21,60,50,.88) 55%, rgba(21,60,50,.30) 100%),
+        linear-gradient(135deg, #8da89d, #304f43);
+      color: white;
     }
-    .video-box iframe {
+    .hero:after {
+      content: "";
       position: absolute;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      border: 0;
+      right: -100px;
+      bottom: -190px;
+      width: 500px;
+      height: 500px;
+      border: 70px solid rgba(255,255,255,.055);
+      border-radius: 50%;
     }
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: #555;
-      font-size: 14px;
+    .hero-copy { position: relative; z-index: 2; max-width: 620px; padding: 64px 0; }
+    .eyebrow { margin: 0 0 14px; color: #efc978; font-size: 12px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
+    .hero h1 { max-width: 600px; margin: 0 0 18px; font-family: Georgia, serif; font-size: clamp(38px, 5vw, 58px); line-height: 1.05; letter-spacing: -.8px; }
+    .hero p { max-width: 550px; margin: 0 0 28px; color: #dbe7e2; font-size: 16px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .button {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 0 17px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .button-primary { background: var(--gold); color: #26342d; }
+    .button-primary:hover { background: #edbd68; }
+    .button-ghost { border-color: rgba(255,255,255,.38); color: white; }
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: min(740px, calc(100% - 40px));
+      margin: -42px auto 0;
+      position: relative;
+      z-index: 5;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 14px 35px rgba(31,55,45,.12);
+    }
+    .quick-stat { display: flex; align-items: center; gap: 14px; min-height: 84px; padding: 16px 24px; }
+    .quick-stat + .quick-stat { border-left: 1px solid var(--line); }
+    .stat-icon { width: 42px; height: 42px; display: grid; flex: none; place-items: center; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 19px; }
+    .quick-stat strong { display: block; color: var(--green); font-family: Georgia, serif; font-size: 20px; }
+    .quick-stat span { color: var(--muted); font-size: 12px; }
+    section { scroll-margin-top: 110px; padding: 70px 0 10px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 24px; }
+    .section-heading h2 { margin: 5px 0 0; color: var(--green); font-family: Georgia, serif; font-size: 30px; }
+    .section-heading p { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(32,50,41,.04);
+    }
+    .card-accent { height: 5px; background: var(--green); }
+    .card-body { padding: 20px; }
+    .card-kicker { color: var(--gold); font-size: 10px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; }
+    .card h3 { margin: 8px 0 8px; color: var(--green); font-family: Georgia, serif; font-size: 18px; }
+    .card p { min-height: 60px; margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+    .card-link { border: 0; padding: 0; background: transparent; color: var(--green-2); font-size: 12px; font-weight: 800; }
+    .exam-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .exam-item { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 14px; padding: 16px; }
+    .exam-number { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 9px; background: var(--green-soft); color: var(--green); font-family: Georgia, serif; font-size: 20px; font-weight: 800; }
+    .exam-item h3 { margin: 0 0 4px; font-size: 15px; }
+    .exam-item p { min-height: auto; margin: 0; }
+    .small-button { height: 36px; border: 1px solid #bfd0c8; border-radius: 7px; padding: 0 12px; background: white; color: var(--green); font-size: 12px; font-weight: 800; }
+    .filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .filter { height: 38px; border: 1px solid var(--line); border-radius: 7px; padding: 0 12px; background: white; color: #627068; font-size: 12px; font-weight: 800; }
+    .filter.active { border-color: #aec9bd; background: var(--green-soft); color: var(--green); }
+    .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .question-card { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: white; }
+    .question-card .subject { color: var(--gold); font-size: 10px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+    .question-card h3 { margin: 8px 0 14px; color: var(--ink); font-size: 15px; line-height: 1.55; }
+    .answer-list { display: grid; gap: 7px; }
+    .answer { min-height: 42px; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; background: #fff; color: #4d5953; text-align: left; font-size: 12px; }
+    .answer.correct { border-color: #75b296; background: #edf7f2; color: #2d7257; }
+    .answer.wrong { border-color: #dda1a1; background: #fff4f4; color: #9c4545; }
+    .answer:disabled { cursor: default; }
+    .explanation { display: none; margin-top: 12px; border-left: 3px solid var(--gold); padding: 10px 12px; background: #faf8f2; color: #5d625e; font-size: 12px; line-height: 1.55; }
+    .explanation.show { display: block; }
+    .video-section { padding-bottom: 70px; }
+    .video-card { display: grid; grid-template-columns: 1.35fr .65fr; overflow: hidden; min-height: 330px; }
+    .video-placeholder {
+      min-height: 330px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #23483d, #102b22);
+      color: white;
+    }
+    .play-button { width: 68px; height: 68px; border: 0; border-radius: 50%; background: var(--gold); color: white; font-size: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.22); }
+    .video-copy { display: flex; flex-direction: column; justify-content: center; padding: 30px; }
+    .video-copy h3 { margin: 7px 0 10px; color: var(--green); font-family: Georgia, serif; }
+    .video-copy p { color: var(--muted); font-size: 13px; }
+    footer { background: #102e26; color: #d8e4df; }
+    .footer-inner { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; }
+    .footer-brand { font-family: Georgia, serif; font-size: 16px; font-weight: 800; }
+    .mobile-menu { display: none; }
+    @media (max-width: 900px) {
+      .navbar { gap: 12px; }
+      nav a { padding-inline: 8px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .exam-list { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .topbar { display: none; }
+      .container { width: min(100% - 28px, 1120px); }
+      .navbar { min-height: 68px; }
+      .brand-copy strong { font-size: 16px; }
+      .brand-mark { width: 42px; height: 42px; }
+      .menu-button { display: grid; place-items: center; }
+      nav {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 14px;
+        right: 14px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: white;
+        box-shadow: 0 16px 35px rgba(30,45,38,.14);
+      }
+      nav.open { display: grid; }
+      nav a { display: block; padding: 12px; }
+      .hero { min-height: 390px; }
+      .hero-copy { padding: 50px 0; }
+      .hero h1 { font-size: 38px; }
+      .quick-stats { grid-template-columns: 1fr; width: calc(100% - 28px); }
+      .quick-stat { min-height: 76px; }
+      .quick-stat + .quick-stat { border-left: 0; border-top: 1px solid var(--line); }
+      section { padding-top: 54px; }
+      .section-heading { align-items: start; }
+      .section-heading p { display: none; }
+      .cards, .practice-grid { grid-template-columns: 1fr; }
+      .exam-item { grid-template-columns: 48px 1fr; }
+      .exam-item .small-button { grid-column: 2; justify-self: start; }
+      .video-card { grid-template-columns: 1fr; }
+      .footer-inner { padding: 20px 0; flex-direction: column; align-items: flex-start; justify-content: center; }
     }
   </style>
 </head>
 <body>
-
+  <div class="topbar">
+    <div class="container"><span>Hundee High School</span><span>Barnoota • Sirna • Hojii</span></div>
+  </div>
   <header>
-    <h1>Hundee High School</h1>
-    <p>Wiirtuu Study Notes, Practice Questions, Viidiyoo Barnootaa fi Qormaata Entrance</p>
+    <div class="container navbar">
+      <a class="brand" href="#" aria-label="Hundee High School home">
+        <span class="brand-mark">H</span>
+        <span class="brand-copy"><strong>Hundee High School</strong><span>Education & Excellence</span></span>
+      </a>
+      <nav id="mainNav" aria-label="Main navigation">
+        <a class="active" href="#home">Home</a>
+        <a href="#entrance">Entrance</a>
+        <a href="#notes">Study Notes</a>
+        <a href="#practice">Practice</a>
+        <a href="#videos">Videos</a>
+      </nav>
+      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+    </div>
   </header>
 
-  <nav>
-    <a href="#entrance">🎓 Entrance Exams</a>
-    <a href="#notes">📚 Study Notes</a>
-    <a href="#practice">✍️ Practice Questions</a>
-    <a href="#videos">🎥 Viidiyoowwan</a>
-  </nav>
-
-  <div class="container">
-
-    <!-- 1. QORMAATA ENGLISH ENTRANCE 2018 E.C. (LINKIIWWAN 5) -->
-    <div class="card" id="entrance">
-      <h2>🎓 English Entrance Exam 2018 E.C. (PDFs)</h2>
-      <p>Waraqaa qormaataa fi deebii isaa (Version adda addaa) banaa ykn buufadhaa:</p>
-      <div class="grid">
-        <div class="box-item">
-          <h3>1. English 2018 (Paper 1 - V3)</h3>
-          <p>Grade 12 English 2018 E.C. Entrance Question Paper.</p>
-          <a href="https://google.com" target="_blank" class="btn">PDF Bani</a>
-        </div>
-        <div class="box-item">
-          <h3>2. English 2018 (Paper 2)</h3>
-          <p>Grade 12 English 2018 E.C. Entrance Paper / Key.</p>
-          <a href="https://google.com" target="_blank" class="btn">PDF Bani</a>
-        </div>
-        <div class="box-item">
-          <h3>3. English 2018 (Paper 3)</h3>
-          <p>Grade 12 English 2018 E.C. Entrance Paper / Key.</p>
-          <a href="https://google.com" target="_blank" class="btn">PDF Bani</a>
-        </div>
-        <div class="box-item">
-          <h3>4. English 2018 (Paper 4)</h3>
-          <p>Grade 12 English 2018 E.C. Entrance Paper / Key.</p>
-          <a href="https://google.com" target="_blank" class="btn">PDF Bani</a>
-        </div>
-        <div class="box-item">
-          <h3>5. English 2018 (Paper 5)</h3>
-          <p>Grade 12 English 2018 E.C. Entrance Paper / Key.</p>
-          <a href="https://google.com" target="_blank" class="btn">PDF Bani</a>
+  <main id="home">
+    <section class="hero" style="padding:0">
+      <div class="container">
+        <div class="hero-copy">
+          <p class="eyebrow">Hundee High School</p>
+          <h1>Barnoota gaarii, qophii fi turee karaa.</h1>
+          <p>Kitaabota, gaaffilee shaakala, fi qormaata entrance waliin garee isaanii irratti qajeelamee hojjedhu.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#practice">Practice Quizzes</a>
+            <a class="button button-ghost" href="#entrance">Entrance Papers</a>
+          </div>
         </div>
       </div>
+    </section>
+
+    <div class="quick-stats" aria-label="Learning overview">
+      <div class="quick-stat"><span class="stat-icon">📚</span><div><strong>Grade 9–12</strong><span>Study resources</span></div></div>
+      <div class="quick-stat"><span class="stat-icon">✍️</span><div><strong>Practice</strong><span>Questions with answers</span></div></div>
+      <div class="quick-stat"><span class="stat-icon">🎓</span><div><strong>Entrance</strong><span>Exam preparation</span></div></div>
     </div>
 
-    <!-- 2. STUDY NOTES GOSA BARNOOTAA HUNDAAF -->
-    <div class="card" id="notes">
-      <h2>📚 Study Notes (Kutaa 9ffaa - 12ffaa)</h2>
-      <div class="grid">
-        <div class="box-item">
-          <h3>Biology & Chemistry</h3>
-          <p>Notes gabaabaa kutaa 9-12 sirna barnootaa haaraa.</p>
-          <a href="#practice" class="btn">Shaakala Ilaali</a>
-        </div>
-        <div class="box-item">
-          <h3>Mathematics & Physics</h3>
-          <p>Foormulaawwan fi fakkeenyawwan furmaata waliin.</p>
-          <a href="#practice" class="btn">Shaakala Ilaali</a>
-        </div>
-        <div class="box-item">
-          <h3>English & Aptitude</h3>
-          <p>Grammar, Vocabulary, fi Analogy qormaataaf qopheessu.</p>
-          <a href="#entrance" class="btn">Qormaata Ilaali</a>
+    <section id="entrance">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow" style="margin:0 0 5px">Exam Preparation</p><h2>Entrance Resources</h2></div><p>2018 E.C. entrance papers</p></div>
+        <div class="exam-list" id="examList"></div>
+      </div>
+    </section>
+
+    <section id="notes">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow" style="margin:0 0 5px">Learn</p><h2>Study Notes</h2></div><p>Grades 9–12 learning materials</p></div>
+        <div class="cards">
+          <article class="card"><div class="card-accent"></div><div class="card-body"><span class="card-kicker">Natural Science</span><h3>Biology & Chemistry</h3><p>Seelii, saayinsii, keemikaalaa fi formulaawwan barnootaa sirrii.</p><button class="card-link" data-scroll="practice">Open practice →</button></div></article>
+          <article class="card"><div class="card-accent" style="background:#d9a44c"></div><div class="card-body"><span class="card-kicker">Mathematics</span><h3>Mathematics & Physics</h3><p>Foormulaa, qabiyyee fi fakkeenyawwan furmaata waliin.</p><button class="card-link" data-scroll="practice">Open practice →</button></div></article>
+          <article class="card"><div class="card-accent" style="background:#6b927f"></div><div class="card-body"><span class="card-kicker">Languages</span><h3>English & Aptitude</h3><p>Grammar, vocabulary, communication, fi aptitude entrance.</p><button class="card-link" data-scroll="practice">Open practice →</button></div></article>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- 3. PRACTICE QUESTIONS (IBSA DEEBII WALIIN) -->
-    <div class="card" id="practice">
-      <h2>✍️ Practice Questions (Ibsa Deebii Waliin)</h2>
-      <p>Deebii sirrii tuquun maaliif sirrii akka ta'e ibsa isaa dubbisi:</p>
-
-      <!-- Gaaffii 1: English 2018 Communication -->
-      <div class="quiz-q">
-        <p><strong>1. [English 2018 E.C. - Communication]</strong><br>
-        <strong>Student A:</strong> Did you do the math homework? It was so difficult.<br>
-        <strong>Student B:</strong> Yeah, I spent two hours on it. I think I got most of it right.<br>
-        <strong>Student A:</strong> ____________? I'm stuck on number 5.<br>
-        <strong>Student B:</strong> Sure, but don't just copy. Try to understand it.</p>
-        <button class="quiz-btn" onclick="checkAns(this, false)">A) Do you want to work together next time</button>
-        <button class="quiz-btn" onclick="checkAns(this, false)">B) Was it harder than last week's</button>
-        <button class="quiz-btn" onclick="checkAns(this, false)">C) Can you help me study</button>
-        <button class="quiz-btn" onclick="checkAns(this, true)">D) Can I see your answers</button>
-        <div class="feedback"></div>
-        <div class="exp-box">
-          <strong>💡 Ibsa (Explanation):</strong> Deebiin sirriin <b>D (Can I see your answers)</b> dha. Sababni isaa Student B deebii isaa keessatti <i>"don't just copy"</i> (hin garagalchin) waan jedheef, gaaffiin Student A deebii hojjetame ilaaluu gaafachuu agarsiisa.
+    <section id="practice">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow" style="margin:0 0 5px">Test Yourself</p><h2>Practice Questions</h2></div><p>Deebii fi ibsa deemaa</p></div>
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="All">All Subjects</button>
+          <button class="filter" data-filter="English">English</button>
+          <button class="filter" data-filter="Science">Science</button>
+          <button class="filter" data-filter="Mathematics">Mathematics</button>
         </div>
+        <div class="practice-grid" id="practiceGrid"></div>
       </div>
+    </section>
 
-      <!-- Gaaffii 2: English 2018 Grammar -->
-      <div class="quiz-q">
-        <p><strong>2. [English 2018 E.C. - Grammar]</strong><br>
-        Unless you give a national service for a period of time, you ____________ get a social security fund.</p>
-        <button class="quiz-btn" onclick="checkAns(this, false)">A) can</button>
-        <button class="quiz-btn" onclick="checkAns(this, true)">B) can't</button>
-        <button class="quiz-btn" onclick="checkAns(this, false)">C) mustn't</button>
-        <button class="quiz-btn" onclick="checkAns(this, false)">D) would</button>
-        <div class="feedback"></div>
-        <div class="exp-box">
-          <strong>💡 Ibsa (Explanation):</strong> Deebiin sirriin <b>B (can't)</b> dha. Jechi <i>"Unless"</i> (yoo ... malee) hiika hiikkataa (negative condition) waan qabuuf, tajaajila biyyaalessaa yoo hin kennine fandii hawaasummaa argachuu <b>hin dandeessu (can't)</b> jechuu dha.
-        </div>
+    <section id="videos" class="video-section">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow" style="margin:0 0 5px">Watch & Learn</p><h2>Video Lessons</h2></div><p>Qajeelfama barnootaa</p></div>
+        <article class="card video-card">
+          <div class="video-placeholder"><button class="play-button" id="playLesson" aria-label="Play lesson">▶</button></div>
+          <div class="video-copy"><span class="card-kicker">Featured lesson</span><h3>Entrance English Guide</h3><p>Communication, grammar, vocabulary, and reading comprehension guide for Grade 12 entrance preparation.</p><button class="small-button" id="openYoutube">Open YouTube</button></div>
+        </article>
       </div>
-
-      <!-- Gaaffii 3: Biology -->
-      <div class="quiz-q">
-        <p><strong>3. [Biology] Which organelle is known as the powerhouse of the cell?</strong></p>
-        <button class="quiz-btn" onclick="checkAns(this, false)">A) Ribosome</button>
-        <button class="quiz-btn" onclick="checkAns(this, true)">B) Mitochondria</button>
-        <button class="quiz-btn" onclick="checkAns(this, false)">C) Nucleus</button>
-        <div class="feedback"></div>
-        <div class="exp-box">
-          <strong>💡 Ibsa (Explanation):</strong> Deebiin sirriin <b>B (Mitochondria)</b> dha. Sababni isaa Mitochondria'n anniisaa seeliif barbaachisu (ATP) bifa cellular respiration tiin waan oomishuufi.
-        </div>
-      </div>
-
-      <!-- Gaaffii 4: Mathematics -->
-      <div class="quiz-q">
-        <p><strong>4. [Mathematics] If f(x) = 2x + 3, what is f(4)?</strong></p>
-        <button class="quiz-btn" onclick="checkAns(this, false)">A) 8</button>
-        <button class="quiz-btn" onclick="checkAns(this, false)">B) 10</button>
-        <button class="quiz-btn" onclick="checkAns(this, true)">C) 11</button>
-        <div class="feedback"></div>
-        <div class="exp-box">
-          <strong>💡 Ibsa (Explanation):</strong> Deebiin sirriin <b>C (11)</b> dha. Bakka <i>x</i> lakkoofsa 4 yoo galchinu: f(4) = 2(4) + 3 = 8 + 3 = 11 ta'a.
-        </div>
-      </div>
-
-    </div>
-
-    <!-- 4. VIIDIYOOWWAN Ibsa Qormaataa -->
-    <div class="card" id="videos">
-      <h2>🎥 Viidiyoo Ibsa Qormaata English 2018 E.C.</h2>
-      <p>Qajeelfama Grammar fi Communication qormaata English 2018 E.C. kallattiin hordofaa:</p>
-      <div class="video-box">
-        <iframe src="https://youtube.com" allowfullscreen></iframe>
-      </div>
-    </div>
-
-  </div>
+    </section>
+  </main>
 
   <footer>
-    <p>&copy; 2026 Hundee High School. Mirgi Qopheessaa Seeraan Kan Eegame Dha.</p>
+    <div class="container footer-inner"><span class="footer-brand">Hundee High School</span><span>&copy; <span id="year"></span> Hundee High School. All rights reserved.</span></div>
   </footer>
 
   <script>
-    function checkAns(btn, isCorrect) {
-      const parent = btn.parentElement;
-      const feedback = parent.querySelector('.feedback');
-      const expBox = parent.querySelector('.exp-box');
+    const exams = [
+      ["01", "English Entrance 2018", "Paper 1 — Version 3"],
+      ["02", "English Entrance 2018", "Paper 2 — Practice set"],
+      ["03", "English Entrance 2018", "Paper 3 — Practice set"],
+      ["04", "English Entrance 2018", "Paper 4 — Practice set"],
+      ["05", "English Entrance 2018", "Paper 5 — Practice set"]
+    ];
+    document.getElementById("examList").innerHTML = exams.map(e =>
+      `<article class="card exam-item"><div class="exam-number">${e[0]}</div><div><h3>${e[1]}</h3><p>${e[2]}</p></div><button class="small-button" data-notice="${e[1]} — ${e[2]}">View Paper</button></article>`
+    ).join("");
 
-      if (isCorrect) {
-        feedback.textContent = "✅ Sirrii dha! Baay'ee gaarii.";
-        feedback.style.color = "#0b6e4f";
-      } else {
-        feedback.textContent = "❌ Dogoggora! Deebii sirrii fi ibsa isaa gadii ilaali.";
-        feedback.style.color = "#c0392b";
-      }
-      expBox.style.display = "block";
+    const questions = [
+      {subject:"English", q:"Unless you complete national service, you ____ get a social security fund.", answers:["can","can't","mustn't","would"], correct:1, explanation:"“Unless” introduces a negative condition. If national service is not completed, a person cannot receive the fund."},
+      {subject:"Science", q:"Which organelle is known as the powerhouse of the cell?", answers:["Ribosome","Mitochondria","Nucleus","Vacuole"], correct:1, explanation:"Mitochondria produce ATP, the usable energy required for cellular activities."},
+      {subject:"Mathematics", q:"If f(x) = 2x + 3, what is f(4)?", answers:["8","10","11","14"], correct:2, explanation:"Substitute x = 4: f(4) = 2(4) + 3 = 8 + 3 = 11."},
+      {subject:"English", q:"Choose the sentence with correct subject–verb agreement.", answers:["The list of items are long.","The list of items is long.","The list were long.","The list be long."], correct:1, explanation:"The singular subject “list” takes the singular verb “is,” even though “items” is plural."}
+    ];
+
+    function renderQuestions(filter = "All") {
+      const filtered = filter === "All" ? questions : questions.filter(q => q.subject === filter);
+      document.getElementById("practiceGrid").innerHTML = filtered.map((q, cardIndex) => `
+        <article class="question-card">
+          <span class="subject">${q.subject}</span>
+          <h3>${q.q}</h3>
+          <div class="answer-list">${q.answers.map((answer, i) => `<button class="answer" data-card="${cardIndex}" data-answer="${i}" data-correct="${q.correct}">${String.fromCharCode(65+i)}) ${answer}</button>`).join("")}</div>
+          <div class="explanation">${q.explanation}</div>
+        </article>`).join("");
     }
-  </script>
+    renderQuestions();
 
+    document.addEventListener("click", event => {
+      const navLink = event.target.closest("nav a");
+      if (navLink) {
+        document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+        navLink.classList.add("active");
+        document.getElementById("mainNav").classList.remove("open");
+      }
+      const filter = event.target.closest("[data-filter]");
+      if (filter) {
+        document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+        filter.classList.add("active");
+        renderQuestions(filter.dataset.filter);
+      }
+      const answer = event.target.closest("[data-answer]");
+      if (answer) {
+        const card = answer.closest(".question-card");
+        if (card.querySelector(".answer.correct, .answer.wrong")) return;
+        const selected = Number(answer.dataset.answer);
+        const correct = Number(answer.dataset.correct);
+        card.querySelectorAll(".answer").forEach((button, i) => {
+          button.disabled = true;
+          if (i === correct) button.classList.add("correct");
+        });
+        if (selected !== correct) answer.classList.add("wrong");
+        card.querySelector(".explanation").classList.add("show");
+      }
+      const scrollButton = event.target.closest("[data-scroll]");
+      if (scrollButton) document.getElementById(scrollButton.dataset.scroll).scrollIntoView({behavior:"smooth"});
+      const notice = event.target.closest("[data-notice]");
+      if (notice) alert(`${notice.dataset.notice}\n\nThe official PDF link can be added here once the source file is available.`);
+    });
+
+    document.getElementById("menuButton").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("open"));
+    document.getElementById("openYoutube").addEventListener("click", () => window.open("https://www.youtube.com/results?search_query=Ethiopia+Grade+12+English+entrance+exam", "_blank", "noopener"));
+    document.getElementById("playLesson").addEventListener("click", () => window.open("https://www.youtube.com/results?search_query=Ethiopia+Grade+12+English+entrance+exam", "_blank", "noopener"));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
