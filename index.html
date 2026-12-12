@@ -205,6 +205,29 @@
     .teacher-avatar { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--green-soft); color: var(--green); font-family: Georgia, serif; font-weight: 800; }
     .teacher-card h3 { margin: 0 0 3px; font-size: 15px; }
     .teacher-card p { min-height: auto; margin: 0; font-size: 12px; }
+    .resource-card { cursor: pointer; transition: transform .16s, box-shadow .16s; }
+    .resource-card:hover, .resource-card:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(32,50,41,.12); outline: 2px solid #9bb9ab; outline-offset: 2px; }
+    .reader[hidden] { display: none; }
+    .reader { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(13,31,24,.68); }
+    .reader-panel { width: min(900px, 100%); max-height: min(90vh, 960px); display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: var(--background); box-shadow: 0 24px 80px rgba(0,0,0,.3); }
+    .reader-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 26px; border-bottom: 1px solid var(--line); background: white; }
+    .reader-header h2 { margin: 3px 0 0; color: var(--green); font-family: Georgia, serif; font-size: 25px; }
+    .reader-header p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .reader-close { width: 40px; height: 40px; flex: none; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--green); font-size: 21px; }
+    .reader-body { overflow: auto; padding: 24px 26px 30px; }
+    .reader-intro { margin: 0 0 18px; border-left: 3px solid var(--gold); padding: 12px 15px; background: #fff; color: #536159; font-size: 13px; }
+    .reader-body h3 { margin: 24px 0 12px; color: var(--green); font-family: Georgia, serif; font-size: 19px; }
+    .reader-chapter { margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: white; }
+    .reader-chapter h4 { margin: 0 0 7px; color: var(--green); font-size: 15px; }
+    .reader-chapter p { margin: 0; color: #56625b; font-size: 13px; line-height: 1.65; }
+    .reader-list { margin: 0; padding-left: 20px; color: #56625b; font-size: 13px; line-height: 1.8; }
+    .paper-question { margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: white; }
+    .paper-question h4 { margin: 0 0 10px; color: var(--ink); font-size: 14px; }
+    .paper-options { margin: 0; padding-left: 22px; color: #56625b; font-size: 13px; line-height: 1.9; }
+    .answer-key-item { margin: 10px 0; border-left: 3px solid #75b296; padding: 10px 13px; background: white; color: #56625b; font-size: 13px; line-height: 1.6; }
+    .reader-footer { display: flex; justify-content: space-between; gap: 12px; padding: 14px 26px; border-top: 1px solid var(--line); background: white; }
+    .reader-footer .button { min-height: 40px; }
+    body.reader-open { overflow: hidden; }
     footer { background: #102e26; color: #d8e4df; }
     .footer-inner { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; }
     .footer-brand { font-family: Georgia, serif; font-size: 16px; font-weight: 800; }
@@ -250,6 +273,10 @@
       .exam-item { grid-template-columns: 48px 1fr; }
       .exam-item .small-button { grid-column: 2; justify-self: start; }
       .video-card { grid-template-columns: 1fr; }
+      .reader { padding: 8px; }
+      .reader-panel { max-height: 96vh; }
+      .reader-header, .reader-body { padding-inline: 16px; }
+      .reader-footer { padding-inline: 16px; }
       .footer-inner { padding: 20px 0; flex-direction: column; align-items: flex-start; justify-content: center; }
     }
   </style>
@@ -361,6 +388,20 @@
     <div class="container footer-inner"><span class="footer-brand">Hundee High School</span><span>&copy; <span id="year"></span> Hundee High School. All rights reserved.</span></div>
   </footer>
 
+  <div class="reader" id="reader" hidden aria-hidden="true">
+    <section class="reader-panel" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+      <div class="reader-header">
+        <div><span class="card-kicker" id="readerKicker">Study resource</span><h2 id="readerTitle"></h2><p id="readerSubtitle"></p></div>
+        <button class="reader-close" type="button" data-reader-close aria-label="Close reading view">×</button>
+      </div>
+      <div class="reader-body" id="readerBody"></div>
+      <div class="reader-footer">
+        <button class="small-button" type="button" data-reader-close>← Back to resources</button>
+        <button class="button button-primary" type="button" data-reader-close>Close</button>
+      </div>
+    </section>
+  </div>
+
   <script>
     const subjects = [
       ["Mathematics", "Numbers, algebra, geometry, statistics and mathematical reasoning."],
@@ -376,6 +417,162 @@
       ["Career Guidance", "Personal planning, career choice, study skills and employability."],
       ["Physical Education", "Fitness, team skills, health, movement and safe physical activity."]
     ];
+
+    const gradeFocus = {
+      "9": "Build foundational knowledge, subject vocabulary, observation, and core problem-solving skills.",
+      "10": "Connect core concepts, interpret evidence, and apply methods to familiar problems.",
+      "11": "Develop deeper subject understanding, independent analysis, and multi-step applications.",
+      "12": "Consolidate concepts, practise exam reasoning, and communicate answers precisely."
+    };
+    const noteOutlines = {
+      "Mathematics": {
+        chapters: [
+          ["Number and algebra", "Represent numbers and quantities, simplify expressions, solve equations, and check solutions by substitution."],
+          ["Functions and relationships", "Use tables, graphs, and rules to describe how one quantity changes with another; identify domain, range, and rate of change."],
+          ["Geometry, measurement and data", "Apply angle, shape, area, and volume properties; collect data and summarize it with suitable measures and graphs."]
+        ],
+        terms: ["Variable: a symbol for an unknown or changing quantity.", "Function: a rule assigning each allowed input exactly one output.", "Mean = sum of values ÷ number of values.", "Rectangle area = length × width; triangle area = ½ × base × height."],
+        takeaways: ["Show each step and keep units with measurements.", "Check algebraic answers in the original equation.", "Choose a graph or table when it makes a relationship clearer."]
+      },
+      "English": {
+        chapters: [
+          ["Reading comprehension", "Identify a text's main idea, supporting details, purpose, tone, and meaning of unfamiliar words from context."],
+          ["Grammar and usage", "Use tense consistently, match subjects and verbs, form clauses, and choose articles, pronouns, and prepositions carefully."],
+          ["Writing and communication", "Plan a clear paragraph with a topic sentence, evidence, and conclusion; revise for organization, audience, and accuracy."]
+        ],
+        terms: ["Main idea: the central point a passage communicates.", "Clause: a group of words containing a subject and a verb.", "Active voice: the subject performs the action; passive voice: the subject receives it.", "A paragraph develops one central idea with relevant supporting details."],
+        takeaways: ["Use evidence from the passage rather than assumptions.", "Review agreement, punctuation, and verb tense.", "Organize writing before drafting and proofread the final version."]
+      },
+      "Biology": {
+        chapters: [
+          ["Cells and organization", "Compare cell structures and explain how specialized cells form tissues, organs, and systems."],
+          ["Life processes and inheritance", "Relate nutrition, respiration, transport, and reproduction to organism survival; describe how inherited information is passed on."],
+          ["Ecology and environment", "Trace energy through food chains, explain interactions among organisms, and evaluate human effects on ecosystems."]
+        ],
+        terms: ["Cell: the smallest structural and functional unit of life.", "Photosynthesis: light-driven production of glucose from carbon dioxide and water.", "Ecosystem: organisms interacting with one another and their physical environment.", "Gene: a section of DNA carrying inherited information."],
+        takeaways: ["Use diagrams to show structure and process clearly.", "Distinguish energy flow from nutrient cycling.", "Support explanations with observations or biological evidence."]
+      },
+      "Chemistry": {
+        chapters: [
+          ["Matter and atomic structure", "Classify substances, describe particles in solids, liquids, and gases, and relate atomic structure to elements."],
+          ["Reactions and equations", "Recognize evidence of chemical change, represent reactions with equations, and apply conservation of atoms."],
+          ["Solutions, acids and bases", "Describe dissolving and concentration, compare acidic and basic solutions, and use indicators safely."]
+        ],
+        terms: ["Atom: the smallest unit of an element that retains its chemical identity.", "Element: a pure substance made of one type of atom.", "Mixture: substances physically combined and separable by physical methods.", "Conservation of mass: total mass remains constant in a closed chemical reaction."],
+        takeaways: ["Balance equations by changing coefficients, not formulas.", "Distinguish physical changes from reactions that form new substances.", "Follow laboratory safety instructions and record observations precisely."]
+      },
+      "Physics": {
+        chapters: [
+          ["Motion and forces", "Describe motion using distance, displacement, speed, and acceleration; use forces to explain changes in motion."],
+          ["Energy and waves", "Track energy transfers and transformations; describe wave properties such as frequency, wavelength, and amplitude."],
+          ["Electricity and practical investigation", "Model simple circuits, relate current and potential difference, and plan fair measurements with suitable units."]
+        ],
+        terms: ["Speed = distance ÷ time.", "Acceleration = change in velocity ÷ time.", "Force is measured in newtons (N); mass is measured in kilograms (kg).", "For a simple circuit, components must form a complete conducting path."],
+        takeaways: ["State units and show substitutions in calculations.", "Draw labelled force and circuit diagrams.", "Compare measured results with the physical model and discuss uncertainty."]
+      },
+      "Civics": {
+        chapters: [
+          ["Citizenship and identity", "Explain rights, responsibilities, shared identity, and ways citizens participate constructively in community life."],
+          ["Constitution and public institutions", "Explore constitutional principles, rule of law, public institutions, and why accountability matters."],
+          ["Democracy, rights and peace", "Discuss participation, equality, dialogue, conflict resolution, and protection of human rights."]
+        ],
+        terms: ["Rule of law: everyone, including public authorities, is accountable under law.", "Constitution: the fundamental framework defining government and citizens' rights.", "Active citizenship: informed and responsible participation in public and community life.", "Accountability: an obligation to explain decisions and accept responsibility."],
+        takeaways: ["Distinguish a right from a responsibility while recognizing both matter.", "Use respectful dialogue when comparing civic viewpoints.", "Connect civic principles to practical community examples."]
+      },
+      "History": {
+        chapters: [
+          ["Historical evidence and chronology", "Ask historical questions, distinguish primary and secondary sources, and place events in a reliable sequence."],
+          ["Ethiopian and African histories", "Examine peoples, states, trade, culture, and change in Ethiopian and African contexts using evidence."],
+          ["Modern history and interpretation", "Compare accounts of change and continuity, identify causes and consequences, and assess source perspective."]
+        ],
+        terms: ["Primary source: evidence created during the period being studied.", "Chronology: arrangement of events in time order.", "Cause: a factor that helps bring about an event; consequence: an outcome.", "Historical interpretation: an evidence-based explanation of the past."],
+        takeaways: ["Support claims with evidence and identify the source.", "Consider multiple causes instead of assuming one explanation.", "Separate what a source states from what you infer."]
+      },
+      "Geography": {
+        chapters: [
+          ["Maps, place and physical processes", "Read scale, direction, symbols, and coordinates; explain how landforms and climate shape places."],
+          ["People, settlement and economy", "Explore population distribution, migration, settlement patterns, livelihoods, and links between people and resources."],
+          ["Environment and sustainable development", "Assess resource use, hazards, and environmental change; propose practical actions for sustainability."]
+        ],
+        terms: ["Scale: the relationship between distance on a map and distance on the ground.", "Population density = population ÷ land area.", "Weather: short-term atmospheric conditions; climate: long-term patterns.", "Sustainability: meeting present needs while protecting future generations' capacity."],
+        takeaways: ["Read a map key and scale before interpreting mapped information.", "Explain patterns using both physical and human factors.", "Use evidence from maps, data, and local examples."]
+      },
+      "ICT": {
+        chapters: [
+          ["Computer systems and data", "Describe hardware, software, input, processing, storage, and output; distinguish data from useful information."],
+          ["Digital tools and computational thinking", "Use productivity tools and break problems into clear steps, patterns, and algorithms."],
+          ["Networks, safety and citizenship", "Explain basic network concepts and practise privacy, security, respectful communication, and responsible digital use."]
+        ],
+        terms: ["Hardware: physical parts of a computer system.", "Software: instructions and programs used by a computer.", "Algorithm: a finite, ordered set of steps for solving a problem.", "Strong passphrase: a long, unique secret that is difficult to guess."],
+        takeaways: ["Save work with clear filenames and keep backups.", "Protect accounts and never share private credentials.", "Check information sources before trusting or sharing content."]
+      },
+      "Afan Oromo": {
+        chapters: [
+          ["Dubbisa fi hubannoo", "Barreeffama dubbisuun yaada ijoo, ragaa deeggaruu, kaayyoo barreessaa, fi hiika jechootaa adda baasi."],
+          ["Caasluga fi ijaarsa afaanii", "Jechoota, himoota, tartiiba yaadaa, qubeessuu fi mallattoo tuqaalee sirnaan fayyadami."],
+          ["Barreessuu fi afaaniin ibsuu", "Yaada kee karoorsii; seensa, qaama, fi xumura qabuun barreessi; dubbii ifa ta'een dhiheessi."]
+        ],
+        terms: ["Yaada ijoo: ergaa guddaa barreeffamni tokko dabarsu.", "Ragaa: yaada tokko deeggaruuf odeeffannoo ykn fakkeenya dhihaatu.", "Caasluga: seera jechootaafi himoota ittiin ijaaran.", "Keeyyata: himoota yaada tokko irratti xiyyeeffatan."],
+        takeaways: ["Dubbisa keessaa ragaa filadhu; hiika hin tilmaamin.", "Barreeffama kee sirreessi; qubeessuu fi tuqaalee ilaali.", "Yaada tartiibaan, Afaan Oromo sirrii fi ifa ta'een ibsi."]
+      },
+      "Career Guidance": {
+        chapters: [
+          ["Self-awareness and strengths", "Identify interests, values, skills, and areas for growth; use reflection to set realistic learning goals."],
+          ["Education and career pathways", "Explore how subjects, training, and qualifications connect with possible further study and work pathways."],
+          ["Planning and employability", "Practise decision-making, communication, teamwork, time management, and steps for a flexible career plan."]
+        ],
+        terms: ["Transferable skill: a skill useful across different roles and settings.", "Goal: a clear result to work toward within a stated timeframe.", "Pathway: a sequence of learning and experiences toward a future direction.", "Reflection: reviewing experience to identify learning and next steps."],
+        takeaways: ["Base choices on interests, evidence, and current information.", "Break long-term plans into achievable next steps.", "Career plans can change as new skills and opportunities develop."]
+      },
+      "Physical Education": {
+        chapters: [
+          ["Fitness and wellbeing", "Understand components of fitness and plan safe activity that supports health and personal improvement."],
+          ["Movement and games", "Practise movement skills, tactics, fair play, teamwork, and decision-making in individual and team activities."],
+          ["Health, safety and training", "Use warm-ups, hydration, safe technique, and recovery; understand how regular activity supports wellbeing."]
+        ],
+        terms: ["Endurance: ability to sustain activity over time.", "Flexibility: range of movement around a joint.", "Warm-up: gradual preparation of the body for activity.", "Progressive overload: gradually increasing training demand as fitness improves."],
+        takeaways: ["Choose activity appropriate to ability and surroundings.", "Respect rules, teammates, opponents, and safety instructions.", "Track progress and allow recovery between demanding sessions."]
+      }
+    };
+
+    const gradeChapters = {
+      "9": ["Foundations and essential vocabulary", "Core concepts and guided examples", "Practice, observation and review"],
+      "10": ["Core principles and connections", "Applications and worked examples", "Evidence, analysis and review"],
+      "11": ["Advanced concepts and models", "Multi-step applications", "Independent analysis and review"],
+      "12": ["Concept consolidation", "Exam-style applications", "Revision, evaluation and next steps"]
+    };
+    const examQuestions = [
+      [
+        ["Which sentence uses the present continuous tense?", ["He reads every day.","He is reading now.","He read yesterday.","He will read tomorrow."], 1, "“Is reading” uses be + the -ing form, which expresses an action happening now."],
+        ["Choose the correct synonym for “rapid”.", ["Slow","Quick","Quiet","Heavy"], 1, "“Rapid” means happening quickly; “quick” is its closest synonym."],
+        ["Choose the sentence with correct subject–verb agreement.", ["The list of items are long.","The list of items is long.","The list were long.","The list be long."], 1, "The subject is the singular noun “list,” so it takes “is.”"],
+        ["Which word is an adjective?", ["Beautiful","Run","Tomorrow","Because"], 0, "“Beautiful” describes a person, place, thing, or idea, so it is an adjective."],
+        ["Which punctuation mark completes a direct question?", ["Comma","Exclamation mark","Question mark","Full stop"], 2, "A direct question ends with a question mark."],
+        ["What is the plural of “child”?", ["Childs","Childes","Children","Childrens"], 2, "“Children” is the irregular plural form of “child.”"],
+        ["Choose the correctly spelled word.", ["Beutiful","Beautifull","Beautiful","Beatiful"], 2, "The standard spelling is “beautiful.”"],
+        ["Which sentence is in the passive voice?", ["Students read books.","Books are read by students.","Students are reading.","The book is interesting."], 1, "The subject “Books” receives the action; “are read” is passive voice."],
+        ["What does the prefix “un-” usually communicate?", ["Again","Opposite","Before","Very"], 1, "The prefix “un-” commonly gives a word a negative or opposite meaning."],
+        ["Choose the correct article: ___ earth moves around the sun.", ["A","An","The","No article"], 2, "Use “the” for the unique planet Earth in this sentence."]
+      ],
+      [
+        ["Choose the correct past tense: They ____ the museum yesterday.", ["visit","visited","visiting","have visit"], 1, "“Yesterday” signals a completed past action; the past form is “visited.”"],
+        ["Which word is closest in meaning to “assist”?", ["Help","Hide","Delay","Refuse"], 0, "“Assist” means to help or support someone."],
+        ["Choose the correct sentence.", ["Each student have a book.","Each student has a book.","Each students has a book.","Each student having a book."], 1, "“Each” is singular, so it takes the singular verb “has.”"],
+        ["What is the main purpose of a topic sentence?", ["Introduce the paragraph's main idea","List every detail","End the whole essay","Give a page number"], 0, "A topic sentence introduces the central idea developed in that paragraph."],
+        ["Which is a conjunction?", ["Although","Carefully","Blue","Quickly"], 0, "“Although” joins clauses and signals contrast."],
+        ["Choose the correct comparative form of “good”.", ["Gooder","More good","Better","Best"], 2, "The irregular comparative form of “good” is “better.”"],
+        ["What does “borrow” mean?", ["Give something temporarily","Take something temporarily and return it","Buy something","Lose something"], 1, "To borrow is to receive something temporarily with the intention of returning it."],
+        ["Select the correctly punctuated sentence.", ["Where are you going.","Where are you going?","Where are you going,","Where are you going!"], 1, "This is a direct question, so it ends with a question mark."],
+        ["Which word is a pronoun?", ["Teacher","They","Careful","Under"], 1, "“They” is a pronoun that can stand in for a noun phrase."],
+        ["Choose the correct article: She ate ___ apple.", ["a","an","the","no article"], 1, "“An” is used before a vowel sound; “apple” begins with one."]
+      ]
+    ].flat(1).map((item, index) => ({
+      number: index + 1,
+      question: item[0],
+      options: item[1],
+      answer: item[2],
+      explanation: item[3]
+    }));
 
     const noteResources = [];
     for (let grade = 9; grade <= 12; grade++) {
@@ -393,7 +590,7 @@
       const filtered = grade === "All" ? noteResources : noteResources.filter(note => note.grade === grade);
       document.getElementById("noteCount").textContent = `${filtered.length} curriculum study resources`;
       document.getElementById("notesGrid").innerHTML = filtered.map(note =>
-        `<article class="card resource-card"><div class="card-accent" style="background:${note.accent}"></div><div class="card-body"><span class="card-kicker">${note.subject}</span><h3>Grade ${note.grade} Study Notes</h3><div class="resource-meta"><span>New Ethiopian Curriculum</span><span>Grade ${note.grade}</span></div><p>${note.description}</p><button class="card-link" data-note-open="${note.grade}|${note.subject}">View outline →</button></div></article>`
+        `<article class="card resource-card" tabindex="0" role="button" aria-label="Open Grade ${note.grade} ${note.subject} study notes" data-note-open="${note.grade}|${note.subject}"><div class="card-accent" style="background:${note.accent}"></div><div class="card-body"><span class="card-kicker">${note.subject}</span><h3>Grade ${note.grade} Study Notes</h3><div class="resource-meta"><span>Ethiopian curriculum study guide</span><span>Grade ${note.grade}</span></div><p>${note.description}</p><span class="card-link">Read notes →</span></div></article>`
       ).join("");
     }
     renderNotes();
@@ -414,8 +611,8 @@
       ["04", "English Entrance 2018", "Paper 4 — Practice set"],
       ["05", "English Entrance 2018", "Paper 5 — Practice set"]
     ];
-    document.getElementById("examList").innerHTML = exams.map(e =>
-      `<article class="card exam-item"><div class="exam-number">${e[0]}</div><div><h3>${e[1]}</h3><p>${e[2]}</p></div><button class="small-button" data-notice="${e[1]} — ${e[2]}">View Paper</button></article>`
+    document.getElementById("examList").innerHTML = exams.map((e, index) =>
+      `<article class="card exam-item"><div class="exam-number">${e[0]}</div><div><h3>${e[1]}</h3><p>${e[2]}</p></div><button class="small-button" type="button" data-paper="${index}">View Paper</button></article>`
     ).join("");
 
     const englishTemplates = [
@@ -497,6 +694,70 @@
     }
     renderQuestions();
 
+    const reader = document.getElementById("reader");
+    const readerTitle = document.getElementById("readerTitle");
+    const readerSubtitle = document.getElementById("readerSubtitle");
+    const readerBody = document.getElementById("readerBody");
+    let readerTrigger = null;
+
+    function openReader({ kicker, title, subtitle, content }) {
+      readerTrigger = document.activeElement;
+      document.getElementById("readerKicker").textContent = kicker;
+      readerTitle.textContent = title;
+      readerSubtitle.textContent = subtitle;
+      readerBody.innerHTML = content;
+      reader.hidden = false;
+      reader.setAttribute("aria-hidden", "false");
+      document.body.classList.add("reader-open");
+      reader.querySelector("[data-reader-close]").focus();
+    }
+
+    function closeReader() {
+      reader.hidden = true;
+      reader.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("reader-open");
+      if (readerTrigger && readerTrigger.isConnected) readerTrigger.focus();
+    }
+
+    function openNote(grade, subject) {
+      const outline = noteOutlines[subject];
+      const chapterTitles = gradeChapters[grade];
+      const chapters = outline.chapters.map((chapter, index) =>
+        `<article class="reader-chapter"><h4>${index + 1}. ${chapterTitles[index]}: ${chapter[0]}</h4><p>${chapter[1]}</p></article>`
+      ).join("");
+      const terms = outline.terms.map(term => `<li>${term}</li>`).join("");
+      const takeaways = outline.takeaways.map(point => `<li>${point}</li>`).join("");
+      openReader({
+        kicker: "Ethiopian curriculum study guide",
+        title: `Grade ${grade} ${subject}`,
+        subtitle: "Chapter summaries, key definitions and revision points",
+        content: `<p class="reader-intro"><strong>Grade ${grade} learning focus:</strong> ${gradeFocus[grade]} These notes are a concise study guide; use your teacher's lesson plan and current textbook for the complete syllabus.</p>
+          <h3>Chapter summaries</h3>${chapters}
+          <h3>Key formulas and definitions</h3><ul class="reader-list">${terms}</ul>
+          <h3>Key takeaways</h3><ul class="reader-list">${takeaways}</ul>`
+      });
+    }
+
+    function openPaper(paperIndex) {
+      const paper = exams[paperIndex];
+      const start = paperIndex * 2;
+      const selectedQuestions = Array.from({ length: 10 }, (_, index) => examQuestions[(start + index) % examQuestions.length]);
+      const questionsHtml = selectedQuestions.map((question, index) =>
+        `<article class="paper-question"><h4>${index + 1}. ${question.question}</h4><ol class="paper-options" type="A">${question.options.map(option => `<li>${option}</li>`).join("")}</ol></article>`
+      ).join("");
+      const keyHtml = selectedQuestions.map((question, index) =>
+        `<div class="answer-key-item"><strong>${index + 1}. ${String.fromCharCode(65 + question.answer)} — ${question.options[question.answer]}.</strong> ${question.explanation}</div>`
+      ).join("");
+      openReader({
+        kicker: "Practice paper • Not an official past paper",
+        title: `${paper[1]} — ${paper[2]}`,
+        subtitle: "10 multiple-choice questions • Answer key with explanations",
+        content: `<p class="reader-intro">Choose one answer for each question. The answer key and explanations are provided after the paper for self-review.</p>
+          <h3>Practice questions</h3>${questionsHtml}
+          <h3>Answer key and explanations</h3>${keyHtml}`
+      });
+    }
+
     document.addEventListener("click", event => {
       const navLink = event.target.closest("nav a");
       if (navLink) {
@@ -513,7 +774,17 @@
       const noteOpen = event.target.closest("[data-note-open]");
       if (noteOpen) {
         const [grade, subject] = noteOpen.dataset.noteOpen.split("|");
-        alert(`Grade ${grade} — ${subject}\n\nFull new-curriculum notes can be organized here with topics, objectives, examples and revision exercises.`);
+        openNote(grade, subject);
+        return;
+      }
+      const paperButton = event.target.closest("[data-paper]");
+      if (paperButton) {
+        openPaper(Number(paperButton.dataset.paper));
+        return;
+      }
+      if (event.target.closest("[data-reader-close]") || event.target === reader) {
+        closeReader();
+        return;
       }
     const grade = event.target.closest("[data-grade]");
     if (grade) {
@@ -542,8 +813,34 @@
       }
       const scrollButton = event.target.closest("[data-scroll]");
       if (scrollButton) document.getElementById(scrollButton.dataset.scroll).scrollIntoView({behavior:"smooth"});
-      const notice = event.target.closest("[data-notice]");
-      if (notice) alert(`${notice.dataset.notice}\n\nThe official PDF link can be added here once the source file is available.`);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (reader.hidden) {
+        const noteCard = event.target.closest?.("[data-note-open]");
+        if (noteCard && (event.key === "Enter" || event.key === " ")) {
+          event.preventDefault();
+          const [grade, subject] = noteCard.dataset.noteOpen.split("|");
+          openNote(grade, subject);
+        }
+        return;
+      }
+      if (event.key === "Escape") {
+        closeReader();
+        return;
+      }
+      if (event.key === "Tab") {
+        const focusable = [...reader.querySelectorAll("button:not([disabled]), [href], [tabindex]:not([tabindex='-1'])")];
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     });
 
     document.getElementById("menuButton").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("open"));
