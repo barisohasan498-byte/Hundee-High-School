@@ -197,6 +197,14 @@
     .video-copy { display: flex; flex-direction: column; justify-content: center; padding: 30px; }
     .video-copy h3 { margin: 7px 0 10px; color: var(--green); font-family: Georgia, serif; }
     .video-copy p { color: var(--muted); font-size: 13px; }
+    .resource-card h3 { margin-top: 6px; }
+    .resource-card p { min-height: 72px; }
+    .resource-meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 11px; }
+    .teacher-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .teacher-card { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 12px; padding: 16px; }
+    .teacher-avatar { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--green-soft); color: var(--green); font-family: Georgia, serif; font-weight: 800; }
+    .teacher-card h3 { margin: 0 0 3px; font-size: 15px; }
+    .teacher-card p { min-height: auto; margin: 0; font-size: 12px; }
     footer { background: #102e26; color: #d8e4df; }
     .footer-inner { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; }
     .footer-brand { font-family: Georgia, serif; font-size: 16px; font-weight: 800; }
@@ -238,6 +246,7 @@
       .section-heading { align-items: start; }
       .section-heading p { display: none; }
       .cards, .practice-grid { grid-template-columns: 1fr; }
+      .teacher-grid { grid-template-columns: 1fr; }
       .exam-item { grid-template-columns: 48px 1fr; }
       .exam-item .small-button { grid-column: 2; justify-self: start; }
       .video-card { grid-template-columns: 1fr; }
@@ -260,6 +269,7 @@
         <a href="#entrance">Entrance</a>
         <a href="#notes">Study Notes</a>
         <a href="#practice">Practice</a>
+        <a href="#teachers">Teachers</a>
         <a href="#videos">Videos</a>
       </nav>
       <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
@@ -297,11 +307,22 @@
     <section id="notes">
       <div class="container">
         <div class="section-heading"><div><p class="eyebrow" style="margin:0 0 5px">Learn</p><h2>Study Notes</h2></div><p>Grades 9–12 learning materials</p></div>
-        <div class="cards">
-          <article class="card"><div class="card-accent"></div><div class="card-body"><span class="card-kicker">Natural Science</span><h3>Biology & Chemistry</h3><p>Seelii, saayinsii, keemikaalaa fi formulaawwan barnootaa sirrii.</p><button class="card-link" data-scroll="practice">Open practice →</button></div></article>
-          <article class="card"><div class="card-accent" style="background:#d9a44c"></div><div class="card-body"><span class="card-kicker">Mathematics</span><h3>Mathematics & Physics</h3><p>Foormulaa, qabiyyee fi fakkeenyawwan furmaata waliin.</p><button class="card-link" data-scroll="practice">Open practice →</button></div></article>
-          <article class="card"><div class="card-accent" style="background:#6b927f"></div><div class="card-body"><span class="card-kicker">Languages</span><h3>English & Aptitude</h3><p>Grammar, vocabulary, communication, fi aptitude entrance.</p><button class="card-link" data-scroll="practice">Open practice →</button></div></article>
+        <div class="filters" id="noteFilters">
+          <button class="filter active" data-note-grade="All">All Grades</button>
+          <button class="filter" data-note-grade="9">Grade 9</button>
+          <button class="filter" data-note-grade="10">Grade 10</button>
+          <button class="filter" data-note-grade="11">Grade 11</button>
+          <button class="filter" data-note-grade="12">Grade 12</button>
         </div>
+        <p class="quiz-count" id="noteCount"></p>
+        <div class="cards" id="notesGrid"></div>
+      </div>
+    </section>
+
+    <section id="teachers">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow" style="margin:0 0 5px">Staff Resources</p><h2>Subject Teachers</h2></div><p>Curriculum areas for Grades 9–12</p></div>
+        <div class="teacher-grid" id="teacherGrid"></div>
       </div>
     </section>
 
@@ -341,6 +362,51 @@
   </footer>
 
   <script>
+    const subjects = [
+      ["Mathematics", "Numbers, algebra, geometry, statistics and mathematical reasoning."],
+      ["English", "Reading, writing, grammar, literature and communication skills."],
+      ["Biology", "Cells, genetics, ecosystems, human biology and biodiversity."],
+      ["Chemistry", "Matter, atoms, chemical reactions, acids, bases and laboratory work."],
+      ["Physics", "Motion, forces, energy, electricity, waves and modern physics."],
+      ["Civics", "Citizenship, democracy, human rights, constitution and civic responsibility."],
+      ["History", "Ethiopian, African and world history, chronology and historical inquiry."],
+      ["Geography", "Maps, climate, population, landforms, economy and natural resources."],
+      ["ICT", "Computer systems, digital literacy, applications and responsible technology use."],
+      ["Afan Oromo", "Reading, writing, grammar, literature and communication in Afan Oromo."],
+      ["Career Guidance", "Personal planning, career choice, study skills and employability."],
+      ["Physical Education", "Fitness, team skills, health, movement and safe physical activity."]
+    ];
+
+    const noteResources = [];
+    for (let grade = 9; grade <= 12; grade++) {
+      subjects.forEach((subject, index) => {
+        noteResources.push({
+          grade: String(grade),
+          subject: subject[0],
+          description: `Grade ${grade} ${subject[0]}: ${subject[1]}`,
+          accent: ["#153c32","#d9a44c","#6b927f","#4d7b69","#9a7752","#5b6fa6","#9a665d","#7a8664","#6c7897","#9e8061","#5f8a91","#7d9b72"][index]
+        });
+      });
+    }
+
+    function renderNotes(grade = "All") {
+      const filtered = grade === "All" ? noteResources : noteResources.filter(note => note.grade === grade);
+      document.getElementById("noteCount").textContent = `${filtered.length} curriculum study resources`;
+      document.getElementById("notesGrid").innerHTML = filtered.map(note =>
+        `<article class="card resource-card"><div class="card-accent" style="background:${note.accent}"></div><div class="card-body"><span class="card-kicker">${note.subject}</span><h3>Grade ${note.grade} Study Notes</h3><div class="resource-meta"><span>New Ethiopian Curriculum</span><span>Grade ${note.grade}</span></div><p>${note.description}</p><button class="card-link" data-note-open="${note.grade}|${note.subject}">View outline →</button></div></article>`
+      ).join("");
+    }
+    renderNotes();
+
+    const teachers = [
+      ["Mathematics","MTH"],["English","ENG"],["Biology","BIO"],["Chemistry","CHE"],
+      ["Physics","PHY"],["Civics","CIV"],["History","HIS"],["Geography","GEO"],
+      ["ICT","ICT"],["Afan Oromo","A/O"],["Career Guidance","CG"],["Physical Education","PE"]
+    ];
+    document.getElementById("teacherGrid").innerHTML = teachers.map(t =>
+      `<article class="card teacher-card"><div class="teacher-avatar">${t[1]}</div><div><h3>${t[0]} Teacher</h3><p>Grades 9–12 • Notes and lesson support</p></div></article>`
+    ).join("");
+
     const exams = [
       ["01", "English Entrance 2018", "Paper 1 — Version 3"],
       ["02", "English Entrance 2018", "Paper 2 — Practice set"],
@@ -437,6 +503,17 @@
         document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
         navLink.classList.add("active");
         document.getElementById("mainNav").classList.remove("open");
+      }
+      const noteGrade = event.target.closest("[data-note-grade]");
+      if (noteGrade) {
+        document.querySelectorAll("[data-note-grade]").forEach(b => b.classList.toggle("active", b === noteGrade));
+        renderNotes(noteGrade.dataset.noteGrade);
+        return;
+      }
+      const noteOpen = event.target.closest("[data-note-open]");
+      if (noteOpen) {
+        const [grade, subject] = noteOpen.dataset.noteOpen.split("|");
+        alert(`Grade ${grade} — ${subject}\n\nFull new-curriculum notes can be organized here with topics, objectives, examples and revision exercises.`);
       }
     const grade = event.target.closest("[data-grade]");
     if (grade) {
