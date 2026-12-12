@@ -171,6 +171,8 @@
     .filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .filter { height: 38px; border: 1px solid var(--line); border-radius: 7px; padding: 0 12px; background: white; color: #627068; font-size: 12px; font-weight: 800; }
     .filter.active { border-color: #aec9bd; background: var(--green-soft); color: var(--green); }
+    .grade-label { width: 100%; margin: 0 0 2px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
+    .quiz-count { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
     .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
     .question-card { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: white; }
     .question-card .subject { color: var(--gold); font-size: 10px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
@@ -307,11 +309,18 @@
       <div class="container">
         <div class="section-heading"><div><p class="eyebrow" style="margin:0 0 5px">Test Yourself</p><h2>Practice Questions</h2></div><p>Deebii fi ibsa deemaa</p></div>
         <div class="filters" id="filters">
+          <span class="grade-label">Select Grade</span>
+          <button class="filter active" data-grade="9">Grade 9</button>
+          <button class="filter" data-grade="10">Grade 10</button>
+          <button class="filter" data-grade="11">Grade 11</button>
+          <button class="filter" data-grade="12">Grade 12</button>
+          <span class="grade-label" style="margin-top:8px">Select Subject</span>
           <button class="filter active" data-filter="All">All Subjects</button>
           <button class="filter" data-filter="English">English</button>
           <button class="filter" data-filter="Science">Science</button>
           <button class="filter" data-filter="Mathematics">Mathematics</button>
         </div>
+        <p class="quiz-count" id="quizCount"></p>
         <div class="practice-grid" id="practiceGrid"></div>
       </div>
     </section>
@@ -343,15 +352,75 @@
       `<article class="card exam-item"><div class="exam-number">${e[0]}</div><div><h3>${e[1]}</h3><p>${e[2]}</p></div><button class="small-button" data-notice="${e[1]} — ${e[2]}">View Paper</button></article>`
     ).join("");
 
-    const questions = [
-      {subject:"English", q:"Unless you complete national service, you ____ get a social security fund.", answers:["can","can't","mustn't","would"], correct:1, explanation:"“Unless” introduces a negative condition. If national service is not completed, a person cannot receive the fund."},
-      {subject:"Science", q:"Which organelle is known as the powerhouse of the cell?", answers:["Ribosome","Mitochondria","Nucleus","Vacuole"], correct:1, explanation:"Mitochondria produce ATP, the usable energy required for cellular activities."},
-      {subject:"Mathematics", q:"If f(x) = 2x + 3, what is f(4)?", answers:["8","10","11","14"], correct:2, explanation:"Substitute x = 4: f(4) = 2(4) + 3 = 8 + 3 = 11."},
-      {subject:"English", q:"Choose the sentence with correct subject–verb agreement.", answers:["The list of items are long.","The list of items is long.","The list were long.","The list be long."], correct:1, explanation:"The singular subject “list” takes the singular verb “is,” even though “items” is plural."}
+    const englishTemplates = [
+      ["Which sentence uses the present continuous tense?", ["He reads every day.","He is reading now.","He read yesterday.","He will read tomorrow."], 1, "“Is reading” is in the present continuous form: be verb + present participle."],
+      ["Choose the correct synonym for “rapid”.", ["Slow","Quick","Quiet","Heavy"], 1, "Rapid and quick both describe something happening with great speed."],
+      ["Choose the sentence with correct subject–verb agreement.", ["The list of items are long.","The list of items is long.","The list were long.","The list be long."], 1, "The singular subject “list” takes the singular verb “is.”"],
+      ["Which word is an adjective?", ["Beautiful","Run","Tomorrow","Because"], 0, "Beautiful describes a noun or pronoun and is therefore an adjective."],
+      ["Which punctuation mark completes a direct question?", ["Comma","Exclamation mark","Question mark","Full stop"], 2, "Direct questions end with a question mark."],
+      ["What is the plural of “child”?", ["Childs","Childes","Children","Childrens"], 2, "“Children” is the irregular plural form of “child.”"],
+      ["Choose the correctly spelled word.", ["Beutiful","Beautifull","Beautiful","Beatiful"], 2, "“Beautiful” is the standard English spelling."],
+      ["Which sentence is in the passive voice?", ["Students read books.","Books are read by students.","Students are reading.","The book is interesting."], 1, "“Are read” places the action on the subject “Books,” forming the passive voice."],
+      ["What does the prefix “un-” usually communicate?", ["Again","Opposite","Before","Very"], 1, "The prefix “un-” commonly gives a word an opposite or negative meaning."],
+      ["Choose the correct article: ___ earth moves around the sun.", ["A","An","The","No article"], 2, "The definite article “the” is used before “earth” when it means the planet."]
+    ];
+    const scienceTemplates = [
+      ["Which organelle is known as the powerhouse of the cell?", ["Ribosome","Mitochondria","Nucleus","Vacuole"], 1, "Mitochondria produce ATP, the usable energy for cellular activities."],
+      ["What is the basic unit of life?", ["Tissue","Organ","Cell","Atom"], 2, "The cell is the smallest structural and functional unit of living organisms."],
+      ["Which particle has a negative electric charge?", ["Proton","Neutron","Electron","Ion"], 2, "An electron carries one negative elementary charge."],
+      ["Plants convert light energy into chemical energy by:", ["Respiration","Digestion","Photosynthesis","Fermentation"], 2, "Photosynthesis uses sunlight, water, and carbon dioxide to make glucose."],
+      ["Which substance has a pH below 7?", ["An acid","A base","Pure water","A neutral salt"], 0, "Acidic solutions have pH values below 7."],
+      ["What is the SI unit of force?", ["Joule","Newton","Pascal","Watt"], 1, "The SI unit of force is the newton (N)."],
+      ["Which gas is most abundant in Earth's atmosphere?", ["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"], 2, "Nitrogen makes up about 78% of Earth's atmosphere."],
+      ["Which organ pumps blood through the body?", ["Lung","Brain","Heart","Kidney"], 2, "The heart contracts to circulate blood throughout the body."],
+      ["Which change is a chemical change?", ["Melting ice","Breaking glass","Burning wood","Dissolving sugar"], 2, "Burning forms new substances and cannot simply be reversed."],
+      ["What is the speed of an object that travels 60 m in 3 s?", ["20 m/s","30 m/s","180 m/s","63 m/s"], 0, "Speed = distance ÷ time = 60 ÷ 3 = 20 m/s."]
+    ];
+    const mathTemplates = [
+      ["What is 25% of 80?", ["10","20","25","30"], 1, "25% is one quarter: 80 ÷ 4 = 20."],
+      ["If f(x) = 2x + 3, what is f(4)?", ["8","10","11","14"], 2, "Substitute x = 4: 2(4) + 3 = 11."],
+      ["What is the solution of x + 7 = 15?", ["6","7","8","22"], 2, "Subtract 7 from both sides: x = 15 − 7 = 8."],
+      ["What is the area of a rectangle 6 cm by 4 cm?", ["10 cm²","20 cm²","24 cm²","48 cm²"], 2, "Area = length × width = 6 × 4 = 24 cm²."],
+      ["What is the slope of y = 3x − 5?", ["−5","3","5","−3"], 1, "In y = mx + b, m is the slope; here m = 3."],
+      ["Which number is a prime number?", ["9","15","17","21"], 2, "17 has exactly two factors: 1 and 17."],
+      ["What is the value of 2³?", ["6","8","9","12"], 1, "2³ means 2 × 2 × 2, which equals 8."],
+      ["What is the next number: 3, 6, 9, 12, ___?", ["13","14","15","18"], 2, "The sequence increases by 3, so the next value is 15."],
+      ["What is the perimeter of a square with side 5 cm?", ["10 cm","15 cm","20 cm","25 cm"], 2, "Perimeter = 4 × side length = 4 × 5 = 20 cm."],
+      ["What is √144?", ["10","11","12","14"], 2, "12 × 12 = 144, so √144 = 12."]
     ];
 
-    function renderQuestions(filter = "All") {
-      const filtered = filter === "All" ? questions : questions.filter(q => q.subject === filter);
+    function buildQuestions(grade) {
+      const gradeNumber = Number(grade);
+      const gradeLabel = `Grade ${gradeNumber}`;
+      const makeSet = (templates, subject) => templates.map((item, index) => ({
+        subject,
+        grade,
+        q: `${gradeLabel}: ${item[0]}`,
+        answers: item[1],
+        correct: item[2],
+        explanation: item[3]
+      }));
+      return [
+        ...makeSet(englishTemplates, "English"),
+        ...makeSet(scienceTemplates, "Science"),
+        ...makeSet(mathTemplates, "Mathematics")
+      ];
+    }
+
+    const questionBank = {
+      "9": buildQuestions("9"),
+      "10": buildQuestions("10"),
+      "11": buildQuestions("11"),
+      "12": buildQuestions("12")
+    };
+    let selectedGrade = "9";
+    let selectedSubject = "All";
+
+    function renderQuestions(subject = selectedSubject) {
+      selectedSubject = subject;
+      const gradeQuestions = questionBank[selectedGrade];
+      const filtered = subject === "All" ? gradeQuestions : gradeQuestions.filter(q => q.subject === subject);
+      document.getElementById("quizCount").textContent = `Grade ${selectedGrade}: ${filtered.length} questions available`;
       document.getElementById("practiceGrid").innerHTML = filtered.map((q, cardIndex) => `
         <article class="question-card">
           <span class="subject">${q.subject}</span>
@@ -369,10 +438,16 @@
         navLink.classList.add("active");
         document.getElementById("mainNav").classList.remove("open");
       }
+    const grade = event.target.closest("[data-grade]");
+    if (grade) {
+      selectedGrade = grade.dataset.grade;
+      document.querySelectorAll("[data-grade]").forEach(b => b.classList.toggle("active", b === grade));
+      renderQuestions(selectedSubject);
+      return;
+    }
       const filter = event.target.closest("[data-filter]");
       if (filter) {
-        document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
-        filter.classList.add("active");
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === filter));
         renderQuestions(filter.dataset.filter);
       }
       const answer = event.target.closest("[data-answer]");
