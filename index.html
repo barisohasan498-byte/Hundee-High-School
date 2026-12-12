@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hundee High School - Barnoota, Entrance & Viidiyoo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      color: #222;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #0b6e4f;
+      color: white;
+      text-align: center;
+      padding: 28px 15px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+    header p {
+      margin: 8px 0 0;
+      font-size: 14px;
+      opacity: 0.95;
+    }
+    /* Menu / Navigation Bar */
+    nav {
+      background-color: #084c37;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: bold;
+      background-color: rgba(255,255,255,0.12);
+    }
+    nav a:hover {
+      background-color: #14966d;
+    }
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    h2 {
+      color: #0b6e4f;
+      margin-top: 0;
+      border-bottom: 2px solid #e6f2ee;
+      padding-bottom: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .box-item {
+      background: #f8fbfa;
+      border: 1px solid #d5e6e0;
+      padding: 14px;
+      border-radius: 8px;
+    }
+    .box-item h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: #084c37;
+    }
+    .box-item p {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: #444;
+    }
+    .btn {
+      display: inline-block;
+      background-color: #0b6e4f;
+      color: white;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .btn-outline {
+      background-color: white;
+      color: #0b6e4f;
+      border: 1.5px solid #0b6e4f;
+    }
+    /* Interactive Quiz Styling */
+    .quiz-q {
+      background: #f9fbfb;
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      border-left: 4px solid #0b6e4f;
+    }
+    .quiz-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: white;
+      border: 1px solid #ccc;
+      padding: 9px 12px;
+      margin: 6px 0;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .quiz-btn:hover { background: #eef7f4; }
+    .feedback {
+      font-weight: bold;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+    /* Video Responsive Box */
+    .video-box {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      margin-top: 10px;
+    }
+    .video-box iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #555;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hundee High School</h1>
+    <p>Wiirtuu Study Notes, Practice Questions, Viidiyoo Barnootaa fi Qormaata Entrance</p>
+  </header>
+
+  <nav>
+    <a href="#notes">📚 Study Notes</a>
+    <a href="#entrance">🎓 Entrance Exams</a>
+    <a href="#practice">✍️ Practice Questions</a>
+    <a href="#videos">🎥 Viidiyoowwan</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- 1. KUTAA STUDY NOTES -->
+    <div class="card" id="notes">
+      <h2>📚 Study Notes (Kutaa 9ffaa - 12ffaa)</h2>
+      <p>Yaadannoo gabaabaa fi qindaa'aa gosa barnootaa hundaaf:</p>
+      <div class="grid">
+        <div class="box-item">
+          <h3>Biology & Chemistry</h3>
+          <p>Notes kutaa 9-12 sirna barnootaa haaraa fi moofaa.</p>
+          <a href="#" class="btn">Notes Bani</a>
+        </div>
+        <div class="box-item">
+          <h3>Mathematics & Physics</h3>
+          <p>Foormulaawwan fi fakkeenyawwan furmaata waliin.</p>
+          <a href="#" class="btn">Notes Bani</a>
+        </div>
+        <div class="box-item">
+          <h3>English & Aptitude</h3>
+          <p>Grammar, Vocabulary, fi Analogy qormaataaf qopheessu.</p>
+          <a href="#" class="btn">Notes Bani</a>
+        </div>
+        <div class="box-item">
+          <h3>Social Science</h3>
+          <p>Geography, History, fi Economics gabaabbinaan.</p>
+          <a href="#" class="btn">Notes Bani</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. KUTAA QORMAATA ENTRANCE BAROOTA HUNDAA -->
+    <div class="card" id="entrance">
+      <h2>🎓 Qormaata Entrance (Kutaa 12ffaa) Baroota Hundaa</h2>
+      <p>Gaaffiiwwan qormaata biyyaalessaa (EUEE) deebii fi ibsa isaanii waliin:</p>
+      <div class="grid">
+        <div class="box-item">
+          <h3>Entrance 2016 - 2018 E.C</h3>
+          <p>Qormaata haaraa gosa barnootaa hundaan (PDF & Online).</p>
+          <a href="#" class="btn">Qormaata Ilaali</a>
+        </div>
+        <div class="box-item">
+          <h3>Entrance 2012 - 2015 E.C</h3>
+          <p>Gaaffiiwwan filatamoo fi ibsa deebii sirrii.</p>
+          <a href="#" class="btn">Qormaata Ilaali</a>
+        </div>
+        <div class="box-item">
+          <h3>Entrance 2005 - 2011 E.C</h3>
+          <p>Kuusaa qormaata baroota darbanii shaakalaaf.</p>
+          <a href="#" class="btn">Qormaata Ilaali</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. KUTAA PRACTICE QUESTIONS (SHAAKALA KALLATTII) -->
+    <div class="card" id="practice">
+      <h2>✍️ Practice Questions (Shaakala Kallattii)</h2>
+      <p>Deebii sirrii tuquun of madaali:</p>
+
+      <div class="quiz-q">
+        <p><strong>1. [Biology] Which organelle is known as the powerhouse of the cell?</strong></p>
+        <button class="quiz-btn" onclick="checkAns(this, false)">A) Ribosome</button>
+        <button class="quiz-btn" onclick="checkAns(this, true)">B) Mitochondria</button>
+        <button class="quiz-btn" onclick="checkAns(this, false)">C) Nucleus</button>
+        <div class="feedback"></div>
+      </div>
+
+      <div class="quiz-q">
+        <p><strong>2. [Mathematics] If f(x) = 2x + 3, what is f(4)?</strong></p>
+        <button class="quiz-btn" onclick="checkAns(this, false)">A) 8</button>
+        <button class="quiz-btn" onclick="checkAns(this, false)">B) 10</button>
+        <button class="quiz-btn" onclick="checkAns(this, true)">C) 11</button>
+        <div class="feedback"></div>
+      </div>
+    </div>
+
+    <!-- 4. KUTAA VIIDIYOOWWAN BARNOOTAA -->
+    <div class="card" id="videos">
+      <h2>🎥 Viidiyoowwan Barnootaa & Ibsa Qormaataa</h2>
+      <p>Barnoota fi furmaata qormaata Entrance viidiyoodhaan hordofaa:</p>
+      <div class="video-box">
+        <iframe src="https://youtube.com" allowfullscreen></iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>&copy; 2026 Hundee High School. Mirgi Qopheessaa Seeraan Kan Eegame Dha.</p>
+  </footer>
+
+  <script>
+    function checkAns(btn, isCorrect) {
+      const parent = btn.parentElement;
+      const feedback = parent.querySelector('.feedback');
+      if (isCorrect) {
+        feedback.textContent = "✅ Sirrii dha! Baay'ee gaarii.";
+        feedback.style.color = "#0b6e4f";
+      } else {
+        feedback.textContent = "❌ Dogoggora! Irra deebi'ii yaali.";
+        feedback.style.color = "#c0392b";
+      }
+    }
+  </script>
+
+</body>
+</html>
