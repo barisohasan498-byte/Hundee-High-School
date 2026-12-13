@@ -205,10 +205,25 @@
     .resource-card p { min-height: 72px; }
     .resource-meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 11px; }
     .teacher-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
-    .teacher-card { display: grid; grid-template-columns: 48px 1fr; align-items: center; gap: 12px; padding: 16px; }
+    .teacher-card { width: 100%; display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 12px; padding: 16px; color: inherit; text-align: left; cursor: pointer; transition: transform .16s, box-shadow .16s; }
+    .teacher-card:hover, .teacher-card:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(32,50,41,.12); outline: 2px solid #9bb9ab; outline-offset: 2px; }
     .teacher-avatar { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--green-soft); color: var(--green); font-family: Georgia, serif; font-weight: 800; }
     .teacher-card h3 { margin: 0 0 3px; font-size: 15px; }
     .teacher-card p { min-height: auto; margin: 0; font-size: 12px; }
+    .teacher-arrow { color: var(--green-2); font-size: 20px; }
+    .teacher-profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 16px 0 24px; }
+    .teacher-profile-field { border: 1px solid var(--line); border-radius: 9px; padding: 13px; background: white; }
+    .teacher-profile-field strong { display: block; margin-bottom: 4px; color: var(--green); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+    .teacher-profile-field span { color: #56625b; font-size: 13px; }
+    .teacher-resource-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .teacher-resource-link { width: 100%; display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px; background: white; color: var(--green); text-align: left; font-size: 13px; font-weight: 700; }
+    .teacher-resource-link:hover { background: var(--green-soft); }
+    .teacher-question-form { display: grid; gap: 10px; margin-top: 12px; }
+    .teacher-question-form label { color: var(--green); font-size: 12px; font-weight: 800; }
+    .teacher-question-form input, .teacher-question-form textarea { width: 100%; border: 1px solid #cdd9d3; border-radius: 7px; padding: 10px 12px; background: white; color: var(--ink); }
+    .teacher-question-form textarea { min-height: 100px; resize: vertical; }
+    .teacher-form-message { border-radius: 8px; padding: 12px; background: var(--green-soft); color: var(--green); font-size: 13px; }
+    .teacher-form-message[hidden] { display: none; }
     .resource-card { cursor: pointer; transition: transform .16s, box-shadow .16s; }
     .resource-card:hover, .resource-card:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(32,50,41,.12); outline: 2px solid #9bb9ab; outline-offset: 2px; }
     .reader[hidden] { display: none; }
@@ -285,6 +300,7 @@
       .section-heading p { display: none; }
       .cards, .practice-grid { grid-template-columns: 1fr; }
       .teacher-grid { grid-template-columns: 1fr; }
+      .teacher-profile-grid { grid-template-columns: 1fr; }
       .exam-item { grid-template-columns: 48px 1fr; }
       .exam-item .small-button { grid-column: 2; justify-self: start; }
       .video-card { grid-template-columns: 1fr; }
@@ -1040,13 +1056,19 @@
     subjectFilter.addEventListener("change", () => { selectedNoteSubject = subjectFilter.value; renderNotes(); });
     renderNotes();
 
-    const teachers = [
-      ["Mathematics","MTH"],["English","ENG"],["Biology","BIO"],["Chemistry","CHE"],
-      ["Physics","PHY"],["Civics","CIV"],["History","HIS"],["Geography","GEO"],
-      ["ICT","ICT"],["Afan Oromo","A/O"],["Career Guidance","CG"],["Physical Education","PE"]
-    ];
-    document.getElementById("teacherGrid").innerHTML = teachers.map(t =>
-      `<article class="card teacher-card"><div class="teacher-avatar">${t[1]}</div><div><h3>${t[0]} Teacher</h3><p>Grades 9–12 • Notes and lesson support</p></div></article>`
+    const teachers = studySubjects.map((subject, index) => ({
+      id: `teacher-${index}`,
+      subject: subject.name,
+      initials: subject.name.split(/\s+/).map(word => word[0]).join("").slice(0, 3).toUpperCase(),
+      grades: ["9", "10", "11", "12"],
+      streams: subject.streams
+    }));
+    document.getElementById("teacherGrid").innerHTML = teachers.map(teacher =>
+      `<button class="card teacher-card" type="button" data-teacher="${teacher.id}" aria-label="View ${teacher.subject} teacher profile">
+        <span class="teacher-avatar" aria-hidden="true">${teacher.initials}</span>
+        <span><h3>${teacher.subject} Teacher</h3><p>Grades 9–12 • View profile and study notes</p></span>
+        <span class="teacher-arrow" aria-hidden="true">→</span>
+      </button>`
     ).join("");
 
     const exams = [
@@ -1198,6 +1220,43 @@
       });
     }
 
+    function openTeacher(teacherId) {
+      const teacher = teachers.find(item => item.id === teacherId);
+      if (!teacher) return;
+      const resources = noteResources
+        .filter(note => note.subject === teacher.subject)
+        .map(note => `<li><button class="teacher-resource-link" type="button" data-note-open="${note.grade}|${note.subject}">
+          <span>Grade ${note.grade} ${note.subject} study notes</span><span aria-hidden="true">Open →</span>
+        </button></li>`)
+        .join("");
+      const gradeList = teacher.grades.map(grade => `Grade ${grade}`).join(", ");
+      openReader({
+        kicker: "Teacher profile · School details pending",
+        title: `${teacher.subject} Teacher`,
+        subtitle: `${teacher.streams.join(" / ")} · Grades 9–12`,
+        content: `<p class="reader-intro"><strong>Profile data notice:</strong> The school has not supplied staff names, biographies, or experience details. This is a subject-teacher profile template; replace the marked fields with verified school information before presenting it as an actual staff member.</p>
+          <div class="teacher-profile-grid">
+            <div class="teacher-profile-field"><strong>Full name</strong><span>Not provided by the school</span></div>
+            <div class="teacher-profile-field"><strong>Subject(s) taught</strong><span>${teacher.subject}</span></div>
+            <div class="teacher-profile-field"><strong>Grades and stream</strong><span>${gradeList} · ${teacher.streams.join(", ")}</span></div>
+            <div class="teacher-profile-field"><strong>Teaching experience</strong><span>Not provided; school verification needed</span></div>
+            <div class="teacher-profile-field"><strong>Short bio</strong><span>Teacher biography and qualifications have not been supplied.</span></div>
+            <div class="teacher-profile-field"><strong>Office hours</strong><span>Ask the school office to confirm this teacher’s available hours.</span></div>
+          </div>
+          <h3>Study resources prepared for this subject</h3>
+          <p class="reader-intro">Open a grade-specific guide. These are synthesized drafts and are not verified against the official textbook unit sequence.</p>
+          <ul class="teacher-resource-list">${resources}</ul>
+          <h3>Ask an academic question</h3>
+          <p class="reader-intro">This static website has no messaging server. Your question is not transmitted or stored; after submitting, you can copy it and share it with the teacher or school office.</p>
+          <form class="teacher-question-form" id="teacherQuestionForm">
+            <label for="studentQuestion">Your question about ${teacher.subject}</label>
+            <textarea id="studentQuestion" name="question" required maxlength="1000" placeholder="Include the grade, topic or unit, and what you have tried."></textarea>
+            <button class="button button-primary" type="submit">Prepare question</button>
+            <div class="teacher-form-message" id="teacherFormMessage" role="status" hidden></div>
+          </form>`
+      });
+    }
+
     function openPaper(paperIndex) {
       const paper = entrancePapers[paperIndex];
       const selectedQuestions = paper.questions;
@@ -1238,6 +1297,11 @@
         openPaper(Number(paperButton.dataset.paper));
         return;
       }
+      const teacherCard = event.target.closest("[data-teacher]");
+      if (teacherCard) {
+        openTeacher(teacherCard.dataset.teacher);
+        return;
+      }
       if (event.target.closest("[data-reader-close]") || event.target === reader) {
         closeReader();
         return;
@@ -1272,6 +1336,20 @@
     });
 
     document.addEventListener("submit", event => {
+      const teacherForm = event.target.closest("#teacherQuestionForm");
+      if (teacherForm) {
+        event.preventDefault();
+        const question = teacherForm.elements.question.value.trim();
+        const message = teacherForm.querySelector("#teacherFormMessage");
+        if (!question) {
+          message.textContent = "Enter your academic question before preparing it.";
+          message.hidden = false;
+          return;
+        }
+        message.textContent = `Question prepared (not sent): “${question}” Copy it from the box above and share it with your teacher or school office.`;
+        message.hidden = false;
+        return;
+      }
       const form = event.target.closest("#paperForm");
       if (!form) return;
       event.preventDefault();
