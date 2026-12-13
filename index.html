@@ -1,1430 +1,591 @@
-<!DOCTYPE html>
-<html lang="om">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#153c32">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23153c32'/%3E%3Ctext x='50' y='68' text-anchor='middle' font-size='58' fill='white' font-family='Georgia'%3EH%3C/text%3E%3C/svg%3E">
-  <title>Hundee High School | Barnoota fi Qophii Entrance</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>Solutions &amp; Concentration | Chemistry Quiz</title>
   <style>
     :root {
-      --green: #153c32;
-      --green-2: #1d5948;
-      --green-soft: #edf5f1;
-      --gold: #dfa94a;
-      --ink: #18251f;
-      --muted: #6d7872;
-      --line: #dde6e1;
-      --surface: #ffffff;
-      --background: #f6f8f7;
+      color-scheme: light;
+      --ink: #182b28;
+      --muted: #64736e;
+      --paper: #f3f7f5;
+      --card: #fff;
+      --line: #dce7e2;
+      --green: #14734f;
+      --green-bg: #e5f5ec;
+      --red: #b83232;
+      --red-bg: #fff0ef;
+      --gold: #f1c66c;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--ink);
-      font-family: "Segoe UI", Arial, sans-serif;
-      line-height: 1.5;
-    }
-    button, input { font: inherit; }
-    button { cursor: pointer; }
-    a { color: inherit; }
-    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
-    .topbar {
-      height: 34px;
-      display: flex;
-      align-items: center;
-      background: #102e26;
-      color: #dfeae5;
-      font-size: 12px;
-    }
-    .topbar .container { display: flex; justify-content: space-between; }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255,255,255,.96);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(10px);
-    }
-    .navbar {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      margin-right: auto;
-      text-decoration: none;
-    }
-    .brand-mark {
-      width: 48px;
-      height: 48px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--green);
-      color: white;
-      border: 3px solid #d6e3de;
-      font-family: Georgia, serif;
-      font-size: 21px;
-      font-weight: 800;
-    }
-    .brand-copy strong { display: block; color: var(--green); font-family: Georgia, serif; font-size: 19px; line-height: 1.1; }
-    .brand-copy span { color: var(--muted); font-size: 11px; letter-spacing: .5px; text-transform: uppercase; }
-    nav { display: flex; align-items: center; gap: 5px; }
-    nav a {
-      padding: 10px 11px;
-      border-radius: 7px;
-      color: #46534d;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    nav a:hover, nav a.active { background: var(--green-soft); color: var(--green); }
-    .menu-button { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 8px; background: white; }
-    .hero {
-      min-height: 430px;
-      display: grid;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      background:
-        linear-gradient(90deg, rgba(15,48,38,.96) 0%, rgba(21,60,50,.88) 55%, rgba(21,60,50,.30) 100%),
-        linear-gradient(135deg, #8da89d, #304f43);
-      color: white;
-    }
-    .hero:after {
-      content: "";
-      position: absolute;
-      right: -100px;
-      bottom: -190px;
-      width: 500px;
-      height: 500px;
-      border: 70px solid rgba(255,255,255,.055);
-      border-radius: 50%;
-    }
-    .hero-copy { position: relative; z-index: 2; max-width: 620px; padding: 64px 0; }
-    .eyebrow { margin: 0 0 14px; color: #efc978; font-size: 12px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase; }
-    .hero h1 { max-width: 600px; margin: 0 0 18px; font-family: Georgia, serif; font-size: clamp(38px, 5vw, 58px); line-height: 1.05; letter-spacing: -.8px; }
-    .hero p { max-width: 550px; margin: 0 0 28px; color: #dbe7e2; font-size: 16px; }
-    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .button {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid transparent;
-      border-radius: 7px;
-      padding: 0 17px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 800;
-    }
-    .button-primary { background: var(--gold); color: #26342d; }
-    .button-primary:hover { background: #edbd68; }
-    .button-ghost { border-color: rgba(255,255,255,.38); color: white; }
-    .quick-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      width: min(740px, calc(100% - 40px));
-      margin: -42px auto 0;
-      position: relative;
-      z-index: 5;
-      border-radius: 12px;
-      background: white;
-      box-shadow: 0 14px 35px rgba(31,55,45,.12);
-    }
-    .quick-stat { display: flex; align-items: center; gap: 14px; min-height: 84px; padding: 16px 24px; }
-    .quick-stat + .quick-stat { border-left: 1px solid var(--line); }
-    .stat-icon { width: 42px; height: 42px; display: grid; flex: none; place-items: center; border-radius: 50%; background: var(--green-soft); color: var(--green); font-size: 19px; }
-    .quick-stat strong { display: block; color: var(--green); font-family: Georgia, serif; font-size: 20px; }
-    .quick-stat span { color: var(--muted); font-size: 12px; }
-    section { scroll-margin-top: 110px; padding: 70px 0 10px; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 24px; }
-    .section-heading h2 { margin: 5px 0 0; color: var(--green); font-family: Georgia, serif; font-size: 30px; }
-    .section-heading p { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
-    .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
-    .card {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--surface);
-      overflow: hidden;
-      box-shadow: 0 6px 18px rgba(32,50,41,.04);
-    }
-    .card-accent { height: 5px; background: var(--green); }
-    .card-body { padding: 20px; }
-    .card-kicker { color: var(--gold); font-size: 10px; font-weight: 900; letter-spacing: 1.2px; text-transform: uppercase; }
-    .card h3 { margin: 8px 0 8px; color: var(--green); font-family: Georgia, serif; font-size: 18px; }
-    .card p { min-height: 60px; margin: 0 0 16px; color: var(--muted); font-size: 13px; }
-    .card-link { border: 0; padding: 0; background: transparent; color: var(--green-2); font-size: 12px; font-weight: 800; }
-    .exam-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
-    .exam-item { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 14px; padding: 16px; }
-    .exam-number { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 9px; background: var(--green-soft); color: var(--green); font-family: Georgia, serif; font-size: 20px; font-weight: 800; }
-    .exam-item h3 { margin: 0 0 4px; font-size: 15px; }
-    .exam-item p { min-height: auto; margin: 0; }
-    .small-button { height: 36px; border: 1px solid #bfd0c8; border-radius: 7px; padding: 0 12px; background: white; color: var(--green); font-size: 12px; font-weight: 800; }
-    .filters { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .filter { height: 38px; border: 1px solid var(--line); border-radius: 7px; padding: 0 12px; background: white; color: #627068; font-size: 12px; font-weight: 800; }
-    .filter.active { border-color: #aec9bd; background: var(--green-soft); color: var(--green); }
-    .grade-label { width: 100%; margin: 0 0 2px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
-    .quiz-count { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
-    #noteFilters { display: grid; grid-template-columns: auto minmax(140px,1fr) auto minmax(180px,1.3fr) auto minmax(180px,1.3fr); align-items: center; gap: 10px; }
-    #noteFilters .grade-label { width: auto; margin: 0; }
-    .curriculum-notice { margin-top: 16px; }
-    @media (max-width: 720px) { #noteFilters { grid-template-columns: auto minmax(0,1fr); } }
-    .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
-    .question-card { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: white; }
-    .question-card .subject { color: var(--gold); font-size: 10px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
-    .question-card h3 { margin: 8px 0 14px; color: var(--ink); font-size: 15px; line-height: 1.55; }
-    .answer-list { display: grid; gap: 7px; }
-    .answer { min-height: 42px; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; background: #fff; color: #4d5953; text-align: left; font-size: 12px; }
-    .answer.correct { border-color: #75b296; background: #edf7f2; color: #2d7257; }
-    .answer.wrong { border-color: #dda1a1; background: #fff4f4; color: #9c4545; }
-    .answer:disabled { cursor: default; }
-    .explanation { display: none; margin-top: 12px; border-left: 3px solid var(--gold); padding: 10px 12px; background: #faf8f2; color: #5d625e; font-size: 12px; line-height: 1.55; }
-    .explanation.show { display: block; }
-    .video-section { padding-bottom: 70px; }
-    .video-card { display: grid; grid-template-columns: 1.35fr .65fr; overflow: hidden; min-height: 330px; }
-    .video-placeholder {
-      min-height: 330px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, #23483d, #102b22);
-      color: white;
-    }
-    .play-button { width: 68px; height: 68px; border: 0; border-radius: 50%; background: var(--gold); color: white; font-size: 24px; box-shadow: 0 10px 30px rgba(0,0,0,.22); }
-    .video-copy { display: flex; flex-direction: column; justify-content: center; padding: 30px; }
-    .video-copy h3 { margin: 7px 0 10px; color: var(--green); font-family: Georgia, serif; }
-    .video-copy p { color: var(--muted); font-size: 13px; }
-    .resource-card h3 { margin-top: 6px; }
-    .resource-card p { min-height: 72px; }
-    .resource-meta { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 12px; color: var(--muted); font-size: 11px; }
-    .teacher-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
-    .teacher-card { width: 100%; display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 12px; padding: 16px; color: inherit; text-align: left; cursor: pointer; transition: transform .16s, box-shadow .16s; }
-    .teacher-card:hover, .teacher-card:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(32,50,41,.12); outline: 2px solid #9bb9ab; outline-offset: 2px; }
-    .teacher-avatar { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--green-soft); color: var(--green); font-family: Georgia, serif; font-weight: 800; }
-    .teacher-card h3 { margin: 0 0 3px; font-size: 15px; }
-    .teacher-card p { min-height: auto; margin: 0; font-size: 12px; }
-    .teacher-arrow { color: var(--green-2); font-size: 20px; }
-    .teacher-profile-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 16px 0 24px; }
-    .teacher-profile-field { border: 1px solid var(--line); border-radius: 9px; padding: 13px; background: white; }
-    .teacher-profile-field strong { display: block; margin-bottom: 4px; color: var(--green); font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
-    .teacher-profile-field span { color: #56625b; font-size: 13px; }
-    .teacher-resource-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-    .teacher-resource-link { width: 100%; display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 11px 13px; background: white; color: var(--green); text-align: left; font-size: 13px; font-weight: 700; }
-    .teacher-resource-link:hover { background: var(--green-soft); }
-    .teacher-question-form { display: grid; gap: 10px; margin-top: 12px; }
-    .teacher-question-form label { color: var(--green); font-size: 12px; font-weight: 800; }
-    .teacher-question-form input, .teacher-question-form textarea { width: 100%; border: 1px solid #cdd9d3; border-radius: 7px; padding: 10px 12px; background: white; color: var(--ink); }
-    .teacher-question-form textarea { min-height: 100px; resize: vertical; }
-    .teacher-form-message { border-radius: 8px; padding: 12px; background: var(--green-soft); color: var(--green); font-size: 13px; }
-    .teacher-form-message[hidden] { display: none; }
-    .resource-card { cursor: pointer; transition: transform .16s, box-shadow .16s; }
-    .resource-card:hover, .resource-card:focus-visible { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(32,50,41,.12); outline: 2px solid #9bb9ab; outline-offset: 2px; }
-    .reader[hidden] { display: none; }
-    .reader { position: fixed; z-index: 100; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(13,31,24,.68); }
-    .reader-panel { width: min(900px, 100%); max-height: min(90vh, 960px); display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: var(--background); box-shadow: 0 24px 80px rgba(0,0,0,.3); }
-    .reader-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 26px; border-bottom: 1px solid var(--line); background: white; }
-    .reader-header h2 { margin: 3px 0 0; color: var(--green); font-family: Georgia, serif; font-size: 25px; }
-    .reader-header p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
-    .reader-close { width: 40px; height: 40px; flex: none; border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--green); font-size: 21px; }
-    .reader-body { overflow: auto; padding: 24px 26px 30px; }
-    .reader-intro { margin: 0 0 18px; border-left: 3px solid var(--gold); padding: 12px 15px; background: #fff; color: #536159; font-size: 13px; }
-    .reader-body h3 { margin: 24px 0 12px; color: var(--green); font-family: Georgia, serif; font-size: 19px; }
-    .reader-chapter { margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: white; }
-    .reader-chapter h4 { margin: 0 0 7px; color: var(--green); font-size: 15px; }
-    .reader-chapter h5 { margin: 14px 0 5px; color: var(--green-2); font-size: 12px; }
-    .reader-chapter p { margin: 0; color: #56625b; font-size: 13px; line-height: 1.65; }
-    .reader-list { margin: 0; padding-left: 20px; color: #56625b; font-size: 13px; line-height: 1.8; }
-    .paper-question { margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: white; }
-    .paper-question legend { max-width: 100%; padding: 0 4px; color: var(--ink); font-size: 14px; font-weight: 700; }
-    .paper-question h4 { margin: 0 0 10px; color: var(--ink); font-size: 14px; }
-    .paper-options { display: grid; gap: 7px; }
-    .paper-option { display: flex; align-items: flex-start; gap: 9px; border: 1px solid var(--line); border-radius: 7px; padding: 9px 11px; color: #56625b; cursor: pointer; font-size: 13px; }
-    .paper-option:has(input:checked) { border-color: #75b296; background: #edf7f2; }
-    .paper-option input { margin-top: 3px; accent-color: var(--green); }
-    .paper-submit-row { display: flex; justify-content: flex-end; gap: 12px; margin-top: 20px; }
-    .paper-message { margin: 12px 0 0; color: #a33b35; font-size: 13px; font-weight: 700; }
-    .paper-result { margin-top: 24px; border-top: 2px solid var(--line); padding-top: 8px; }
-    .paper-score { border-radius: 10px; padding: 18px; background: var(--green-soft); color: var(--green); text-align: center; }
-    .paper-score strong { display: block; font-family: Georgia, serif; font-size: 30px; }
-    .answer-key-item { margin: 10px 0; border-left: 3px solid #75b296; padding: 10px 13px; background: white; color: #56625b; font-size: 13px; line-height: 1.6; }
-    .answer-key-item.incorrect { border-left-color: #d58b7d; }
-    .reader-footer { display: flex; justify-content: space-between; gap: 12px; padding: 14px 26px; border-top: 1px solid var(--line); background: white; }
-    .reader-footer .button { min-height: 40px; }
-    body.reader-open { overflow: hidden; }
-    footer { background: #102e26; color: #d8e4df; }
-    .footer-inner { min-height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 12px; }
-    .footer-brand { font-family: Georgia, serif; font-size: 16px; font-weight: 800; }
-    .mobile-menu { display: none; }
-    @media (max-width: 900px) {
-      .navbar { gap: 12px; }
-      nav a { padding-inline: 8px; }
-      .cards { grid-template-columns: repeat(2, 1fr); }
-      .exam-list { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 720px) {
-      .topbar { display: none; }
-      .container { width: min(100% - 28px, 1120px); }
-      .navbar { min-height: 68px; }
-      .brand-copy strong { font-size: 16px; }
-      .brand-mark { width: 42px; height: 42px; }
-      .menu-button { display: grid; place-items: center; }
-      nav {
-        display: none;
-        position: absolute;
-        top: 68px;
-        left: 14px;
-        right: 14px;
-        padding: 8px;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        background: white;
-        box-shadow: 0 16px 35px rgba(30,45,38,.14);
-      }
-      nav.open { display: grid; }
-      nav a { display: block; padding: 12px; }
-      .hero { min-height: 390px; }
-      .hero-copy { padding: 50px 0; }
-      .hero h1 { font-size: 38px; }
-      .quick-stats { grid-template-columns: 1fr; width: calc(100% - 28px); }
-      .quick-stat { min-height: 76px; }
-      .quick-stat + .quick-stat { border-left: 0; border-top: 1px solid var(--line); }
-      section { padding-top: 54px; }
-      .section-heading { align-items: start; }
-      .section-heading p { display: none; }
-      .cards, .practice-grid { grid-template-columns: 1fr; }
-      .teacher-grid { grid-template-columns: 1fr; }
-      .teacher-profile-grid { grid-template-columns: 1fr; }
-      .exam-item { grid-template-columns: 48px 1fr; }
-      .exam-item .small-button { grid-column: 2; justify-self: start; }
-      .video-card { grid-template-columns: 1fr; }
-      .reader { padding: 8px; }
-      .reader-panel { max-height: 96vh; }
-      .reader-header, .reader-body { padding-inline: 16px; }
-      .reader-footer { padding-inline: 16px; }
-      .footer-inner { padding: 20px 0; flex-direction: column; align-items: flex-start; justify-content: center; }
+    body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.55; }
+    button { font: inherit; }
+    .top { background: #123c35; color: white; padding: 18px 22px; }
+    .top-inner, main { width: min(940px, calc(100% - 32px)); margin: 0 auto; }
+    .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--gold); color: #173c34; font-size: 20px; font-weight: 900; }
+    .brand small { display: block; color: #c9ddd5; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+    .brand strong { font-family: Georgia, serif; font-size: 17px; }
+    .score-pill { flex: none; border: 1px solid #52756b; border-radius: 999px; padding: 8px 14px; font-weight: 750; }
+    main { padding: 36px 0 64px; }
+    .intro { margin-bottom: 24px; }
+    .eyebrow { margin: 0 0 8px; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(30px, 5vw, 44px); letter-spacing: -.03em; line-height: 1.1; }
+    .intro p:last-child { max-width: 700px; margin: 12px 0 0; color: var(--muted); }
+    .toolbar { display: flex; align-items: center; gap: 14px; margin: 24px 0 18px; }
+    .progress-track { height: 9px; flex: 1; overflow: hidden; border-radius: 99px; background: #dfe9e4; }
+    .progress-fill { width: 0; height: 100%; background: var(--green); transition: width .2s ease; }
+    .progress-label { min-width: 106px; color: var(--muted); font-size: 13px; font-weight: 700; text-align: right; }
+    .question-card { padding: clamp(20px, 4vw, 32px); border: 1px solid var(--line); border-radius: 18px; background: var(--card); box-shadow: 0 12px 35px rgb(22 57 45 / 6%); }
+    .question-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .number-tag, .topic-tag { border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 800; }
+    .number-tag { background: #e9f3ee; color: var(--green); }
+    .topic-tag { background: #f8f2e5; color: #805d18; }
+    h2 { margin: 0 0 20px; font-size: clamp(19px, 3vw, 24px); line-height: 1.4; }
+    .options { display: grid; gap: 10px; }
+    .option { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--ink); text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+    .option:hover:not(:disabled) { transform: translateY(-1px); border-color: #80ae99; background: #f7fbf9; }
+    .option:focus-visible, .nav-button:focus-visible { outline: 3px solid #e6b94e; outline-offset: 2px; }
+    .option:disabled { cursor: default; }
+    .letter { display: grid; flex: none; width: 27px; height: 27px; place-items: center; border-radius: 8px; background: #edf2ef; font-size: 13px; font-weight: 850; }
+    .option.correct { border-color: #62a783; background: var(--green-bg); color: #125b3f; }
+    .option.correct .letter { background: var(--green); color: white; }
+    .option.incorrect { border-color: #df8d89; background: var(--red-bg); color: #982c2c; }
+    .option.incorrect .letter { background: var(--red); color: white; }
+    .feedback { display: none; margin-top: 18px; padding: 16px 18px; border-left: 4px solid var(--green); border-radius: 8px; background: #f0f8f3; }
+    .feedback.visible { display: block; }
+    .feedback.wrong { border-color: var(--red); background: #fff6f5; }
+    .feedback strong { display: block; margin-bottom: 5px; }
+    .feedback p { margin: 0; color: #42534d; }
+    .controls { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 22px; }
+    .nav-button { min-height: 43px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 10px; background: white; color: var(--ink); font-weight: 750; cursor: pointer; }
+    .nav-button.primary { border-color: var(--green); background: var(--green); color: white; }
+    .nav-button:disabled { opacity: .48; cursor: not-allowed; }
+    .completion { display: none; padding: 32px; border: 1px solid var(--line); border-radius: 18px; background: white; text-align: center; box-shadow: 0 12px 35px rgb(22 57 45 / 6%); }
+    .completion.visible { display: block; }
+    .completion h2 { margin-bottom: 8px; font-family: Georgia, serif; font-size: 30px; }
+    .final-score { margin: 8px 0 20px; color: var(--green); font-size: 24px; font-weight: 850; }
+    footer { padding: 0 16px 28px; color: var(--muted); font-size: 12px; text-align: center; }
+    @media (max-width: 560px) {
+      .top { padding: 14px 0; }
+      .brand strong { font-size: 14px; }
+      .brand small { font-size: 10px; }
+      .score-pill { padding: 7px 10px; font-size: 13px; }
+      .question-meta { align-items: flex-start; flex-direction: column; }
+      .controls { align-items: stretch; }
+      .nav-button { flex: 1; }
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="container"><span>Hundee High School</span><span>Barnoota • Sirna • Hojii</span></div>
-  </div>
-  <header>
-    <div class="container navbar">
-      <a class="brand" href="#" aria-label="Hundee High School home">
-        <span class="brand-mark">H</span>
-        <span class="brand-copy"><strong>Hundee High School</strong><span>Education & Excellence</span></span>
-      </a>
-      <nav id="mainNav" aria-label="Main navigation">
-        <a class="active" href="#home">Home</a>
-        <a href="#entrance">Entrance</a>
-        <a href="#notes">Study Notes</a>
-        <a href="#practice">Practice</a>
-        <a href="#teachers">Teachers</a>
-        <a href="#videos">Videos</a>
-      </nav>
-      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">H</div>
+        <div><small>Chemistry · Grade 10</small><strong>Hundee High School</strong></div>
+      </div>
+      <div class="score-pill" aria-live="polite">Score: <span id="score">0</span> / 50</div>
     </div>
   </header>
-
-  <main id="home">
-    <section class="hero" style="padding:0">
-      <div class="container">
-        <div class="hero-copy">
-          <p class="eyebrow">Hundee High School</p>
-          <h1>Barnoota gaarii, qophii fi turee karaa.</h1>
-          <p>Kitaabota, gaaffilee shaakala, fi qormaata entrance waliin garee isaanii irratti qajeelamee hojjedhu.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#practice">Practice Quizzes</a>
-            <a class="button button-ghost" href="#entrance">Entrance Papers</a>
-          </div>
-        </div>
-      </div>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Unit 2 · Solutions and Concentration</p>
+      <h1 id="page-title">Check your chemistry knowledge</h1>
+      <p>Answer 50 questions on mixtures, solubility, concentration, solution preparation, and solution stoichiometry. Choose an option to see immediate feedback and a clear explanation.</p>
     </section>
-
-    <div class="quick-stats" aria-label="Learning overview">
-      <div class="quick-stat"><span class="stat-icon">📚</span><div><strong>Grade 9–12</strong><span>Study resources</span></div></div>
-      <div class="quick-stat"><span class="stat-icon">✍️</span><div><strong>Practice</strong><span>Questions with answers</span></div></div>
-      <div class="quick-stat"><span class="stat-icon">🎓</span><div><strong>Entrance</strong><span>Exam preparation</span></div></div>
+    <div class="toolbar" aria-label="Quiz progress">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-label" id="progress-label">Question 1 of 50</div>
     </div>
-
-    <section id="entrance">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow" style="margin:0 0 5px">Exam Preparation</p><h2>Entrance Resources</h2></div><p>2018 E.C. entrance papers</p></div>
-        <div class="exam-list" id="examList"></div>
+    <section class="question-card" id="question-card" aria-live="polite">
+      <div class="question-meta">
+        <span class="number-tag" id="question-number">QUESTION 1</span>
+        <span class="topic-tag" id="question-topic"></span>
+      </div>
+      <h2 id="question-text"></h2>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback" role="status" aria-live="polite">
+        <strong id="feedback-heading"></strong>
+        <p id="feedback-explanation"></p>
+      </div>
+      <div class="controls">
+        <button class="nav-button" id="previous-button" type="button">Previous</button>
+        <button class="nav-button primary" id="next-button" type="button">Next question</button>
       </div>
     </section>
-
-    <section id="notes">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow" style="margin:0 0 5px">Learn</p><h2>Study Notes</h2></div><p>Grades 9–12 learning materials</p></div>
-        <div class="filters" id="noteFilters">
-          <label class="grade-label" for="gradeFilter">Grade</label>
-          <select class="filter" id="gradeFilter">
-            <option value="All">All grades</option>
-            <option value="9">Grade 9</option>
-            <option value="10">Grade 10</option>
-            <option value="11">Grade 11</option>
-            <option value="12">Grade 12</option>
-          </select>
-          <label class="grade-label" for="streamFilter">Stream</label>
-          <select class="filter" id="streamFilter">
-            <option value="All">All streams</option>
-            <option value="Natural Science">Natural Science</option>
-            <option value="Social Science">Social Science</option>
-          </select>
-          <label class="grade-label" for="subjectFilter">Subject</label>
-          <select class="filter" id="subjectFilter"><option value="All">All subjects</option></select>
-        </div>
-        <p class="reader-intro curriculum-notice"><strong>Curriculum note:</strong> These are synthesized study guides, not verified against the current official Ethiopian textbook editions. Unit names, order, and final-unit counts may differ; check your textbook and teacher’s syllabus.</p>
-        <p class="quiz-count" id="noteCount"></p>
-        <div class="cards" id="notesGrid"></div>
-      </div>
-    </section>
-
-    <section id="teachers">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow" style="margin:0 0 5px">Staff Resources</p><h2>Subject Teachers</h2></div><p>Curriculum areas for Grades 9–12</p></div>
-        <div class="teacher-grid" id="teacherGrid"></div>
-      </div>
-    </section>
-
-    <section id="practice">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow" style="margin:0 0 5px">Test Yourself</p><h2>Practice Questions</h2></div><p>Deebii fi ibsa deemaa</p></div>
-        <div class="filters" id="filters">
-          <span class="grade-label">Select Grade</span>
-          <button class="filter active" data-grade="9">Grade 9</button>
-          <button class="filter" data-grade="10">Grade 10</button>
-          <button class="filter" data-grade="11">Grade 11</button>
-          <button class="filter" data-grade="12">Grade 12</button>
-          <span class="grade-label" style="margin-top:8px">Select Subject</span>
-          <button class="filter active" data-filter="All">All Subjects</button>
-          <button class="filter" data-filter="English">English</button>
-          <button class="filter" data-filter="Science">Science</button>
-          <button class="filter" data-filter="Mathematics">Mathematics</button>
-        </div>
-        <p class="quiz-count" id="quizCount"></p>
-        <div class="practice-grid" id="practiceGrid"></div>
-      </div>
-    </section>
-
-    <section id="videos" class="video-section">
-      <div class="container">
-        <div class="section-heading"><div><p class="eyebrow" style="margin:0 0 5px">Watch & Learn</p><h2>Video Lessons</h2></div><p>Qajeelfama barnootaa</p></div>
-        <article class="card video-card">
-          <div class="video-placeholder"><button class="play-button" id="playLesson" aria-label="Play lesson">▶</button></div>
-          <div class="video-copy"><span class="card-kicker">Featured lesson</span><h3>Entrance English Guide</h3><p>Communication, grammar, vocabulary, and reading comprehension guide for Grade 12 entrance preparation.</p><button class="small-button" id="openYoutube">Open YouTube</button></div>
-        </article>
-      </div>
+    <section class="completion" id="completion" aria-live="polite">
+      <p class="eyebrow">Quiz complete</p>
+      <h2>Well done!</h2>
+      <p>You have answered all 50 questions.</p>
+      <p class="final-score" id="final-score"></p>
+      <button class="nav-button primary" id="restart-button" type="button">Review from the beginning</button>
     </section>
   </main>
-
-  <footer>
-    <div class="container footer-inner"><span class="footer-brand">Hundee High School</span><span>&copy; <span id="year"></span> Hundee High School. All rights reserved.</span></div>
-  </footer>
-
-  <div class="reader" id="reader" hidden aria-hidden="true">
-    <section class="reader-panel" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
-      <div class="reader-header">
-        <div><span class="card-kicker" id="readerKicker">Study resource</span><h2 id="readerTitle"></h2><p id="readerSubtitle"></p></div>
-        <button class="reader-close" type="button" data-reader-close aria-label="Close reading view">×</button>
-      </div>
-      <div class="reader-body" id="readerBody"></div>
-      <div class="reader-footer">
-        <button class="small-button" type="button" data-reader-close>← Back to resources</button>
-        <button class="button button-primary" type="button" data-reader-close>Close</button>
-      </div>
-    </section>
-  </div>
-
+  <footer>Read each question carefully. Your score counts each question once, on your first selection.</footer>
   <script>
-    const subjects = [
-      ["Mathematics", "Numbers, algebra, geometry, statistics and mathematical reasoning."],
-      ["English", "Reading, writing, grammar, literature and communication skills."],
-      ["Biology", "Cells, genetics, ecosystems, human biology and biodiversity."],
-      ["Chemistry", "Matter, atoms, chemical reactions, acids, bases and laboratory work."],
-      ["Physics", "Motion, forces, energy, electricity, waves and modern physics."],
-      ["Civics", "Citizenship, democracy, human rights, constitution and civic responsibility."],
-      ["History", "Ethiopian, African and world history, chronology and historical inquiry."],
-      ["Geography", "Maps, climate, population, landforms, economy and natural resources."],
-      ["ICT", "Computer systems, digital literacy, applications and responsible technology use."],
-      ["Afan Oromo", "Reading, writing, grammar, literature and communication in Afan Oromo."],
-      ["Career Guidance", "Personal planning, career choice, study skills and employability."],
-      ["Physical Education", "Fitness, team skills, health, movement and safe physical activity."]
+    "use strict";
+    const questions = [
+      {
+        topic: "Mixtures",
+        question: "Which statement best describes a mixture?",
+        options: ["It contains substances chemically bonded in a fixed ratio.", "It contains two or more substances physically combined in variable proportions.", "It is always a single pure substance.", "Its components can be separated only by chemical reactions."],
+        answer: 1,
+        explanation: "A mixture is made when substances are physically combined, not chemically bonded into a new compound. Its composition can vary, and its components can often be separated using physical methods."
+      },
+      {
+        topic: "Mixtures",
+        question: "Which example is a homogeneous mixture?",
+        options: ["Oil droplets dispersed in water", "Sand mixed with iron filings", "Salt completely dissolved in water", "Mud suspended in water"],
+        answer: 2,
+        explanation: "When salt dissolves completely, its particles are distributed uniformly throughout the water, so a sample from any part has the same composition. The other mixtures have visibly or microscopically distinct phases."
+      },
+      {
+        topic: "Mixtures",
+        question: "What is the defining feature of a heterogeneous mixture?",
+        options: ["Its composition is uniform everywhere.", "It contains only one chemical substance.", "Its components are chemically bonded.", "Its composition is not uniform throughout."],
+        answer: 3,
+        explanation: "A heterogeneous mixture has regions or phases with different compositions. For example, sand and water do not form a uniform mixture because the sand remains a separate phase."
+      },
+      {
+        topic: "Types of mixtures",
+        question: "Which observation is most characteristic of a suspension?",
+        options: ["Large particles may settle out when left standing.", "The mixture is always a single pure compound.", "Its particles are smaller than molecules.", "It cannot be separated by filtration."],
+        answer: 0,
+        explanation: "Suspensions contain relatively large dispersed particles. These particles can settle under gravity and are often large enough to be separated by ordinary filtration."
+      },
+      {
+        topic: "Types of mixtures",
+        question: "Which statement about a colloid is correct?",
+        options: ["Its dispersed particles always settle immediately.", "It is a pure substance with a fixed formula.", "Its particles remain dispersed and can scatter a beam of light.", "It must be transparent and colorless."],
+        answer: 2,
+        explanation: "Colloidal particles are larger than molecules but generally remain dispersed instead of settling rapidly. They scatter light, producing the Tyndall effect, which can distinguish a colloid from a true solution."
+      },
+      {
+        topic: "Solutions",
+        question: "In a sugar-water solution, which substance is the solvent?",
+        options: ["Sugar, because it is the dissolved substance", "Both substances equally", "Neither substance", "Water, because it dissolves the sugar"],
+        answer: 3,
+        explanation: "The solvent is the substance that dissolves the solute. In the usual sugar-water mixture, water is the solvent and sugar is the solute."
+      },
+      {
+        topic: "Solutions",
+        question: "What does it mean when a solution is described as unsaturated at a specified temperature?",
+        options: ["It contains less solute than the maximum amount that can dissolve at that temperature.", "It contains the maximum amount of dissolved solute.", "It must contain visible undissolved solute.", "Its solvent has completely evaporated."],
+        answer: 0,
+        explanation: "An unsaturated solution has not reached its solubility limit under the stated conditions. More solute can still dissolve at that temperature, provided enough solvent is available."
+      },
+      {
+        topic: "Solutions",
+        question: "A solution containing the maximum amount of dissolved solute at a given temperature is called:",
+        options: ["Dilute", "Saturated", "Unsaturated", "Supersolvent"],
+        answer: 1,
+        explanation: "A saturated solution holds the maximum equilibrium amount of solute under the specified conditions, usually a particular temperature and pressure. Adding more solute will not increase the dissolved amount at equilibrium."
+      },
+      {
+        topic: "Solutions",
+        question: "Which description best fits a supersaturated solution?",
+        options: ["It contains no dissolved solute.", "It contains less solute than an unsaturated solution.", "It contains more dissolved solute than a saturated solution normally holds under the same conditions.", "It always contains two liquid layers."],
+        answer: 2,
+        explanation: "A supersaturated solution contains more dissolved solute than the stable saturation amount at the same conditions. It is unstable, and disturbance or a seed crystal can cause excess solute to crystallize."
+      },
+      {
+        topic: "Dissolving",
+        question: "When an ionic solid dissolves in water, what happens to its ions?",
+        options: ["They become atoms and lose all charge.", "They remain in one solid crystal.", "They turn into water molecules.", "Water molecules surround and separate the ions."],
+        answer: 3,
+        explanation: "Polar water molecules attract the charged ions in an ionic crystal. They surround and separate the ions, stabilizing them in solution; this process is called hydration."
+      },
+      {
+        topic: "Dissolving",
+        question: "Why does stirring usually make a solid dissolve faster?",
+        options: ["It brings fresh solvent into contact with the solid surface.", "It changes the solid into a different element.", "It always increases the solution's solubility limit.", "It removes all solute particles from the liquid."],
+        answer: 0,
+        explanation: "Stirring carries dissolved particles away from the solid surface and brings fresh solvent to it. This increases the rate of dissolving, but for most solids it does not change the equilibrium solubility at a fixed temperature."
+      },
+      {
+        topic: "Dissolving",
+        question: "For most solid solutes, what is the usual effect of increasing temperature on solubility in water?",
+        options: ["Solubility always becomes zero.", "Solubility often increases, although exceptions exist.", "Solubility is guaranteed to decrease.", "The solute becomes a gas."],
+        answer: 1,
+        explanation: "Many solids become more soluble as temperature rises, but this is not universal; some show little change or become less soluble. The solubility curve for the particular substance determines the trend."
+      },
+      {
+        topic: "Dissolving",
+        question: "How does increasing pressure usually affect the solubility of a gas in a liquid?",
+        options: ["It has no effect on any gas.", "It causes the gas to precipitate as a solid.", "It increases gas solubility when the gas pressure above the liquid increases.", "It always lowers gas solubility."],
+        answer: 2,
+        explanation: "At a fixed temperature, a gas generally becomes more soluble in a liquid as the gas's partial pressure above the liquid increases. This relationship is described by Henry's law."
+      },
+      {
+        topic: "Dissolving",
+        question: "A cold carbonated drink is opened and fizzes. What is the main reason?",
+        options: ["Opening the container raises the gas pressure.", "The liquid converts carbon dioxide into oxygen.", "The drink becomes a suspension.", "The pressure above the liquid drops, so dissolved carbon dioxide escapes."],
+        answer: 3,
+        explanation: "The sealed drink contains carbon dioxide dissolved under pressure. Opening it lowers the pressure above the liquid, reducing gas solubility; carbon dioxide then leaves the solution as bubbles."
+      },
+      {
+        topic: "Solubility",
+        question: "What does a solubility value of 36 g per 100 g water at 20 °C mean?",
+        options: ["At 20 °C, about 36 g of that solute can dissolve in 100 g of water to form a saturated solution.", "The solution contains 36 g of water in every 100 g of solute.", "Exactly 36 g must dissolve at every temperature.", "The solute has a molar mass of 36 g/mol."],
+        answer: 0,
+        explanation: "Solubility is the maximum amount of solute that dissolves in a stated amount of solvent at a specified temperature (and, for gases, pressure). Here the reference is 100 g of water at 20 °C."
+      },
+      {
+        topic: "Solubility",
+        question: "At equilibrium in a saturated solution, which statement is true?",
+        options: ["Dissolving stops completely.", "The rate of dissolving equals the rate of crystallization.", "Every solute particle is outside the solution.", "The solution must be boiling."],
+        answer: 1,
+        explanation: "Saturation is a dynamic equilibrium: solute continues to dissolve while dissolved particles return to the solid. At equilibrium these opposing rates are equal, so the dissolved concentration stays constant."
+      },
+      {
+        topic: "Solubility",
+        question: "A solubility curve shows that 50 g of a solid dissolve in 100 g of water at 80 °C, but only 20 g at 20 °C. What may happen when a hot saturated solution is cooled to 20 °C?",
+        options: ["All of the water must freeze.", "The solubility at 20 °C becomes 50 g.", "About 30 g of solute may crystallize out.", "The solution becomes a gas."],
+        answer: 2,
+        explanation: "At 80 °C the solution holds 50 g dissolved, while at 20 °C only 20 g can remain dissolved in the same 100 g of water. The excess, about 30 g, can crystallize as the solution cools."
+      },
+      {
+        topic: "Concentration",
+        question: "Which expression gives mass percent of a solute in a solution?",
+        options: ["(mass of solution ÷ mass of solute) × 100%", "(moles of solute ÷ litres of solvent) × 100%", "(volume of solute ÷ mass of solution) × 100%", "(mass of solute ÷ mass of solution) × 100%"],
+        answer: 3,
+        explanation: "Mass percent compares the solute's mass with the total mass of the solution, then multiplies by 100. The total solution mass includes both solute and solvent."
+      },
+      {
+        topic: "Concentration",
+        question: "A mixture contains 12 g of salt in 108 g of water. What is the salt mass percent?",
+        options: ["10.0%", "11.1%", "12.0%", "90.0%"],
+        answer: 0,
+        explanation: "The solution mass is 12 g + 108 g = 120 g. Mass percent = (12 g ÷ 120 g) × 100% = 10.0%."
+      },
+      {
+        topic: "Concentration",
+        question: "What is the formula for volume percent of a liquid solute?",
+        options: ["(mass of solute ÷ volume of solution) × 100%", "(volume of solute ÷ volume of solution) × 100%", "(volume of solution ÷ volume of solute) × 100%", "(moles of solute ÷ mass of solution) × 100%"],
+        answer: 1,
+        explanation: "Volume percent is the volume of the liquid solute divided by the total volume of the solution, multiplied by 100%. The numerator and denominator must use consistent volume units."
+      },
+      {
+        topic: "Concentration",
+        question: "A solution contains 25 mL of ethanol in 100 mL of solution. What is its volume percent?",
+        options: ["0.25%", "4.0%", "25%", "75%"],
+        answer: 2,
+        explanation: "Volume percent = (volume of ethanol ÷ volume of solution) × 100% = (25 mL ÷ 100 mL) × 100% = 25% (v/v)."
+      },
+      {
+        topic: "Concentration",
+        question: "What is the mole fraction of component A in a mixture?",
+        options: ["Moles of A divided by the total moles of all components", "Mass of A divided by the total mass of solvent only", "Volume of A divided by the solution temperature", "Moles of solvent divided by the mass of A"],
+        answer: 0,
+        explanation: "The mole fraction of A is n(A) divided by the sum of the moles of every component. Mole fractions are dimensionless, and the mole fractions of all components add to 1."
+      },
+      {
+        topic: "Concentration",
+        question: "A solution contains 2 mol of solute and 8 mol of solvent. What is the solute mole fraction?",
+        options: ["0.80", "0.20", "0.25", "0.40"],
+        answer: 1,
+        explanation: "The total amount is 2 mol + 8 mol = 10 mol. The solute mole fraction is 2 mol ÷ 10 mol = 0.20."
+      },
+      {
+        topic: "Concentration",
+        question: "How is molarity defined?",
+        options: ["Moles of solvent per kilogram of solute", "Grams of solute per 100 g of solution", "Moles of solute per litre of solution", "Equivalents of solute per litre of solvent"],
+        answer: 2,
+        explanation: "Molarity (M) is the amount of solute in moles divided by the final volume of solution in litres. The volume is that of the whole solution, not just the solvent."
+      },
+      {
+        topic: "Concentration",
+        question: "What is the molarity of a solution containing 0.50 mol of solute in 2.0 L of solution?",
+        options: ["4.0 M", "2.5 M", "1.0 M", "0.25 M"],
+        answer: 3,
+        explanation: "Molarity = moles ÷ solution volume = 0.50 mol ÷ 2.0 L = 0.25 mol/L, or 0.25 M."
+      },
+      {
+        topic: "Concentration",
+        question: "How is molality defined?",
+        options: ["Moles of solute per kilogram of solvent", "Moles of solute per litre of solution", "Grams of solvent per mole of solute", "Moles of solvent per litre of solute"],
+        answer: 0,
+        explanation: "Molality (m) is moles of solute divided by kilograms of solvent. Unlike molarity, its denominator is solvent mass, not solution volume."
+      },
+      {
+        topic: "Concentration",
+        question: "A solution has 0.30 mol of solute dissolved in 0.60 kg of solvent. What is its molality?",
+        options: ["0.18 m", "0.50 m", "2.0 m", "5.0 m"],
+        answer: 1,
+        explanation: "Molality = moles of solute ÷ kilograms of solvent = 0.30 mol ÷ 0.60 kg = 0.50 mol/kg, or 0.50 m."
+      },
+      {
+        topic: "Concentration",
+        question: "Which statement correctly compares molarity and molality?",
+        options: ["Both always use kilograms of solution in the denominator.", "Molality changes with temperature because solvent mass changes.", "Molarity uses solution volume; molality uses solvent mass.", "Molarity and molality are names for mass percent."],
+        answer: 2,
+        explanation: "Molarity is based on litres of final solution, while molality is based on kilograms of solvent. Since volume can change with temperature but mass generally does not, molality is less temperature-dependent."
+      },
+      {
+        topic: "Concentration",
+        question: "What is the normality of a solution?",
+        options: ["Moles of solvent per litre of solution", "Mass of solute per kilogram of solvent", "Moles of solute per litre of solvent only", "Equivalents of reactive solute per litre of solution"],
+        answer: 3,
+        explanation: "Normality (N) is the number of equivalents of solute per litre of solution. The equivalent amount depends on the reaction being considered, so normality is reaction-dependent."
+      },
+      {
+        topic: "Concentration",
+        question: "For an acid-base reaction, a 1.0 M solution of sulfuric acid can provide up to two acid equivalents per mole. What is its normality for complete neutralization?",
+        options: ["2.0 N", "1.0 N", "0.50 N", "4.0 N"],
+        answer: 0,
+        explanation: "For complete neutralization, each mole of H2SO4 can donate two moles of H+. Its n-factor is 2, so N = M × n-factor = 1.0 × 2 = 2.0 N."
+      },
+      {
+        topic: "Concentration",
+        question: "Which concentration unit is generally not changed by temperature-related expansion of a solution?",
+        options: ["Molarity", "Molality", "Volume percent", "Grams per litre"],
+        answer: 1,
+        explanation: "Molality uses the mass of solvent, which does not appreciably change with temperature. Molarity and other volume-based units can change when a solution expands or contracts."
+      },
+      {
+        topic: "Concentration",
+        question: "A solution is made by dissolving 5.85 g of sodium chloride (molar mass 58.5 g/mol) to make 0.500 L of solution. What is its molarity?",
+        options: ["0.0100 M", "0.100 M", "0.200 M", "1.00 M"],
+        answer: 2,
+        explanation: "Moles of NaCl = 5.85 g ÷ 58.5 g/mol = 0.100 mol. Molarity = 0.100 mol ÷ 0.500 L = 0.200 M."
+      },
+      {
+        topic: "Solution preparation",
+        question: "When preparing a solution from a solid solute in a volumetric flask, when should the flask be filled to its calibration mark?",
+        options: ["Before adding the solute", "While solid is still stuck to the flask neck", "Before the solute has dissolved", "After the solute has dissolved and the solution has been brought to the mark"],
+        answer: 3,
+        explanation: "First dissolve the measured solute in less than the final volume of solvent. After it dissolves and the solution reaches the appropriate temperature, add solvent to the calibration mark and mix thoroughly."
+      },
+      {
+        topic: "Solution preparation",
+        question: "Why should the flask be mixed after diluting a solution to its final volume?",
+        options: ["To distribute solute uniformly throughout the solution", "To convert the solute into a different compound", "To increase the number of solute moles", "To remove the solvent from the flask"],
+        answer: 0,
+        explanation: "Mixing makes the concentration uniform throughout the volumetric flask. Dilution adds solvent but does not change the amount of solute, so thorough mixing is needed for a representative solution."
+      },
+      {
+        topic: "Dilution",
+        question: "Which relationship is used to calculate the concentration after dilution when the amount of solute stays constant?",
+        options: ["m₁ + V₁ = m₂ + V₂", "C₁V₁ = C₂V₂", "C₁ ÷ V₁ = C₂ ÷ V₂", "C₁C₂ = V₁V₂"],
+        answer: 1,
+        explanation: "During dilution, the number of moles of solute before and after is the same. Since moles = concentration × volume, C₁V₁ = C₂V₂."
+      },
+      {
+        topic: "Dilution",
+        question: "What volume of 2.0 M stock solution is needed to prepare 0.50 L of 0.40 M solution?",
+        options: ["0.050 L", "0.20 L", "0.10 L", "1.6 L"],
+        answer: 2,
+        explanation: "Use C₁V₁ = C₂V₂. V₁ = (0.40 M × 0.50 L) ÷ 2.0 M = 0.10 L, or 100 mL of stock solution. Add solvent until the final volume is 0.50 L."
+      },
+      {
+        topic: "Dilution",
+        question: "What happens to the number of moles of solute when a solution is diluted by adding pure solvent?",
+        options: ["It doubles.", "It becomes zero.", "It decreases in the same ratio as the volume.", "It remains constant."],
+        answer: 3,
+        explanation: "Adding solvent increases the total solution volume, lowering concentration, but it does not add or remove solute. Therefore the number of solute moles remains constant."
+      },
+      {
+        topic: "Dilution",
+        question: "A 100 mL sample of 3.0 M solution is diluted to a total volume of 600 mL. What is the new concentration?",
+        options: ["0.50 M", "0.05 M", "1.5 M", "18 M"],
+        answer: 0,
+        explanation: "Using C₁V₁ = C₂V₂, C₂ = (3.0 M × 100 mL) ÷ 600 mL = 0.50 M. The same volume units can be used on both sides."
+      },
+      {
+        topic: "Solution stoichiometry",
+        question: "In a balanced chemical equation, what does the coefficient ratio tell you?",
+        options: ["The relative masses of all solutions", "The relative numbers of moles of reacting substances", "The volume of each solid at room temperature", "The concentration of every reactant"],
+        answer: 1,
+        explanation: "Balanced coefficients give the stoichiometric mole ratios between reactants and products. These ratios let you convert from moles of one substance to moles of another."
+      },
+      {
+        topic: "Solution stoichiometry",
+        question: "How many moles are present in 0.250 L of a 0.80 M solution?",
+        options: ["0.032 mol", "3.2 mol", "0.20 mol", "2.0 mol"],
+        answer: 2,
+        explanation: "Moles = molarity × volume in litres = 0.80 mol/L × 0.250 L = 0.20 mol."
+      },
+      {
+        topic: "Solution stoichiometry",
+        question: "For the reaction HCl + NaOH → NaCl + H₂O, how many moles of NaOH are required to neutralize 0.30 mol of HCl?",
+        options: ["0.15 mol", "0.60 mol", "0.90 mol", "0.30 mol"],
+        answer: 3,
+        explanation: "The balanced equation has a 1:1 mole ratio between HCl and NaOH. Therefore 0.30 mol of HCl requires 0.30 mol of NaOH for complete neutralization."
+      },
+      {
+        topic: "Solution stoichiometry",
+        question: "What amount of NaOH is present in 25.0 mL of 0.200 M NaOH?",
+        options: ["0.00500 mol", "0.0500 mol", "0.500 mol", "5.00 mol"],
+        answer: 0,
+        explanation: "Convert 25.0 mL to 0.0250 L, then calculate moles = 0.200 mol/L × 0.0250 L = 0.00500 mol."
+      },
+      {
+        topic: "Solution stoichiometry",
+        question: "A reaction requires 2 mol of A for every 1 mol of B. How many moles of A react completely with 0.40 mol of B?",
+        options: ["0.20 mol", "0.80 mol", "0.40 mol", "1.20 mol"],
+        answer: 1,
+        explanation: "The stoichiometric ratio is 2 mol A for 1 mol B. Thus 0.40 mol B × (2 mol A ÷ 1 mol B) = 0.80 mol A."
+      },
+      {
+        topic: "Solution stoichiometry",
+        question: "What does the equivalence point in an acid-base titration represent?",
+        options: ["The point where the indicator first changes color, regardless of reaction.", "The point where the acid has evaporated.", "The point at which acid and base have reacted in the stoichiometric amounts given by the balanced equation.", "The point where the solution must have pH 7 in every titration."],
+        answer: 2,
+        explanation: "At the equivalence point, the acid and base have been mixed in exactly the stoichiometric amounts required by their balanced reaction. The pH is not always 7; it depends on the acid and base strengths."
+      },
+      {
+        topic: "Solution stoichiometry",
+        question: "A 20.0 mL sample of monoprotic acid is neutralized by 15.0 mL of 0.100 M NaOH. What is the acid concentration?",
+        options: ["0.0500 M", "0.0750 M", "0.150 M", "0.100 M"],
+        answer: 3,
+        explanation: "For a monoprotic acid reacting 1:1 with NaOH, moles of acid equal moles of base. Base moles = 0.100 mol/L × 0.0150 L = 0.00150 mol. Acid concentration = 0.00150 mol ÷ 0.0200 L = 0.0750 M."
+      },
+      {
+        topic: "Solution stoichiometry",
+        question: "Which procedure is best for finding the concentration of an unknown acid using a standard base?",
+        options: ["Titrate a measured acid sample with the standard base and use the balanced equation and delivered volume.", "Add an unknown amount of water until the acid changes color.", "Weigh the empty flask and assume its mass is the acid concentration.", "Measure the acid's temperature and use it as its molarity."],
+        answer: 0,
+        explanation: "In a titration, a standard solution of known concentration is delivered to a measured sample until the reaction reaches its endpoint. The balanced equation relates the moles used to the unknown acid concentration."
+      },
+      {
+        topic: "Solution stoichiometry",
+        question: "What does it mean if one reactant is the limiting reactant?",
+        options: ["It is present in excess after the reaction ends.", "It is consumed first and limits the maximum amount of product formed.", "It must be a solvent.", "It is the reactant with the largest coefficient."],
+        answer: 1,
+        explanation: "The limiting reactant is used up first according to the balanced equation. Once it is consumed, the reaction cannot form more product, even if another reactant remains."
+      },
+      {
+        topic: "Solutions",
+        question: "Which statement about the concentration of a solution is correct?",
+        options: ["Concentration tells only the total volume of solvent.", "Concentration is independent of the amount of solute.", "Concentration expresses the amount of solute relative to a specified amount of solution or solvent.", "Concentration can be described only with molarity."],
+        answer: 2,
+        explanation: "Concentration measures how much solute is present compared with a defined amount of solution or solvent. It can be expressed in many units, including percent, mole fraction, molarity, molality, and normality."
+      },
+      {
+        topic: "Dissolving",
+        question: "Why is the phrase “like dissolves like” useful when predicting solubility?",
+        options: ["Substances with similar polarity and intermolecular forces tend to interact favorably and mix.", "Every substance dissolves best in water.", "Only substances with identical formulas can mix.", "A solute dissolves only when it has a higher boiling point than the solvent."],
+        answer: 0,
+        explanation: "Substances with similar polarity and intermolecular forces usually form favorable solute-solvent interactions. Polar substances often dissolve well in polar solvents, while nonpolar substances are more compatible with nonpolar solvents."
+      },
+      {
+        topic: "Solubility",
+        question: "Why does a powdered solid often dissolve faster than the same mass of one large crystal?",
+        options: ["Powder always has greater solubility.", "Powder exposes more surface area to the solvent.", "The powder has a different chemical formula.", "The crystal must first become a gas."],
+        answer: 1,
+        explanation: "Breaking a solid into smaller pieces increases its total surface area in contact with the solvent. More contact area allows dissolving to occur faster, though it does not necessarily change the solubility limit."
+      },
     ];
 
-    const gradeFocus = {
-      "9": "Build foundational knowledge, subject vocabulary, observation, and core problem-solving skills.",
-      "10": "Connect core concepts, interpret evidence, and apply methods to familiar problems.",
-      "11": "Develop deeper subject understanding, independent analysis, and multi-step applications.",
-      "12": "Consolidate concepts, practise exam reasoning, and communicate answers precisely."
-    };
-    const noteOutlines = {
-      "Mathematics": {
-        chapters: [
-          ["Number and algebra", "Represent numbers and quantities, simplify expressions, solve equations, and check solutions by substitution."],
-          ["Functions and relationships", "Use tables, graphs, and rules to describe how one quantity changes with another; identify domain, range, and rate of change."],
-          ["Geometry, measurement and data", "Apply angle, shape, area, and volume properties; collect data and summarize it with suitable measures and graphs."]
-        ],
-        terms: ["Variable: a symbol for an unknown or changing quantity.", "Function: a rule assigning each allowed input exactly one output.", "Mean = sum of values ÷ number of values.", "Rectangle area = length × width; triangle area = ½ × base × height."],
-        takeaways: ["Show each step and keep units with measurements.", "Check algebraic answers in the original equation.", "Choose a graph or table when it makes a relationship clearer."]
-      },
-      "English": {
-        chapters: [
-          ["Reading comprehension", "Identify a text's main idea, supporting details, purpose, tone, and meaning of unfamiliar words from context."],
-          ["Grammar and usage", "Use tense consistently, match subjects and verbs, form clauses, and choose articles, pronouns, and prepositions carefully."],
-          ["Writing and communication", "Plan a clear paragraph with a topic sentence, evidence, and conclusion; revise for organization, audience, and accuracy."]
-        ],
-        terms: ["Main idea: the central point a passage communicates.", "Clause: a group of words containing a subject and a verb.", "Active voice: the subject performs the action; passive voice: the subject receives it.", "A paragraph develops one central idea with relevant supporting details."],
-        takeaways: ["Use evidence from the passage rather than assumptions.", "Review agreement, punctuation, and verb tense.", "Organize writing before drafting and proofread the final version."]
-      },
-      "Biology": {
-        chapters: [
-          ["Cells and organization", "Compare cell structures and explain how specialized cells form tissues, organs, and systems."],
-          ["Life processes and inheritance", "Relate nutrition, respiration, transport, and reproduction to organism survival; describe how inherited information is passed on."],
-          ["Ecology and environment", "Trace energy through food chains, explain interactions among organisms, and evaluate human effects on ecosystems."]
-        ],
-        terms: ["Cell: the smallest structural and functional unit of life.", "Photosynthesis: light-driven production of glucose from carbon dioxide and water.", "Ecosystem: organisms interacting with one another and their physical environment.", "Gene: a section of DNA carrying inherited information."],
-        takeaways: ["Use diagrams to show structure and process clearly.", "Distinguish energy flow from nutrient cycling.", "Support explanations with observations or biological evidence."]
-      },
-      "Chemistry": {
-        chapters: [
-          ["Matter and atomic structure", "Classify substances, describe particles in solids, liquids, and gases, and relate atomic structure to elements."],
-          ["Reactions and equations", "Recognize evidence of chemical change, represent reactions with equations, and apply conservation of atoms."],
-          ["Solutions, acids and bases", "Describe dissolving and concentration, compare acidic and basic solutions, and use indicators safely."]
-        ],
-        terms: ["Atom: the smallest unit of an element that retains its chemical identity.", "Element: a pure substance made of one type of atom.", "Mixture: substances physically combined and separable by physical methods.", "Conservation of mass: total mass remains constant in a closed chemical reaction."],
-        takeaways: ["Balance equations by changing coefficients, not formulas.", "Distinguish physical changes from reactions that form new substances.", "Follow laboratory safety instructions and record observations precisely."]
-      },
-      "Physics": {
-        chapters: [
-          ["Motion and forces", "Describe motion using distance, displacement, speed, and acceleration; use forces to explain changes in motion."],
-          ["Energy and waves", "Track energy transfers and transformations; describe wave properties such as frequency, wavelength, and amplitude."],
-          ["Electricity and practical investigation", "Model simple circuits, relate current and potential difference, and plan fair measurements with suitable units."]
-        ],
-        terms: ["Speed = distance ÷ time.", "Acceleration = change in velocity ÷ time.", "Force is measured in newtons (N); mass is measured in kilograms (kg).", "For a simple circuit, components must form a complete conducting path."],
-        takeaways: ["State units and show substitutions in calculations.", "Draw labelled force and circuit diagrams.", "Compare measured results with the physical model and discuss uncertainty."]
-      },
-      "Civics": {
-        chapters: [
-          ["Citizenship and identity", "Explain rights, responsibilities, shared identity, and ways citizens participate constructively in community life."],
-          ["Constitution and public institutions", "Explore constitutional principles, rule of law, public institutions, and why accountability matters."],
-          ["Democracy, rights and peace", "Discuss participation, equality, dialogue, conflict resolution, and protection of human rights."]
-        ],
-        terms: ["Rule of law: everyone, including public authorities, is accountable under law.", "Constitution: the fundamental framework defining government and citizens' rights.", "Active citizenship: informed and responsible participation in public and community life.", "Accountability: an obligation to explain decisions and accept responsibility."],
-        takeaways: ["Distinguish a right from a responsibility while recognizing both matter.", "Use respectful dialogue when comparing civic viewpoints.", "Connect civic principles to practical community examples."]
-      },
-      "History": {
-        chapters: [
-          ["Historical evidence and chronology", "Ask historical questions, distinguish primary and secondary sources, and place events in a reliable sequence."],
-          ["Ethiopian and African histories", "Examine peoples, states, trade, culture, and change in Ethiopian and African contexts using evidence."],
-          ["Modern history and interpretation", "Compare accounts of change and continuity, identify causes and consequences, and assess source perspective."]
-        ],
-        terms: ["Primary source: evidence created during the period being studied.", "Chronology: arrangement of events in time order.", "Cause: a factor that helps bring about an event; consequence: an outcome.", "Historical interpretation: an evidence-based explanation of the past."],
-        takeaways: ["Support claims with evidence and identify the source.", "Consider multiple causes instead of assuming one explanation.", "Separate what a source states from what you infer."]
-      },
-      "Geography": {
-        chapters: [
-          ["Maps, place and physical processes", "Read scale, direction, symbols, and coordinates; explain how landforms and climate shape places."],
-          ["People, settlement and economy", "Explore population distribution, migration, settlement patterns, livelihoods, and links between people and resources."],
-          ["Environment and sustainable development", "Assess resource use, hazards, and environmental change; propose practical actions for sustainability."]
-        ],
-        terms: ["Scale: the relationship between distance on a map and distance on the ground.", "Population density = population ÷ land area.", "Weather: short-term atmospheric conditions; climate: long-term patterns.", "Sustainability: meeting present needs while protecting future generations' capacity."],
-        takeaways: ["Read a map key and scale before interpreting mapped information.", "Explain patterns using both physical and human factors.", "Use evidence from maps, data, and local examples."]
-      },
-      "ICT": {
-        chapters: [
-          ["Computer systems and data", "Describe hardware, software, input, processing, storage, and output; distinguish data from useful information."],
-          ["Digital tools and computational thinking", "Use productivity tools and break problems into clear steps, patterns, and algorithms."],
-          ["Networks, safety and citizenship", "Explain basic network concepts and practise privacy, security, respectful communication, and responsible digital use."]
-        ],
-        terms: ["Hardware: physical parts of a computer system.", "Software: instructions and programs used by a computer.", "Algorithm: a finite, ordered set of steps for solving a problem.", "Strong passphrase: a long, unique secret that is difficult to guess."],
-        takeaways: ["Save work with clear filenames and keep backups.", "Protect accounts and never share private credentials.", "Check information sources before trusting or sharing content."]
-      },
-      "Afan Oromo": {
-        chapters: [
-          ["Dubbisa fi hubannoo", "Barreeffama dubbisuun yaada ijoo, ragaa deeggaruu, kaayyoo barreessaa, fi hiika jechootaa adda baasi."],
-          ["Caasluga fi ijaarsa afaanii", "Jechoota, himoota, tartiiba yaadaa, qubeessuu fi mallattoo tuqaalee sirnaan fayyadami."],
-          ["Barreessuu fi afaaniin ibsuu", "Yaada kee karoorsii; seensa, qaama, fi xumura qabuun barreessi; dubbii ifa ta'een dhiheessi."]
-        ],
-        terms: ["Yaada ijoo: ergaa guddaa barreeffamni tokko dabarsu.", "Ragaa: yaada tokko deeggaruuf odeeffannoo ykn fakkeenya dhihaatu.", "Caasluga: seera jechootaafi himoota ittiin ijaaran.", "Keeyyata: himoota yaada tokko irratti xiyyeeffatan."],
-        takeaways: ["Dubbisa keessaa ragaa filadhu; hiika hin tilmaamin.", "Barreeffama kee sirreessi; qubeessuu fi tuqaalee ilaali.", "Yaada tartiibaan, Afaan Oromo sirrii fi ifa ta'een ibsi."]
-      },
-      "Career Guidance": {
-        chapters: [
-          ["Self-awareness and strengths", "Identify interests, values, skills, and areas for growth; use reflection to set realistic learning goals."],
-          ["Education and career pathways", "Explore how subjects, training, and qualifications connect with possible further study and work pathways."],
-          ["Planning and employability", "Practise decision-making, communication, teamwork, time management, and steps for a flexible career plan."]
-        ],
-        terms: ["Transferable skill: a skill useful across different roles and settings.", "Goal: a clear result to work toward within a stated timeframe.", "Pathway: a sequence of learning and experiences toward a future direction.", "Reflection: reviewing experience to identify learning and next steps."],
-        takeaways: ["Base choices on interests, evidence, and current information.", "Break long-term plans into achievable next steps.", "Career plans can change as new skills and opportunities develop."]
-      },
-      "Physical Education": {
-        chapters: [
-          ["Fitness and wellbeing", "Understand components of fitness and plan safe activity that supports health and personal improvement."],
-          ["Movement and games", "Practise movement skills, tactics, fair play, teamwork, and decision-making in individual and team activities."],
-          ["Health, safety and training", "Use warm-ups, hydration, safe technique, and recovery; understand how regular activity supports wellbeing."]
-        ],
-        terms: ["Endurance: ability to sustain activity over time.", "Flexibility: range of movement around a joint.", "Warm-up: gradual preparation of the body for activity.", "Progressive overload: gradually increasing training demand as fitness improves."],
-        takeaways: ["Choose activity appropriate to ability and surroundings.", "Respect rules, teammates, opponents, and safety instructions.", "Track progress and allow recovery between demanding sessions."]
-      }
-    };
+    const scoreElement = document.getElementById("score");
+    const progressFill = document.getElementById("progress-fill");
+    const progressLabel = document.getElementById("progress-label");
+    const questionNumber = document.getElementById("question-number");
+    const questionTopic = document.getElementById("question-topic");
+    const questionText = document.getElementById("question-text");
+    const optionsElement = document.getElementById("options");
+    const feedback = document.getElementById("feedback");
+    const feedbackHeading = document.getElementById("feedback-heading");
+    const feedbackExplanation = document.getElementById("feedback-explanation");
+    const questionCard = document.getElementById("question-card");
+    const completion = document.getElementById("completion");
+    const previousButton = document.getElementById("previous-button");
+    const nextButton = document.getElementById("next-button");
+    const answers = Array(questions.length).fill(null);
+    let currentIndex = 0;
+    let score = 0;
 
-    const gradeChapters = {
-      "9": ["Foundations and essential vocabulary", "Core concepts and guided examples", "Practice, observation and review"],
-      "10": ["Core principles and connections", "Applications and worked examples", "Evidence, analysis and review"],
-      "11": ["Advanced concepts and models", "Multi-step applications", "Independent analysis and review"],
-      "12": ["Concept consolidation", "Exam-style applications", "Revision, evaluation and next steps"]
-    };
+    function renderQuestion() {
+      const current = questions[currentIndex];
+      questionNumber.textContent = `QUESTION ${currentIndex + 1}`;
+      questionTopic.textContent = current.topic;
+      questionText.textContent = current.question;
+      progressLabel.textContent = `Question ${currentIndex + 1} of ${questions.length}`;
+      progressFill.style.width = `${(currentIndex / questions.length) * 100}%`;
+      optionsElement.replaceChildren();
 
-    const gradeLearningFocus = {
-      "9": "Build foundational vocabulary, understand basic relationships, and practise with familiar examples.",
-      "10": "Connect core ideas, interpret representations, and apply concepts to everyday and Ethiopian contexts.",
-      "11": "Analyze more complex systems, use evidence, and solve multi-step subject problems independently.",
-      "12": "Integrate prior learning, evaluate evidence, and practise clear, exam-ready explanations."
-    };
-    const gradeExampleExtensions = {
-      "9": "write down the key terms, show each step, and check the result using a familiar example.",
-      "10": "represent the same idea in a table, diagram, or calculation and explain what the evidence shows.",
-      "11": "compare two possible methods, state your assumptions, and justify the conclusion with evidence.",
-      "12": "connect this idea to another unit, evaluate the limits of the example, and write a concise exam-style conclusion."
-    };
-    const gradeUnitStages = {
-      "9": ["Foundations", "Core ideas", "Guided applications", "Observation and inquiry", "Local examples", "Synthesis and review"],
-      "10": ["Principles and language", "Representations and models", "Applied reasoning", "Investigation and evidence", "Ethiopian contexts", "Synthesis and review"],
-      "11": ["Advanced concepts", "Quantitative and critical methods", "Systems and relationships", "Case studies", "Independent investigation", "Integration and review"],
-      "12": ["Concept consolidation", "Models and calculations", "Applied analysis", "Contemporary contexts", "Exam-style application", "Evaluation and revision"]
-    };
-    const studySubjects = [
-      {
-        name: "Mathematics", streams: ["Natural Science","Social Science"],
-        units: [
-          ["Number systems and algebra", "Representations, equations and functions", "Geometry and spatial reasoning", "Measurement and trigonometry", "Statistics and probability", "Mathematical modelling and reasoning"],
-          [
-            ["Compare integers, rational numbers, and real-number representations; use algebraic symbols to express patterns and simplify equivalent expressions.",["Integer: a whole number, its negative, or zero.","Rational number: a number expressible as a ratio of integers."],["Order of operations: brackets, powers, multiplication/division, addition/subtraction."],"A household budget of 1,200 birr with 15% reserved for transport leaves 1,020 birr for other costs.",["Show each operation clearly.","Check results by estimation and substitution."]],
-            ["Translate between a rule, table, graph, and equation. Solve linear equations by applying the same operation to both sides and interpret a solution in context.",["Variable: a symbol representing an unknown or changing quantity.","Function: a rule assigning each allowed input exactly one output."],["For y = mx + c, m is the rate of change and c is the value when x = 0."],"If a taxi charges a 40-birr starting fee plus 12 birr per kilometre, the cost model is C = 40 + 12d.",["Identify what each variable represents.","Test a solution in the original equation."]],
-            ["Use angle facts, triangle properties, similarity, and coordinate diagrams to justify geometric conclusions rather than relying only on appearance.",["Congruent shapes have equal corresponding sides and angles.","Similar shapes have equal corresponding angles and proportional sides."],["Triangle angle sum = 180°; rectangle area = length × width."],"A scale drawing uses 1 cm for 2 m; a 4.5 cm wall on the drawing represents 9 m.",["Label diagrams and state the property used.","Keep units consistent in every measurement."]],
-            ["Relate units and scale to real measurements; apply ratios, right-triangle reasoning, and appropriate trigonometric relationships when introduced.",["Scale: the ratio between a representation and its real size.","Hypotenuse: the longest side of a right-angled triangle."],["sin θ = opposite/hypotenuse; cos θ = adjacent/hypotenuse; tan θ = opposite/adjacent."],"For a 3 m ladder 2 m from a wall, the height reached is √(3² − 2²) = √5 m.",["Sketch the situation before calculating.","Choose a formula that matches known sides and angles."]],
-            ["Collect and organize data, select a suitable centre or spread measure, and describe chance using outcomes and sample spaces.",["Mean: total of values divided by the number of values.","Probability: a number from 0 to 1 describing the chance of an event."],["Range = maximum − minimum; P(event) = favourable outcomes / equally likely outcomes."],"A fair six-sided die has P(rolling an even number) = 3/6 = 1/2.",["Describe the group represented by the data.","Check that probabilities lie between 0 and 1."]],
-            ["Turn a real question into a mathematical representation, state assumptions, solve, and interpret whether the result is reasonable for its context.",["Model: a simplified mathematical representation of a real situation.","Estimate: an approximate value used to check plausibility."],["Percentage change = (new − original)/original × 100%."],"If 5 notebooks cost 175 birr, a proportional model estimates 8 notebooks cost 175 × 8/5 = 280 birr.",["Explain assumptions and the meaning of the answer.","Use estimation to detect calculation errors."]]
-          ]
-        ]
-      },
-      {
-        name: "Physics", streams: ["Natural Science"],
-        units: [
-          ["Measurement, vectors and motion", "Forces and Newton's laws", "Work, energy and power", "Waves, sound and light", "Electricity and magnetism", "Thermal, modern physics and investigation"],
-          [
-            ["Measure physical quantities with suitable units, distinguish scalars from vectors, and describe motion using displacement, velocity, and acceleration.",["Scalar: a quantity with magnitude only.","Vector: a quantity with magnitude and direction."],["Speed = distance/time; acceleration = change in velocity/time."],"A student walks 120 m in 60 s; average speed is 2 m/s.",["Use SI units and record measurement precision.","Choose a direction convention for vector problems."]],
-            ["Explain how forces change motion and apply Newton's laws to balanced and unbalanced situations, including friction and momentum.",["Resultant force: vector sum of forces acting on an object.","Inertia: resistance to a change in motion."],["F = ma; momentum p = mv."],"A 2 kg trolley accelerating at 1.5 m/s² has a resultant force of 3 N.",["Draw a force diagram before calculating.","Action and reaction act on different objects."]],
-            ["Track energy transfers and distinguish work from power; use conservation of energy to explain motion and simple machines.",["Work: energy transferred when a force moves an object through a distance.","Power: rate of energy transfer or work."],["W = Fd (parallel force); P = W/t; gravitational potential energy = mgh."],"Lifting a 5 kg load by 2 m transfers about 98 J of gravitational potential energy using g ≈ 9.8 m/s².",["State the system and energy transfers.","Use joules for energy and watts for power."]],
-            ["Describe wave properties and use reflection, refraction, and sound behaviour to explain observations and simple optical devices.",["Wavelength: distance between corresponding points on successive waves.","Frequency: number of complete cycles per second."],["v = fλ."],"A wave with frequency 4 Hz and wavelength 2 m travels at 8 m/s.",["Do not confuse amplitude with wavelength.","Draw incident and reflected rays with angles measured from the normal."]],
-            ["Model current in circuits and magnetic effects of current; compare series and parallel paths and apply electrical relationships safely.",["Current: rate of charge flow, measured in amperes.","Potential difference: energy transferred per unit charge."],["V = IR; electrical power P = VI."],"A 6 Ω lamp connected to 12 V draws I = 12/6 = 2 A.",["Check circuit diagrams before connecting components.","Never investigate mains electricity directly."]],
-            ["Relate heating to particle motion, distinguish temperature from thermal energy, and use evidence to discuss modern physics and experimental uncertainty.",["Thermal equilibrium: bodies have equal temperature and no net heat flow.","Half-life: time for half the unstable nuclei in a sample to decay."],["Q = mcΔT; density ρ = m/V."],"Heating 0.5 kg of water by 10°C needs about 0.5 × 4200 × 10 = 21,000 J.",["Identify controlled and measured variables.","Include uncertainty when comparing experimental results."]]
-          ]
-        ]
-      },
-      {
-        name: "Chemistry", streams: ["Natural Science"],
-        units: [
-          ["Matter and atomic structure", "Periodic table and chemical bonding", "Chemical reactions and quantities", "States, mixtures and solutions", "Acids, energy and reaction rates", "Organic chemistry and the environment"],
-          [
-            ["Classify elements, compounds, and mixtures; use particle ideas to explain states and connect atomic structure to identity.",["Element: substance containing one kind of atom.","Isotope: atoms of an element with different neutron numbers."],["Mass number = protons + neutrons; atomic number = protons."],"A sample of salty water is a mixture because salt and water retain distinct identities and can be separated physically.",["Distinguish a pure substance from a mixture.","Use particle diagrams to explain observations."]],
-            ["Use periodic-table position to describe recurring properties and explain how atoms form ionic, covalent, or metallic bonds.",["Ion: charged particle formed by gaining or losing electrons.","Covalent bond: shared pair of electrons between atoms."],["For a neutral atom, number of electrons = number of protons."],"Sodium transfers one electron to chlorine, forming Na⁺ and Cl⁻ in sodium chloride.",["Relate bonding to outer-shell electrons.","Use correct symbols and charges in diagrams."]],
-            ["Represent chemical change with word and symbol equations, conserve atoms when balancing, and use relative formula masses in quantitative work.",["Reactant: starting substance in a chemical reaction.","Mole: amount containing Avogadro's number of specified particles."],["Relative formula mass Mr = sum of relative atomic masses; n = m/M."],"For 18 g of water with Mr = 18 g/mol, n = 18/18 = 1 mol.",["Balance atoms on both sides of an equation.","Include units and show the mole calculation."]],
-            ["Explain particle arrangement in solids, liquids, and gases; describe dissolving, concentration, and methods for separating mixtures.",["Solute: substance dissolved in a solvent.","Concentration: amount of solute in a stated volume of solution."],["Concentration (g/L) = mass of solute (g)/volume of solution (L)."],"Dissolving 5 g of salt to make 0.5 L of solution gives 10 g/L.",["Choose separation methods based on physical properties.","Distinguish dissolving from a chemical reaction."]],
-            ["Use indicator evidence to classify acids and bases, describe neutralization, and relate energy changes and conditions to reaction rate.",["Acid: substance that donates H⁺ ions in aqueous solution (introductory model).","Neutralization: reaction of acid and base producing salt and water."],["Acid + base → salt + water; rate increases with suitable increases in temperature or concentration."],"Hydrochloric acid + sodium hydroxide → sodium chloride + water.",["Use indicators and protective equipment correctly.","Explain rate changes using collision frequency and energy."]],
-            ["Recognize common carbon compounds and evaluate how chemical processes and material choices affect health and the environment.",["Hydrocarbon: compound made only of carbon and hydrogen.","Polymer: large molecule built from repeating smaller units."],["Combustion of a hydrocarbon: hydrocarbon + O₂ → CO₂ + H₂O (complete combustion)."],"Burning methane completely produces carbon dioxide and water; limited oxygen can produce harmful carbon monoxide.",["Use evidence when discussing pollution and material use.","Balance equations and identify products before calculating."]]
-          ]
-        ]
-      },
-      {
-        name: "Biology", streams: ["Natural Science"],
-        units: [
-          ["Cells and biological organization", "Nutrition, respiration and transport", "Inheritance and variation", "Evolution and diversity", "Ecology and conservation", "Human health and biotechnology"],
-          [
-            ["Compare cell structures and explain how cells specialize and form tissues, organs, and systems.",["Cell: the smallest structural and functional unit of an organism.","Tissue: a group of similar cells working together."],["Magnification = image size / actual size."],"Root hair cells have a large surface area that supports water and mineral uptake.",["Relate structure to function.","Use labelled diagrams and correct scale when observing cells."]],
-            ["Explain how organisms obtain materials and energy, and describe digestion, gas exchange, circulation, and waste removal as coordinated processes.",["Enzyme: biological catalyst that speeds reactions without being used up.","Respiration: cellular process releasing energy from nutrients."],["Aerobic respiration: glucose + oxygen → carbon dioxide + water + energy."],"During exercise, breathing and heart rate increase to deliver more oxygen to respiring muscles.",["Distinguish breathing from cellular respiration.","Connect organ systems to the cells they support."]],
-            ["Describe DNA and genes as sources of inherited information, model simple inheritance, and explain how reproduction creates variation.",["Gene: DNA region associated with an inherited characteristic.","Allele: alternative form of a gene."],["For a simple heterozygous cross Aa × Aa, expected genotype ratio is 1 AA : 2 Aa : 1 aa."],"A Punnett square predicts possible offspring genotypes; it does not guarantee the outcome for a small family.",["Separate inherited variation from environmental effects.","State assumptions behind simple genetic models."]],
-            ["Use evidence to explain biological diversity, adaptation, and change in populations over generations.",["Adaptation: inherited feature that can improve survival or reproduction in a particular environment.","Natural selection: differential survival and reproduction of heritable variants."],["Population change depends on variation, inheritance, and different reproductive success."],"If drought-resistant plants leave more seeds during dry years, that trait may become more common over generations.",["Evolution acts on populations across generations.","Avoid describing individuals as evolving during their lifetimes."]],
-            ["Trace energy and matter through ecosystems, analyze species interactions, and evaluate threats and conservation responses.",["Food web: connected feeding relationships in an ecosystem.","Biodiversity: variety of life at genetic, species, and ecosystem levels."],["Energy transfer between trophic levels is incomplete; energy is lost as heat and through life processes."],"Protecting a watershed can help conserve soil, water quality, and habitats used by many species.",["Distinguish energy flow from nutrient cycling.","Use local ecosystem evidence to evaluate conservation choices."]],
-            ["Apply biological knowledge to personal and community health and assess benefits, limits, and responsible use of biotechnology.",["Pathogen: microorganism or agent that can cause disease.","Biotechnology: use of organisms, cells, or biological processes for practical purposes."],["Risk = likelihood of harm considered alongside its potential consequence."],"Vaccination prepares immune memory, reducing the chance of severe illness after later exposure.",["Use reliable evidence when assessing health claims.","Consider safety, ethics, access, and environmental effects."]]
-          ]
-        ]
-      },
-      {
-        name: "English", streams: ["Natural Science","Social Science"],
-        units: [
-          ["Reading for meaning and evidence", "Vocabulary and word formation", "Grammar and sentence control", "Paragraph and essay writing", "Literature and interpretation", "Communication, research and presentation"],
-          [
-            ["Read informational and literary texts actively; identify the central idea, supporting evidence, purpose, tone, and implied meaning.",["Inference: a reasoned conclusion supported by clues in a text.","Tone: the writer's attitude conveyed through language."],["Reading strategy: preview → question → read closely → cite evidence."],"When asked why a character changes a decision, cite the sentence showing the new information they learned.",["Answer from textual evidence.","Separate a fact stated directly from an inference."]],
-            ["Use context, word parts, and word relationships to infer vocabulary; choose precise words for audience and purpose.",["Root: the central part of a word carrying core meaning.","Prefix: word part placed before a root to modify meaning."],["Meaning in context = dictionary meaning refined by surrounding clues."],"In “The path was steep, so the climb was strenuous,” “strenuous” is supported by the clue “steep climb.”",["Check the part of speech as well as meaning.","Keep a vocabulary record with example sentences."]],
-            ["Use tense, agreement, clauses, connectors, punctuation, and reported or passive structures to make sentences clear and accurate.",["Clause: word group with a subject and verb.","Conjunction: word joining words, phrases, or clauses."],["A complete sentence needs an independent clause; subject and verb must agree."],"Correct: “Each learner has a book”; “each” is singular and takes “has.”",["Proofread one grammar feature at a time.","Use punctuation to clarify sentence structure."]],
-            ["Plan, draft, revise, and edit paragraphs and essays with a clear purpose, logical organization, relevant evidence, and an appropriate voice.",["Thesis: central claim an essay develops.","Coherence: clear logical connections among ideas."],["Paragraph structure: topic sentence → support/evidence → explanation → link or concluding sentence."],"For an essay about school gardens, group evidence about nutrition, learning, and maintenance into separate paragraphs.",["Support claims with examples or evidence.","Revise organization before correcting minor spelling errors."]],
-            ["Interpret characters, setting, conflict, imagery, and theme; support an interpretation with details from the work.",["Theme: a central idea explored through a literary work.","Imagery: descriptive language that appeals to the senses."],["Interpretation = claim + relevant textual detail + explanation."],"A repeated image of rain may reinforce a mood, but explain how the surrounding scene supports that reading.",["More than one interpretation can be reasonable when supported.","Distinguish author, narrator, and character."]],
-            ["Communicate for different audiences, evaluate sources, take useful notes, and deliver an organized oral or visual presentation.",["Audience: people a message is intended to reach.","Credible source: source whose evidence, expertise, and purpose can be assessed."],["Research note: record key idea + source details + your own paraphrase."],"Compare two reports on a local issue, check their evidence and dates, then present the shared facts and disagreements.",["Paraphrase rather than copy source wording.","Cite sources and practise delivery before presenting."]]
-          ]
-        ]
-      },
-      {
-        name: "Geography", streams: ["Social Science"],
-        units: [
-          ["Geographic skills, maps and data", "Earth systems, landforms and climate", "Population, settlement and migration", "Resources, agriculture and economic activity", "Development and environmental change", "Fieldwork, GIS and regional planning"],
-          [
-            ["Use direction, scale, symbols, coordinates, graphs, and tables to describe spatial patterns and compare places.",["Scale: relationship between map distance and ground distance.","Latitude: angular position north or south of the Equator."],["Ground distance = map distance × scale factor (after matching units)."],"At 1:50,000, 2 cm on a map represents 100,000 cm or 1 km on the ground.",["Read the legend and scale before interpreting a map.","Describe pattern first, then explain possible causes."]],
-            ["Explain how atmosphere, water, rocks, and landforms interact to shape landscapes and create varied climate conditions.",["Weather: short-term state of the atmosphere.","Climate: long-term pattern of atmospheric conditions."],["Temperature and precipitation are key variables used to describe climate."],"Compare a highland and lowland location: elevation can affect temperature, while relief can influence rainfall.",["Distinguish climate from a single day's weather.","Connect physical processes to observable landforms."]],
-            ["Analyze population distribution, growth, urbanization, and migration using demographic evidence and human-environment relationships.",["Population density = population/area.","Migration: movement of people to a new place to live, temporarily or permanently."],["Population change = births − deaths + immigration − emigration."],"A town near a new road may attract services and residents; use census data to test this explanation.",["Consider push and pull factors together.","Avoid explaining population patterns from one cause alone."]],
-            ["Explore how land, water, minerals, labour, and transport support livelihoods and how production varies across regions.",["Resource: something in the environment or society that people can use.","Land use: the way people manage or develop a given area."],["Agricultural productivity = output/input (state which output and input are compared)."],"Compare crop choices in two districts by considering rainfall, soils, elevation, markets, and local knowledge.",["Resources are shaped by both physical availability and human decisions.","Use maps and local examples to explain economic patterns."]],
-            ["Evaluate development indicators and environmental change, including the distribution of benefits, risks, and resource pressures.",["Sustainable development: meeting present needs while safeguarding future generations' options.","Hazard: a process or event that can cause harm."],["Rate = change in a measured quantity/time period."],"A community tree-planting plan should consider survival rates, water access, land users, and long-term maintenance.",["Distinguish a hazard from a disaster's social impacts.","Assess who benefits and who bears environmental costs."]],
-            ["Plan simple field observations, organize spatial evidence, and explain how GIS and remote sensing support planning.",["GIS: tools for storing, analyzing, and displaying location-based data.","Remote sensing: collecting information about a place without direct contact."],["A good field sample uses a stated method, location, time, and recording format."],"Map nearby water points and compare their distance to homes to identify areas needing improved access.",["Record method and limitations with findings.","Maps support decisions but do not replace local consultation."]]
-          ]
-        ]
-      },
-      {
-        name: "History", streams: ["Social Science"],
-        units: [
-          ["Historical inquiry and evidence", "Early societies and African civilizations", "Ethiopian state formation and regional histories", "World connections, trade and empire", "Modern Ethiopia, Africa and global change", "Heritage, memory and historical interpretation"],
-          [
-            ["Ask historical questions, place events in chronology, and distinguish evidence from later interpretation.",["Primary source: evidence created during the period under study.","Chronology: arrangement of events in time order."],["Source analysis: origin + purpose + content + context + corroboration."],"Compare a dated letter with a later textbook account; note what each can and cannot establish.",["Cite evidence for historical claims.","A source's perspective affects what it records."]],
-            ["Study early communities, states, technologies, belief systems, and exchange in African contexts through evidence.",["Archaeology: study of past people through material remains.","Civilization: a complex society with institutions, livelihoods, and cultural practices."],["Historical periodization is an organizing tool, not a claim that change happened everywhere at once."],"Trade goods found far from their origin can indicate exchange networks, but not alone explain who controlled them.",["Avoid treating Africa as one uniform historical experience.","Explain both continuity and change."]],
-            ["Analyze state formation, leadership, community relations, and regional change in Ethiopian history using multiple perspectives.",["State formation: development of political institutions and authority over a territory.","Centralization: concentration of decision-making in a central authority."],["Historical claim = interpretation supported by contextual evidence."],"A timeline of political events can be compared with evidence about local communities and economic life.",["Include regional context and varied experiences.","Separate established evidence from debated interpretation."]],
-            ["Explain how trade, migration, diplomacy, empire, and technology connected societies and shaped power over time.",["Empire: political authority extending over multiple peoples or territories.","Diplomacy: management of relations through negotiation and representation."],["Cause and consequence are often multiple, connected, and separated by time."],"A new trade route can increase exchange while also shifting power among towns and political authorities.",["Trace short- and long-term consequences.","Use maps and timelines to show connections."]],
-            ["Examine modern political, social, and economic transformations in Ethiopia, Africa, and the wider world with attention to evidence.",["Revolution: substantial political or social change over a relatively short period.","Decolonization: ending formal colonial rule and establishing political independence."],["Compare developments by period, region, and affected group."],"When comparing two reform movements, identify goals, methods, responses, and outcomes rather than only dates.",["Avoid single-cause explanations.","Recognize the agency of ordinary people and organized groups."]],
-            ["Evaluate how heritage and public memory are preserved, represented, contested, and used in present-day communities.",["Heritage: cultural or historical practices and places passed between generations.","Historiography: study of how history is written and interpreted."],["Corroboration: checking a claim against independent sources."],"A monument can be studied through its inscription, construction context, community stories, and later uses.",["Respect cultural heritage and oral testimony.","Ask whose perspective is present or missing."]]
-          ]
-        ]
-      },
-      {
-        name: "Economics", streams: ["Social Science"],
-        units: [
-          ["Scarcity, choice and economic systems", "Demand, supply and markets", "Production, costs and entrepreneurship", "Money, banking and inflation", "National income, trade and public finance", "Development, employment and policy"],
-          [
-            ["Explain scarcity, opportunity cost, incentives, and how households, firms, and public institutions make choices.",["Scarcity: limited resources relative to wants.","Opportunity cost: next-best alternative forgone when a choice is made."],["Opportunity cost = value of the best alternative not chosen."],"Using a school plot for vegetables means giving up the alternative crop or activity that plot could support.",["Identify the decision-maker and constraint.","Resources include time, skills, land, and capital."]],
-            ["Use demand and supply to explain market prices and quantities and consider how changes shift market conditions.",["Demand: quantities buyers are willing and able to purchase at different prices.","Supply: quantities sellers are willing and able to offer at different prices."],["At equilibrium, quantity demanded = quantity supplied."],"A drought reducing coffee supply can put upward pressure on price if demand and other conditions stay similar.",["Distinguish a movement along a curve from a shift of the curve.","State assumptions when predicting price changes."]],
-            ["Describe production, specialization, costs, revenues, and the role of enterprise in organizing resources to provide goods and services.",["Fixed cost: cost that does not vary with output over a stated short period.","Revenue = price × quantity sold."],["Profit = total revenue − total cost; total cost = fixed + variable costs."],"A cooperative compares seed, labour, and transport costs with expected sales before choosing its production plan.",["Include non-cash and opportunity costs when relevant.","Use records to support business decisions."]],
-            ["Explain money's functions, how financial institutions support transactions, and how changes in the general price level affect households.",["Inflation: sustained increase in the general price level.","Interest: payment for borrowing or reward for saving money."],["Inflation rate = (new price index − old index)/old index × 100%."],"If a basket costs 500 birr then 550 birr, the increase is 10% for that basket over the period.",["Distinguish a price rise for one good from general inflation.","Compare nominal values with purchasing power."]],
-            ["Measure broad economic activity, explain trade and government budgets, and interpret simple national income indicators.",["GDP: market value of final goods and services produced within a country in a period.","Budget: plan of expected public revenue and expenditure."],["Expenditure identity: GDP = C + I + G + (X − M)."],"Exports of 100 units and imports of 80 units contribute net exports of 20 units in the identity.",["Avoid double counting intermediate goods.","Indicators summarize activity but do not show every household's wellbeing."]],
-            ["Assess development, unemployment, productivity, inequality, and policy choices using evidence and considering trade-offs.",["Productivity: output produced per unit of input.","Unemployment: people without work who are available and seeking employment (definition depends on measure)."],["Labour productivity = output/labour input."],"A training program may improve a worker's skills, but evaluate outcomes using participation, job quality, and earnings evidence.",["Compare policy benefits, costs, and distributional effects.","Use current data and name its source and period."]]
-          ]
-        ]
-      },
-      {
-        name: "Citizenship", streams: ["Social Science"],
-        units: [
-          ["Identity, citizenship and community", "Constitution, law and public institutions", "Human rights and responsibilities", "Democracy and participation", "Diversity, dialogue and conflict resolution", "Public issues, accountability and action"],
-          [
-            ["Explore personal and shared identities, citizenship, belonging, and responsible contributions to community life.",["Citizenship: membership in a political community with associated rights and responsibilities.","Identity: ways individuals and groups understand and express who they are."],["Community action cycle: identify need → consult → plan → act → reflect."],"Students identify a school safety concern, consult classmates, and propose a practical improvement.",["Respect multiple identities and experiences.","Connect rights with responsibilities toward others."]],
-            ["Describe how constitutions and public institutions establish authority, define limits, and provide processes for public decisions.",["Constitution: fundamental framework for public authority, institutions, and rights.","Rule of law: public power is exercised under publicly known laws and procedures."],["Accountability chain: decision → reason/evidence → review or response."],"A public service decision can be assessed by asking which institution is responsible and what review process exists.",["Use current legal sources for specific legal questions.","Distinguish a legal rule from an opinion about it."]],
-            ["Understand human rights principles, equality, responsibilities, and ways institutions and communities can protect dignity.",["Human right: basic entitlement grounded in human dignity and applicable legal frameworks.","Equality: equal recognition and protection, with attention to barriers that prevent fair access."],["Rights analysis: identify right → duty-bearer → possible remedy or support."],"If a learner is excluded from a school activity, identify the concern, relevant school policy, and safe reporting route.",["Rights apply without discrimination.","Seek trusted, appropriate help when a right may be at risk."]],
-            ["Compare forms of participation and explain how informed citizens can contribute to decisions and public life.",["Democracy: system in which people participate in and influence public decision-making under agreed rules.","Representation: acting or speaking on behalf of a group."],["Informed participation = question + evidence + respectful engagement."],"A class council gathers views, records options, and shares a reasoned proposal with school leadership.",["Participation includes more than voting.","Check claims before sharing them publicly."]],
-            ["Practise respectful dialogue across differences and use non-violent approaches to understand and address conflict.",["Conflict: disagreement over needs, interests, values, or resources.","Mediation: supported dialogue helping parties explore a voluntary resolution."],["Conflict response: listen → clarify interests → identify options → agree next steps."],"Two groups sharing a field can map schedules and agree a fair rotation after hearing each group's needs.",["Criticize ideas without demeaning people.","Prioritize safety and seek a trusted mediator when needed."]],
-            ["Investigate a public issue, identify relevant decision-makers, evaluate evidence, and propose a lawful and constructive action.",["Transparency: public access to relevant information about decisions and processes.","Civic action: organized effort to address a shared concern."],["Evidence-based proposal = problem statement + evidence + feasible action + evaluation."],"A litter survey can support a proposal for bins and collection schedules, followed by a check of whether litter decreases.",["Use reliable, current evidence.","Evaluate outcomes and revise the proposal when needed."]]
-          ]
-        ]
-      },
-      {
-        name: "Agriculture", streams: ["Natural Science","Social Science"],
-        units: [
-          ["Agriculture, soils and farm ecosystems", "Crop production and plant health", "Livestock and animal care", "Water, climate and farm resources", "Farm management and agricultural markets", "Sustainable agriculture and innovation"],
-          [
-            ["Describe farming systems and soil properties, and explain how soil organisms, nutrients, and land management affect production.",["Soil texture: relative proportions of sand, silt, and clay.","Soil fertility: capacity to supply nutrients and support plant growth."],["Soil organic matter supports structure, water retention, and nutrient cycling."],"Adding compost to a small garden can improve soil structure; compare treated and untreated beds over time.",["Protect topsoil from erosion.","Match management to local soil and rainfall conditions."]],
-            ["Plan crop establishment and care, including seed choice, planting, nutrient management, pest prevention, and harvest.",["Germination: resumption of growth from a viable seed under suitable conditions.","Integrated pest management: combining monitoring and appropriate controls to reduce crop damage."],["Germination percentage = germinated seeds/total seeds tested × 100%."],"If 36 of 40 tested seeds germinate, germination is 90%; adjust sowing rate accordingly.",["Use healthy seed and appropriate planting depth.","Monitor crops before choosing a pest-control response."]],
-            ["Explain basic livestock needs and responsible husbandry, including feed, water, housing, hygiene, breeding, and animal health.",["Ration: planned daily feed supplied to an animal.","Biosecurity: practices that reduce introduction and spread of disease."],["Feed conversion ratio = feed consumed/live-weight gain (interpret with species and production system)."],"Keep clean water available and separate a sick animal while seeking trained veterinary advice.",["Prioritize animal welfare and safe handling.","Use qualified veterinary guidance for diagnosis and treatment."]],
-            ["Plan water use and interpret local weather and climate information to reduce production risks and protect land and water.",["Irrigation: controlled application of water to crops.","Water-use efficiency: useful production relative to water used."],["Water-use efficiency = crop output/water applied (state units and period)."],"Mulching a vegetable bed can reduce evaporation; compare soil moisture and plant condition before and after.",["Use water efficiently and prevent contamination.","Weather forecasts support decisions but do not guarantee outcomes."]],
-            ["Use farm records to plan labour and inputs, calculate costs and returns, and understand storage, transport, cooperatives, and markets.",["Farm budget: estimate of planned income and expenditure for a farm activity.","Value chain: connected steps from input supply and production to processing and sale."],["Gross margin = total value of output − variable costs."],"A farmer estimates seed, labour, and transport costs before comparing expected tomato sales at different market prices.",["Keep dated records of inputs, output, and sales.","Account for post-harvest losses and market variation."]],
-            ["Evaluate sustainable practices, climate resilience, appropriate technology, and the balance between productivity and environmental stewardship.",["Agroforestry: integrating trees with crops and/or livestock on the same land.","Resilience: capacity to prepare for, withstand, and recover from disturbances."],["Diversification can reduce dependence on a single crop or income source."],"Combining suitable trees with crops may provide shade and reduce erosion, but species and spacing must fit local conditions.",["Choose technologies suitable to local needs and resources.","Assess long-term soil, water, biodiversity, and livelihood effects."]]
-          ]
-        ]
-      }
-    ];
-    function makeMcq(category, question, correct, distractors, explanation, seed) {
-      const answerIndex = (seed * 7 + category.length) % 4;
-      const options = distractors.slice();
-      options.splice(answerIndex, 0, correct);
-      return { category, question, options, answer: answerIndex, explanation };
-    }
-
-    const questionCategories = [
-      {
-        name: "Synonyms",
-        questions: [
-          ["abundant","plentiful",["scarce","empty","narrow"]],
-          ["accurate","exact",["careless","vague","late"]],
-          ["ancient","very old",["modern","brief","recent"]],
-          ["assist","help",["hinder","refuse","delay"]],
-          ["brave","courageous",["fearful","calm","quiet"]],
-          ["brief","short",["lengthy","distant","noisy"]],
-          ["calm","peaceful",["agitated","rough","busy"]],
-          ["cease","stop",["begin","continue","expand"]],
-          ["diligent","hardworking",["idle","careless","weak"]],
-          ["eager","keen",["reluctant","bored","tired"]],
-          ["fragile","delicate",["sturdy","heavy","rough"]],
-          ["generous","charitable",["selfish","stingy","cautious"]],
-          ["genuine","authentic",["false","copied","ordinary"]],
-          ["hostile","unfriendly",["kind","welcoming","peaceful"]],
-          ["immense","enormous",["tiny","average","narrow"]],
-          ["journey","trip",["obstacle","arrival","delay"]],
-          ["maintain","preserve",["destroy","neglect","replace"]],
-          ["observe","notice",["ignore","forget","conceal"]],
-          ["permit","allow",["forbid","remove","deny"]],
-          ["rapid","swift",["slow","steady","delayed"]]
-        ].map(([word, correct, wrong], i) => makeMcq("Synonyms", `Choose the closest meaning of “${word}”.`, correct, wrong, `“${word}” means “${correct}” in this context.`, i))
-      },
-      {
-        name: "Antonyms",
-        questions: [
-          ["accept","reject",["receive","admit","approve"]],
-          ["ancient","modern",["old","historic","former"]],
-          ["arrive","depart",["reach","enter","appear"]],
-          ["bright","dull",["shiny","clear","vivid"]],
-          ["complex","simple",["difficult","detailed","involved"]],
-          ["create","destroy",["build","design","invent"]],
-          [" expand","contract",["extend","increase","spread"]],
-          ["frequent","rare",["regular","common","usual"]],
-          ["generous","selfish",["kind","giving","helpful"]],
-          ["guilty","innocent",["responsible","ashamed","blamed"]],
-          ["include","exclude",["contain","involve","admit"]],
-          ["major","minor",["important","main","serious"]],
-          ["maximum","minimum",["highest","greatest","largest"]],
-          ["permanent","temporary",["lasting","fixed","enduring"]],
-          ["polite","rude",["courteous","civil","respectful"]],
-          ["private","public",["personal","secret","hidden"]],
-          ["strengthen","weaken",["reinforce","support","improve"]],
-          ["success","failure",["achievement","victory","progress"]],
-          ["visible","hidden",["clear","obvious","apparent"]],
-          ["voluntary","compulsory",["optional","willing","chosen"]]
-        ].map(([word, correct, wrong], i) => {
-          const cleanWord = word.trim();
-          return makeMcq("Antonyms", `Choose the opposite of “${cleanWord}”.`, correct, wrong, `“${correct}” is the opposite of “${cleanWord}”; the other choices have different meanings.`, i + 20);
-        })
-      },
-      {
-        name: "Prepositions",
-        questions: [
-          ["She is interested ___ biology.","in",["on","at","by"],"The usual collocation is “interested in” a subject."],
-          ["The students arrived ___ the station early.","at",["in","on","to"],"Use “arrive at” for a specific place such as a station."],
-          ["The meeting begins ___ 8 o’clock.","at",["in","on","for"],"Use “at” with a specific clock time."],
-          ["Our examination is ___ Monday.","on",["at","in","by"],"Use “on” with a day of the week."],
-          ["The library is closed ___ the evening.","in",["on","at","for"],"Use “in” with parts of the day, such as “in the evening.”"],
-          ["He apologized ___ being late.","for",["to","at","with"],"“Apologize for” introduces the action or reason."],
-          ["This book belongs ___ our teacher.","to",["for","with","at"],"The verb “belong” is followed by “to.”"],
-          ["She is good ___ solving puzzles.","at",["in","on","for"],"The standard phrase is “good at” an activity."],
-          ["They have lived here ___ 2020.","since",["for","during","from"],"Use “since” with the starting point of an action continuing to now."],
-          ["We waited ___ two hours.","for",["since","during","by"],"Use “for” with a duration of time."],
-          ["The bird flew ___ the river.","across",["between","beside","under"],"“Across” means from one side of the river to the other."],
-          ["Divide the sweets ___ the four children.","among",["between","beside","across"],"Use “among” when sharing with more than two people."],
-          ["The ball rolled ___ the table.","under",["above","through","between"],"“Under” means below the table."],
-          ["Please listen ___ the instructions.","to",["at","for","with"],"The verb “listen” takes the preposition “to.”"],
-          ["The teacher was pleased ___ our progress.","with",["at","to","by"],"“Pleased with” is the usual phrase for satisfaction about something."],
-          ["She depends ___ her family for support.","on",["at","to","from"],"The verb “depend” is followed by “on.”"],
-          ["He is afraid ___ dogs.","of",["from","with","by"],"The common expression is “afraid of” something."],
-          ["We travelled ___ Addis Ababa ___ Hawassa.","from / to",["between / at","by / into","in / from"],"Use “from” for the starting point and “to” for the destination."],
-          ["The keys are ___ the drawer.","inside",["across","above","between"],"“Inside” indicates that the keys are within the drawer."],
-          ["She congratulated him ___ his success.","on",["for","at","with"],"The standard collocation is “congratulate someone on” an achievement."]
-        ].map(([prompt, correct, wrong, explanation], i) => makeMcq("Prepositions", `Complete the sentence: ${prompt}`, correct, wrong, explanation, i + 40))
-      },
-      {
-        name: "Subject–verb agreement",
-        questions: [
-          ["The news ___ surprising.","is",["are","were","have been"],"“News” is an uncountable singular noun and takes “is.”"],
-          ["Neither the teacher nor the students ___ late.","are",["is","was","has been"],"With “neither … nor,” the verb agrees with the nearer subject, “students.”"],
-          ["Every student ___ a notebook.","has",["have","are having","were having"],"“Every student” is grammatically singular, so use “has.”"],
-          ["Mathematics ___ my favourite subject.","is",["are","were","have been"],"The subject name “Mathematics” is singular and takes “is.”"],
-          ["Several of the answers ___ correct.","are",["is","was","has been"],"“Several” is plural, so it takes “are.”"],
-          ["Each of these books ___ a glossary.","has",["have","are having","were having"],"“Each” is singular and takes “has.”"],
-          ["The team ___ practising after school.","is",["are","were","have"],"In standard usage here, the team is treated as one group: “is practising.”"],
-          ["Either of the routes ___ safe.","is",["are","were","have been"],"“Either” is singular, so it takes “is.”"],
-          ["The scissors ___ in the drawer.","are",["is","was","has been"],"“Scissors” is a plural-form noun and takes “are.”"],
-          ["A number of learners ___ joined the club.","have",["has","is","was"],"“A number of” means several and takes a plural verb: “have.”"],
-          ["The number of learners ___ increasing.","is",["are","have","were"],"The head noun is singular “number,” so use “is.”"],
-          ["One of my friends ___ in Adama.","lives",["live","are living","have lived"],"The subject is singular “one,” so the verb is “lives.”"],
-          ["Neither the boys nor their coach ___ arrived.","has",["have","are","were"],"The verb agrees with the nearer singular subject “coach.”"],
-          ["Neither the coach nor the boys ___ arrived.","have",["has","is","was"],"The verb agrees with the nearer plural subject “boys.”"],
-          ["Many a learner ___ hard before exams.","works",["work","are working","have worked"],"“Many a” is followed by a singular noun and singular verb."],
-          ["Those pairs of shoes ___ expensive.","are",["is","was","has been"],"The demonstrative subject “pairs” is plural, so use “are.”"],
-          ["Economics ___ taught this term.","is",["are","were","have"],"The academic subject “Economics” is singular in this sentence."],
-          ["The committee ___ submitted its report.","has",["have","are","were"],"The committee is treated as one body here, so use “has.”"],
-          ["Ten kilometres ___ a long distance to walk.","is",["are","were","have been"],"A distance considered as one amount takes a singular verb."],
-          ["A little water ___ in the bottle.","remains",["remain","are remaining","were remaining"],"“Water” is uncountable and singular, so use “remains.”"]
-        ].map(([prompt, correct, wrong, explanation], i) => makeMcq("Subject–verb agreement", `Choose the correct verb: ${prompt}`, correct, wrong, explanation, i + 60))
-      },
-      {
-        name: "Verb tenses",
-        questions: [
-          ["By the time we arrived, the bus ___.","had left",["leaves","has leave","was leave"],"The earlier of two past actions uses the past perfect: “had left.”"],
-          ["Listen! Someone ___ at the door.","is knocking",["knocks","knocked","has knock"],"“Listen!” signals an action happening now; use present continuous."],
-          ["She ___ her homework before she went outside.","had finished",["finishes","has finish","is finishing"],"The homework was completed before another past action, so use past perfect."],
-          ["They ___ to school every weekday.","walk",["are walk","walked now","has walked"],"A regular habit uses the simple present; plural “they” takes “walk.”"],
-          ["I ___ my aunt tomorrow afternoon.","am visiting",["visited yesterday","visit now","have visit"],"A planned future arrangement can use the present continuous."],
-          ["He ___ in this town since 2021.","has lived",["lives since","lived since","is live"],"An action continuing from a past starting point uses present perfect."],
-          ["While the children ___, it began to rain.","were playing",["play","have played","are play"],"An ongoing past action interrupted by another uses past continuous."],
-          ["Water ___ at 100°C at sea level.","boils",["is boiling yesterday","boiled every day","has boil"],"A general scientific fact uses the simple present."],
-          ["We ___ the new teacher last Monday.","met",["meet","have meet","are meeting yesterday"],"A completed action at a definite past time uses simple past."],
-          ["By next June, she ___ Grade 12.","will have completed",["completed","will completing","has complete"],"An action finished before a future time uses future perfect."],
-          ["The phone rang while I ___ dinner.","was cooking",["cook","am cooking","have cooked"],"Use past continuous for an action in progress when another past event occurred."],
-          ["He usually ___ tea, but today he is drinking coffee.","drinks",["drink","is drink","drank tomorrow"],"A repeated habit uses the simple present; “he” takes “drinks.”"],
-          ["The guests ___ before we reached the hall.","had arrived",["arrive","have arrive","are arriving"],"The guests' arrival happened before another past event; use past perfect."],
-          ["Look at those clouds! It ___.","is going to rain",["rained last week","rain every day","has raining"],"A prediction based on present evidence uses “be going to.”"],
-          ["I ___ this book twice already.","have read",["read tomorrow","am read","has reading"],"“Already” with an experience up to now commonly takes present perfect."],
-          ["When the bell rang, the students ___ quietly.","were studying",["study","are study","have studied tomorrow"],"The study action was in progress at a past moment; use past continuous."],
-          ["The train ___ at 6:30 every morning.","leaves",["leave now","left tomorrow","has leaving"],"A regular timetable is expressed with the simple present."],
-          ["She ___ for the exam all week.","has been preparing",["prepare yesterday","is prepare","have prepared tomorrow"],"An activity continuing over a period up to now uses present perfect continuous."],
-          ["If you heat ice, it ___.","melts",["melted yesterday","is melt","has melting"],"A general result of a condition uses the simple present in both clauses."],
-          ["At 9 p.m. tonight, we ___ the final match.","will be watching",["watched yesterday","watch now","have watch"],"An action in progress at a specific future time uses future continuous."]
-        ].map(([prompt, correct, wrong, explanation], i) => makeMcq("Verb tenses", `Choose the correct form: ${prompt}`, correct, wrong, explanation, i + 80))
-      },
-      {
-        name: "Plural forms",
-        questions: [
-          ["child","children",["childs","childes","childrens"]],
-          ["leaf","leaves",["leafs","leafes","leavs"]],
-          ["mouse","mice",["mouses","mousees","meese"]],
-          ["tooth","teeth",["tooths","toothes","teeths"]],
-          ["woman","women",["womans","womanes","womens"]],
-          ["city","cities",["citys","cityes","cityies"]],
-          ["knife","knives",["knifes","knifees","knivs"]],
-          ["hero","heroes",["heros","heroies","heroe"]],
-          ["foot","feet",["foots","footes","feets"]],
-          ["sheep","sheep",["sheeps","sheepes","sheepen"]],
-          ["tomato","tomatoes",["tomatos","tomatoies","tomatoe"]],
-          ["baby","babies",["babys","babyes","babyies"]],
-          ["person","people",["persons only","peoples","persones"]],
-          ["ox","oxen",["oxes","oxs","oxens"]],
-          ["half","halves",["halfs","halfes","halvs"]],
-          ["potato","potatoes",["potatos","potatoies","potatoe"]],
-          ["deer","deer",["deers","deeres","deeren"]],
-          ["wife","wives",["wifes","wifees","wifs"]],
-          ["class","classes",["class's","classeses","class"]],
-          ["analysis","analyses",["analysises","analysis","analysies"]]
-        ].map(([word, correct, wrong], i) => makeMcq("Plural forms", `What is the plural form of “${word}”?`, correct, wrong, `“${correct}” is the standard plural form of “${word}”; this word follows an irregular or spelling-change pattern.`, i + 100))
-      },
-      {
-        name: "Articles",
-        questions: [
-          ["She waited for ___ hour.","an",["a","the","no article"],"Use “an” because “hour” begins with a vowel sound."],
-          ["He studies at ___ university in the capital.","a",["an","the","no article"],"“University” begins with the consonant /y/ sound, so use “a.”"],
-          ["___ Nile is one of Africa’s major rivers.","The",["A","An","No article"],"The names of rivers are commonly used with “the.”"],
-          ["My sister wants to become ___ engineer.","an",["a","the","no article"],"“Engineer” begins with a vowel sound, so use “an.”"],
-          ["We had ___ breakfast before school.","no article",["a","an","the"],"Meals used in a general sense normally take no article."],
-          ["Please close ___ door near the window.","the",["a","an","no article"],"“The” identifies a particular door known from the context."],
-          ["I saw ___ elephant at the wildlife centre.","an",["a","the","no article"],"Use “an” before the vowel sound at the start of “elephant.”"],
-          ["She bought ___ useful dictionary.","a",["an","the","no article"],"“Useful” begins with the consonant /y/ sound, so use “a.”"],
-          ["___ sun gives Earth light and heat.","The",["A","An","No article"],"The unique star in our solar system takes the definite article “the.”"],
-          ["He hopes to study at ___ university abroad.","a",["an","the","no article"],"“University” begins with a /y/ consonant sound, so use “a.”"],
-          ["They adopted ___ honest approach to the problem.","an",["a","the","no article"],"The “h” in “honest” is silent; the word starts with a vowel sound."],
-          ["We visited ___ museum that opened last month.","the",["a","an","no article"],"The relative clause identifies a specific museum, so “the” is appropriate."],
-          ["She can play ___ piano very well.","the",["a","an","no article"],"Musical instruments are commonly used with “the” after “play.”"],
-          ["There is ___ orange in my lunch bag.","an",["a","the","no article"],"“Orange” begins with a vowel sound, so use “an.”"],
-          ["They travelled by ___ bus to the next town.","no article",["a","an","the"],"Transport with “by” generally takes no article: “by bus.”"],
-          ["He is ___ European student.","a",["an","the","no article"],"“European” begins with a /y/ consonant sound, so use “a.”"],
-          ["___ Addis Ababa is Ethiopia’s capital.","no article",["a","an","the"],"Most city names are used without an article."],
-          ["We need ___ information about the scholarship.","no article",["a","an","the"],"“Information” is uncountable here and used generally, so no article is needed."],
-          ["She found ___ answer to the final question.","the",["a","an","no article"],"“The” points to the specific answer to a particular question."],
-          ["He packed ___ uniform for the trip.","a",["an","the","no article"],"“Uniform” begins with a /y/ consonant sound, so use “a.”"]
-        ].map(([prompt, correct, wrong, explanation], i) => makeMcq("Articles", `Complete the sentence: ${prompt}`, correct, wrong, explanation, i + 120))
-      },
-      {
-        name: "Connectors",
-        questions: [
-          ["It was raining, ___ we continued the match.","but",["because","so that","unless"],"“But” joins two contrasting ideas."],
-          ["She studied carefully ___ she wanted to pass.","because",["although","unless","whereas"],"“Because” introduces the reason she studied."],
-          ["You will miss the bus ___ you leave now.","unless",["because","although","while"],"“Unless” means “if not”; leaving now prevents missing the bus."],
-          ["He is both intelligent ___ hardworking.","and",["but","or","nor"],"The paired conjunction is “both … and.”"],
-          ["We stayed indoors ___ the storm had passed.","until",["because of","despite","whereas"],"“Until” marks the time when the situation changed."],
-          ["___ she was tired, she finished her assignment.","Although",["Because","Therefore","Unless"],"“Although” introduces a contrast between being tired and finishing."],
-          ["The road was blocked; ___, we took another route.","therefore",["however","otherwise","meanwhile"],"“Therefore” introduces the result of the road being blocked."],
-          ["Hurry up, ___ you will be late.","or",["and","because","although"],"“Or” presents the consequence if the instruction is not followed."],
-          ["He practised every day ___ he could improve.","so that",["even though","unless","whereas"],"“So that” introduces the purpose of practising."],
-          ["I will call you ___ I reach home.","when",["unless","although","despite"],"“When” introduces the time of the call."],
-          ["She likes reading, ___ her brother prefers sports.","whereas",["because","therefore","unless"],"“Whereas” contrasts the preferences of two people."],
-          ["The team won ___ they worked together.","because",["although","unless","instead"],"“Because” introduces the reason for the team's success."],
-          ["You may choose tea ___ coffee.","or",["nor","but","although"],"“Or” links alternatives."],
-          ["He missed the lesson; ___, he asked a classmate for notes.","so",["although","unless","whereas"],"“So” introduces the action taken as a result."],
-          ["___ the task was difficult, the group completed it.","Although",["Because","Therefore","Unless"],"“Although” signals contrast between difficulty and completion."],
-          ["We can start the meeting ___ everyone is ready.","once",["despite","whereas","unless"],"“Once” means as soon as the condition is met."],
-          ["Take an umbrella ___ it rains later.","in case",["even though","so that","whereas"],"“In case” introduces a precaution for a possible event."],
-          ["She neither complained ___ gave up.","nor",["or","and","but"],"The paired conjunction is “neither … nor.”"],
-          ["The store was closed, ___ we returned the next day.","so",["although","unless","whereas"],"“So” links the closure to the resulting decision."],
-          ["He speaks slowly ___ everyone can understand him.","so that",["even though","unless","whereas"],"“So that” introduces the intended purpose."]
-        ].map(([prompt, correct, wrong, explanation], i) => makeMcq("Connectors", `Choose the best connector: ${prompt}`, correct, wrong, explanation, i + 140))
-      },
-      {
-        name: "Passive voice",
-        questions: [
-          ["The students clean the classroom.","The classroom is cleaned by the students.",["The classroom cleans the students.","The classroom was clean by students.","The students are cleaned by the classroom."],"Simple present passive uses am/is/are + past participle; the object becomes the subject."],
-          ["The chef prepared the meal.","The meal was prepared by the chef.",["The meal is prepare by the chef.","The chef was prepared by the meal.","The meal prepared the chef."],"Simple past passive uses was/were + past participle."],
-          ["They will announce the results tomorrow.","The results will be announced tomorrow.",["The results are announce tomorrow.","They will be announced the results.","The results were announcing tomorrow."],"Future passive uses will be + past participle."],
-          ["Someone has stolen my bicycle.","My bicycle has been stolen.",["My bicycle have stolen someone.","Someone has been stolen my bicycle.","My bicycle was stealing."],"Present perfect passive uses has/have been + past participle."],
-          ["The workers are repairing the bridge.","The bridge is being repaired by the workers.",["The bridge repairs the workers.","The bridge has repaired the workers.","The workers are being repaired by the bridge."],"Present continuous passive uses is/are being + past participle."],
-          ["People speak Afaan Oromo in this area.","Afaan Oromo is spoken in this area.",["Afaan Oromo speaks people in this area.","People are spoken by Afaan Oromo.","Afaan Oromo was speaking in this area."],"Simple present passive uses is/are + past participle; the general agent can be omitted."],
-          ["The teacher had checked the papers.","The papers had been checked by the teacher.",["The papers have checked the teacher.","The teacher had been checked by the papers.","The papers were checking."],"Past perfect passive uses had been + past participle."],
-          ["They are building a new library.","A new library is being built.",["A new library is building them.","They are being built a new library.","A new library has build."],"The present continuous passive is is/are being + past participle."],
-          ["The committee chose Hana as captain.","Hana was chosen as captain by the committee.",["Hana chose the committee as captain.","The committee was chosen by Hana as captain.","Hana is choose as captain."],"The object “Hana” becomes the subject; simple past passive is was + chosen."],
-          ["You must submit the form today.","The form must be submitted today.",["The form must submitted you today.","You must be submitted by the form.","The form is must submit today."],"Modal passive uses modal + be + past participle."],
-          ["The storm damaged several houses.","Several houses were damaged by the storm.",["Several houses damaged the storm.","The storm was damaged by houses.","Several houses are damage."],"Plural subject “houses” takes “were”; the past participle is “damaged.”"],
-          ["The school will publish the timetable.","The timetable will be published by the school.",["The timetable will publish the school.","The school will be published by the timetable.","The timetable is publish."],"Future passive is will be + past participle."],
-          ["The nurse is helping the patient.","The patient is being helped by the nurse.",["The patient helps the nurse.","The nurse is being helped by the patient.","The patient has help."],"Present continuous passive is is being + past participle."],
-          ["They have planted many trees.","Many trees have been planted.",["Many trees has planted them.","They have been planted many trees.","Many trees were planting."],"Present perfect passive uses have been + past participle for plural “trees.”"],
-          ["The police arrested the suspect.","The suspect was arrested by the police.",["The suspect arrested the police.","The police were arrested by the suspect.","The suspect is arrest."],"The object “suspect” becomes the subject and takes “was arrested.”"],
-          ["Students use computers in the laboratory.","Computers are used in the laboratory.",["Computers use students in the laboratory.","Students are used by computers.","Computers were using."],"Simple present passive uses are + past participle for plural “computers.”"],
-          ["The company sent her an invitation.","She was sent an invitation by the company.",["She sent the company an invitation.","An invitation sent her the company.","She is send an invitation."],"The indirect object “her” can become the passive subject: was sent."],
-          ["The mechanic is fixing our car.","Our car is being fixed by the mechanic.",["Our car fixes the mechanic.","The mechanic is being fixed by our car.","Our car has fixing."],"Present continuous passive uses is being + fixed."],
-          ["They had completed the road before June.","The road had been completed before June.",["The road completed them before June.","They had been completed the road.","The road has complete before June."],"Past perfect passive uses had been + past participle."],
-          ["We can solve this problem.","This problem can be solved by us.",["This problem can solve us.","We can be solved by this problem.","This problem can solved."],"Modal passive uses can be + past participle."]
-        ].map(([active, correct, wrong, explanation], i) => makeMcq("Passive voice", `Choose the correct passive form of: “${active}”`, correct, wrong, explanation, i + 160))
-      },
-      {
-        name: "Reported speech",
-        questions: [
-          ["Mimi said, “I am tired.”","Mimi said that she was tired.",["Mimi said that I am tired.","Mimi says she tired.","Mimi said that she is tire."],"In reported speech after a past reporting verb, “am” usually backshifts to “was,” and “I” changes to “she.”"],
-          ["Dawit said, “I have finished my work.”","Dawit said that he had finished his work.",["Dawit said that I have finished my work.","Dawit says he finished tomorrow.","Dawit said that he has finish work."],"Present perfect usually backshifts to past perfect; pronouns change to match the speaker."],
-          ["Sara said, “I will call you tomorrow.”","Sara said that she would call me the next day.",["Sara said that I will call you tomorrow.","Sara said she calls me yesterday.","Sara said that she would call you tomorrow."],"“Will” changes to “would,” “tomorrow” to “the next day,” and pronouns follow context."],
-          ["The teacher said, “The earth moves around the sun.”","The teacher said that the earth moves around the sun.",["The teacher said the earth moved yesterday.","The teacher says the sun moves around Earth.","The teacher said that earth move."],"A universal scientific fact can remain in the simple present in reported speech."],
-          ["He said, “I can swim.”","He said that he could swim.",["He said that I can swim.","He says he can swimming.","He said he will swim."],"“Can” normally backshifts to “could” after a past reporting verb."],
-          ["Aster said, “We are studying now.”","Aster said that they were studying then.",["Aster said that we study now.","Aster says they are studied.","Aster said they have studied then."],"Present continuous backshifts to past continuous; “now” changes to “then.”"],
-          ["The boy said, “I saw a bird yesterday.”","The boy said that he had seen a bird the day before.",["The boy said he sees a bird tomorrow.","The boy says I saw a bird yesterday.","The boy said he has saw a bird."],"Simple past commonly backshifts to past perfect; “yesterday” becomes “the day before.”"],
-          ["She said, “I may visit my aunt.”","She said that she might visit her aunt.",["She said that I may visit my aunt.","She says she will visits her aunt.","She said she must visited her aunt."],"“May” usually changes to “might” in reported speech."],
-          ["Bekele said, “I must leave early.”","Bekele said that he had to leave early.",["Bekele said I must leaves early.","Bekele says he leaving early.","Bekele said he has leave early."],"“Must” expressing obligation commonly changes to “had to.”"],
-          ["The coach said, “You should practise daily.”","The coach said that I should practise daily.",["The coach said you should practised daily.","The coach says I will practise daily.","The coach said that I should to practise."],"“Should” usually remains unchanged; the pronoun is adjusted for the listener."],
-          ["She said, “I was reading a novel.”","She said that she had been reading a novel.",["She said that I am reading a novel.","She says she reads a novel tomorrow.","She said she has read novel."],"Past continuous commonly backshifts to past perfect continuous."],
-          ["Abel said, “I have never eaten sushi.”","Abel said that he had never eaten sushi.",["Abel said that I never eat sushi.","Abel says he has never ate sushi.","Abel said he will never eat sushi."],"Present perfect changes to past perfect; “eaten” is the correct past participle."],
-          ["She said, “I live near the school.”","She said that she lived near the school.",["She said that I live near school.","She says she living near school.","She said she will live near school."],"Simple present commonly backshifts to simple past after a past reporting verb."],
-          ["They said, “We will help our neighbours.”","They said that they would help their neighbours.",["They said we will help our neighbours.","They says they helped tomorrow.","They said they can helps neighbours."],"“Will” becomes “would,” and “our” changes to “their.”"],
-          ["The student said, “I cannot solve this equation.”","The student said that he could not solve that equation.",["The student said I cannot solve this equation.","The student says he cannot solved it.","The student said he will not solve that."],"“Cannot” commonly becomes “could not”; “this” can change to “that.”"],
-          ["Hana said, “I bought these books.”","Hana said that she had bought those books.",["Hana said I buy these books.","Hana says she bought tomorrow.","Hana said she has buy those books."],"Simple past backshifts to past perfect; “these” changes to “those.”"],
-          ["He said, “I am going to travel next week.”","He said that he was going to travel the following week.",["He said I am travel next week.","He says he travels last week.","He said he will travelled the next week."],"“Am going to” backshifts to “was going to”; “next week” becomes “the following week.”"],
-          ["The guide said, “We have been walking for an hour.”","The guide said that they had been walking for an hour.",["The guide said we walk for an hour.","The guide says they have walk an hour.","The guide said they were walk an hour."],"Present perfect continuous changes to past perfect continuous."],
-          ["She said, “I would like some water.”","She said that she would like some water.",["She said I will liked water.","She says she would likes water.","She said she likes water yesterday."],"“Would” generally remains unchanged in reported speech."],
-          ["The teacher said, “You are making good progress.”","The teacher said that we were making good progress.",["The teacher said you are make progress.","The teacher says we made progress tomorrow.","The teacher said we have making progress."],"Present continuous backshifts to past continuous; the pronoun reflects the people addressed."]
-        ].map(([direct, correct, wrong, explanation], i) => makeMcq("Reported speech", `Choose the correct reported form of: ${direct}`, correct, wrong, explanation, i + 180))
-      }
-    ];
-
-    const noteResources = [];
-    for (let grade = 9; grade <= 12; grade++) {
-      studySubjects.forEach((subject, index) => {
-        noteResources.push({
-          grade: String(grade),
-          subject: subject.name,
-          streams: subject.streams,
-          unitCount: subject.units[0].length,
-          description: `A six-unit synthesized review sequence for Grade ${grade} ${subject.name}.`,
-          accent: ["#153c32","#4d7b69","#d9a44c","#5b6fa6","#6b927f","#9a665d","#7a8664","#6c7897","#9e8061","#5f8a91"][index]
-        });
-      });
-    }
-
-    const gradeFilter = document.getElementById("gradeFilter");
-    const streamFilter = document.getElementById("streamFilter");
-    const subjectFilter = document.getElementById("subjectFilter");
-    let selectedNoteGrade = "All";
-    let selectedNoteStream = "All";
-    let selectedNoteSubject = "All";
-
-    function renderNotes() {
-      const eligibleSubjects = studySubjects.filter(subject =>
-        selectedNoteStream === "All" || subject.streams.includes(selectedNoteStream)
-      );
-      if (selectedNoteSubject !== "All" && !eligibleSubjects.some(subject => subject.name === selectedNoteSubject)) {
-        selectedNoteSubject = "All";
-      }
-      subjectFilter.innerHTML = `<option value="All">All subjects</option>${eligibleSubjects.map(subject =>
-        `<option value="${subject.name}">${subject.name}</option>`
-      ).join("")}`;
-      subjectFilter.value = selectedNoteSubject;
-
-      const filtered = noteResources.filter(note =>
-        (selectedNoteGrade === "All" || note.grade === selectedNoteGrade) &&
-        (selectedNoteStream === "All" || note.streams.includes(selectedNoteStream)) &&
-        (selectedNoteSubject === "All" || note.subject === selectedNoteSubject)
-      );
-      document.getElementById("noteCount").textContent = `${filtered.length} study guides · 6 synthesized units each`;
-      document.getElementById("notesGrid").innerHTML = filtered.map(note =>
-        `<article class="card resource-card" tabindex="0" role="button" aria-label="Open Grade ${note.grade} ${note.subject} study notes" data-note-open="${note.grade}|${note.subject}"><div class="card-accent" style="background:${note.accent}"></div><div class="card-body"><span class="card-kicker">${note.streams.join(" / ")}</span><h3>Grade ${note.grade} ${note.subject}</h3><div class="resource-meta"><span>Draft study guide · sequence unverified</span><span>${note.unitCount} units</span></div><p>${note.description}</p><span class="card-link">Read unit notes →</span></div></article>`
-      ).join("");
-    }
-    gradeFilter.addEventListener("change", () => { selectedNoteGrade = gradeFilter.value; renderNotes(); });
-    streamFilter.addEventListener("change", () => { selectedNoteStream = streamFilter.value; renderNotes(); });
-    subjectFilter.addEventListener("change", () => { selectedNoteSubject = subjectFilter.value; renderNotes(); });
-    renderNotes();
-
-    const teachers = studySubjects.map((subject, index) => ({
-      id: `teacher-${index}`,
-      subject: subject.name,
-      initials: subject.name.split(/\s+/).map(word => word[0]).join("").slice(0, 3).toUpperCase(),
-      grades: ["9", "10", "11", "12"],
-      streams: subject.streams
-    }));
-    document.getElementById("teacherGrid").innerHTML = teachers.map(teacher =>
-      `<button class="card teacher-card" type="button" data-teacher="${teacher.id}" aria-label="View ${teacher.subject} teacher profile">
-        <span class="teacher-avatar" aria-hidden="true">${teacher.initials}</span>
-        <span><h3>${teacher.subject} Teacher</h3><p>Grades 9–12 • View profile and study notes</p></span>
-        <span class="teacher-arrow" aria-hidden="true">→</span>
-      </button>`
-    ).join("");
-
-    const exams = [
-      ["01", "English Entrance 2018", "Paper 1 — Version 3"],
-      ["02", "English Entrance 2018", "Paper 2 — Practice set"],
-      ["03", "English Entrance 2018", "Paper 3 — Practice set"],
-      ["04", "English Entrance 2018", "Paper 4 — Practice set"],
-      ["05", "English Entrance 2018", "Paper 5 — Practice set"]
-    ];
-    const entrancePapers = exams.map((paper, paperIndex) => ({
-      title: `${paper[1]} — ${paper[2]}`,
-      questions: questionCategories.flatMap(category => category.questions.slice(paperIndex * 4, paperIndex * 4 + 4))
-    }));
-    document.getElementById("examList").innerHTML = exams.map((e, index) =>
-      `<article class="card exam-item"><div class="exam-number">${e[0]}</div><div><h3>${e[1]}</h3><p>${e[2]}</p></div><button class="small-button" type="button" data-paper="${index}">View Paper</button></article>`
-    ).join("");
-
-    const englishTemplates = [
-      ["Which sentence uses the present continuous tense?", ["He reads every day.","He is reading now.","He read yesterday.","He will read tomorrow."], 1, "“Is reading” is in the present continuous form: be verb + present participle."],
-      ["Choose the correct synonym for “rapid”.", ["Slow","Quick","Quiet","Heavy"], 1, "Rapid and quick both describe something happening with great speed."],
-      ["Choose the sentence with correct subject–verb agreement.", ["The list of items are long.","The list of items is long.","The list were long.","The list be long."], 1, "The singular subject “list” takes the singular verb “is.”"],
-      ["Which word is an adjective?", ["Beautiful","Run","Tomorrow","Because"], 0, "Beautiful describes a noun or pronoun and is therefore an adjective."],
-      ["Which punctuation mark completes a direct question?", ["Comma","Exclamation mark","Question mark","Full stop"], 2, "Direct questions end with a question mark."],
-      ["What is the plural of “child”?", ["Childs","Childes","Children","Childrens"], 2, "“Children” is the irregular plural form of “child.”"],
-      ["Choose the correctly spelled word.", ["Beutiful","Beautifull","Beautiful","Beatiful"], 2, "“Beautiful” is the standard English spelling."],
-      ["Which sentence is in the passive voice?", ["Students read books.","Books are read by students.","Students are reading.","The book is interesting."], 1, "“Are read” places the action on the subject “Books,” forming the passive voice."],
-      ["What does the prefix “un-” usually communicate?", ["Again","Opposite","Before","Very"], 1, "The prefix “un-” commonly gives a word an opposite or negative meaning."],
-      ["Choose the correct article: ___ earth moves around the sun.", ["A","An","The","No article"], 2, "The definite article “the” is used before “earth” when it means the planet."]
-    ];
-    const scienceTemplates = [
-      ["Which organelle is known as the powerhouse of the cell?", ["Ribosome","Mitochondria","Nucleus","Vacuole"], 1, "Mitochondria produce ATP, the usable energy for cellular activities."],
-      ["What is the basic unit of life?", ["Tissue","Organ","Cell","Atom"], 2, "The cell is the smallest structural and functional unit of living organisms."],
-      ["Which particle has a negative electric charge?", ["Proton","Neutron","Electron","Ion"], 2, "An electron carries one negative elementary charge."],
-      ["Plants convert light energy into chemical energy by:", ["Respiration","Digestion","Photosynthesis","Fermentation"], 2, "Photosynthesis uses sunlight, water, and carbon dioxide to make glucose."],
-      ["Which substance has a pH below 7?", ["An acid","A base","Pure water","A neutral salt"], 0, "Acidic solutions have pH values below 7."],
-      ["What is the SI unit of force?", ["Joule","Newton","Pascal","Watt"], 1, "The SI unit of force is the newton (N)."],
-      ["Which gas is most abundant in Earth's atmosphere?", ["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"], 2, "Nitrogen makes up about 78% of Earth's atmosphere."],
-      ["Which organ pumps blood through the body?", ["Lung","Brain","Heart","Kidney"], 2, "The heart contracts to circulate blood throughout the body."],
-      ["Which change is a chemical change?", ["Melting ice","Breaking glass","Burning wood","Dissolving sugar"], 2, "Burning forms new substances and cannot simply be reversed."],
-      ["What is the speed of an object that travels 60 m in 3 s?", ["20 m/s","30 m/s","180 m/s","63 m/s"], 0, "Speed = distance ÷ time = 60 ÷ 3 = 20 m/s."]
-    ];
-    const mathTemplates = [
-      ["What is 25% of 80?", ["10","20","25","30"], 1, "25% is one quarter: 80 ÷ 4 = 20."],
-      ["If f(x) = 2x + 3, what is f(4)?", ["8","10","11","14"], 2, "Substitute x = 4: 2(4) + 3 = 11."],
-      ["What is the solution of x + 7 = 15?", ["6","7","8","22"], 2, "Subtract 7 from both sides: x = 15 − 7 = 8."],
-      ["What is the area of a rectangle 6 cm by 4 cm?", ["10 cm²","20 cm²","24 cm²","48 cm²"], 2, "Area = length × width = 6 × 4 = 24 cm²."],
-      ["What is the slope of y = 3x − 5?", ["−5","3","5","−3"], 1, "In y = mx + b, m is the slope; here m = 3."],
-      ["Which number is a prime number?", ["9","15","17","21"], 2, "17 has exactly two factors: 1 and 17."],
-      ["What is the value of 2³?", ["6","8","9","12"], 1, "2³ means 2 × 2 × 2, which equals 8."],
-      ["What is the next number: 3, 6, 9, 12, ___?", ["13","14","15","18"], 2, "The sequence increases by 3, so the next value is 15."],
-      ["What is the perimeter of a square with side 5 cm?", ["10 cm","15 cm","20 cm","25 cm"], 2, "Perimeter = 4 × side length = 4 × 5 = 20 cm."],
-      ["What is √144?", ["10","11","12","14"], 2, "12 × 12 = 144, so √144 = 12."]
-    ];
-
-    function buildQuestions(grade) {
-      const gradeNumber = Number(grade);
-      const gradeLabel = `Grade ${gradeNumber}`;
-      const makeSet = (templates, subject) => templates.map((item, index) => ({
-        subject,
-        grade,
-        q: `${gradeLabel}: ${item[0]}`,
-        answers: item[1],
-        correct: item[2],
-        explanation: item[3]
-      }));
-      return [
-        ...makeSet(englishTemplates, "English"),
-        ...makeSet(scienceTemplates, "Science"),
-        ...makeSet(mathTemplates, "Mathematics")
-      ];
-    }
-
-    const questionBank = {
-      "9": buildQuestions("9"),
-      "10": buildQuestions("10"),
-      "11": buildQuestions("11"),
-      "12": buildQuestions("12")
-    };
-    let selectedGrade = "9";
-    let selectedSubject = "All";
-
-    function renderQuestions(subject = selectedSubject) {
-      selectedSubject = subject;
-      const gradeQuestions = questionBank[selectedGrade];
-      const filtered = subject === "All" ? gradeQuestions : gradeQuestions.filter(q => q.subject === subject);
-      document.getElementById("quizCount").textContent = `Grade ${selectedGrade}: ${filtered.length} questions available`;
-      document.getElementById("practiceGrid").innerHTML = filtered.map((q, cardIndex) => `
-        <article class="question-card">
-          <span class="subject">${q.subject}</span>
-          <h3>${q.q}</h3>
-          <div class="answer-list">${q.answers.map((answer, i) => `<button class="answer" data-card="${cardIndex}" data-answer="${i}" data-correct="${q.correct}">${String.fromCharCode(65+i)}) ${answer}</button>`).join("")}</div>
-          <div class="explanation">${q.explanation}</div>
-        </article>`).join("");
-    }
-    renderQuestions();
-
-    const reader = document.getElementById("reader");
-    const readerTitle = document.getElementById("readerTitle");
-    const readerSubtitle = document.getElementById("readerSubtitle");
-    const readerBody = document.getElementById("readerBody");
-    let readerTrigger = null;
-
-    function openReader({ kicker, title, subtitle, content }) {
-      readerTrigger = document.activeElement;
-      document.getElementById("readerKicker").textContent = kicker;
-      readerTitle.textContent = title;
-      readerSubtitle.textContent = subtitle;
-      readerBody.innerHTML = content;
-      readerBody.scrollTop = 0;
-      reader.hidden = false;
-      reader.setAttribute("aria-hidden", "false");
-      document.body.classList.add("reader-open");
-      reader.querySelector("[data-reader-close]").focus();
-    }
-
-    function closeReader() {
-      reader.hidden = true;
-      reader.setAttribute("aria-hidden", "true");
-      document.body.classList.remove("reader-open");
-      if (readerTrigger && readerTrigger.isConnected) readerTrigger.focus();
-    }
-
-    function openNote(grade, subject) {
-      const subjectGuide = studySubjects.find(item => item.name === subject);
-      if (!subjectGuide) return;
-      const unitTitles = subjectGuide.units[0];
-      const unitNotes = subjectGuide.units[1];
-      const units = unitTitles.map((topic, index) => {
-        const [summary, definitions, formulas, example, takeaways] = unitNotes[index];
-        const definitionList = definitions.map(item => `<li>${item}</li>`).join("");
-        const formulaList = formulas.map(item => `<li>${item}</li>`).join("");
-        const takeawayList = takeaways.map(item => `<li>${item}</li>`).join("");
-        return `<article class="reader-chapter">
-          <span class="card-kicker">Unit ${index + 1} · ${gradeUnitStages[grade][index]}</span>
-          <h4>${topic}</h4>
-          <p>${summary}</p>
-          <h5>Key definitions and ideas</h5><ul class="reader-list">${definitionList}</ul>
-          <h5>Formulas and frameworks</h5><ul class="reader-list">${formulaList}</ul>
-          <h5>Practical example</h5><p>${example}</p><p><strong>Grade ${grade} extension:</strong> ${gradeExampleExtensions[grade]}</p>
-          <h5>Key takeaways</h5><ul class="reader-list">${takeawayList}</ul>
-        </article>`;
-      }).join("");
-      openReader({
-        kicker: "Synthesized study guide · Unit order unverified",
-        title: `Grade ${grade} ${subject}`,
-        subtitle: `${unitTitles.length} draft units · ${subjectGuide.streams.join(" / ")}`,
-        content: `<p class="reader-intro curriculum-notice"><strong>Important:</strong> This is original synthesized revision material, not verified against the current official Ethiopian textbook. Unit titles, order, and the textbook’s final unit may differ. Confirm coverage with your teacher and textbook. <br><strong>Grade ${grade} focus:</strong> ${gradeLearningFocus[grade]}</p>
-          <h3>Unit-by-unit study notes</h3>${units}`
-      });
-    }
-
-    function openTeacher(teacherId) {
-      const teacher = teachers.find(item => item.id === teacherId);
-      if (!teacher) return;
-      const resources = noteResources
-        .filter(note => note.subject === teacher.subject)
-        .map(note => `<li><button class="teacher-resource-link" type="button" data-note-open="${note.grade}|${note.subject}">
-          <span>Grade ${note.grade} ${note.subject} study notes</span><span aria-hidden="true">Open →</span>
-        </button></li>`)
-        .join("");
-      const gradeList = teacher.grades.map(grade => `Grade ${grade}`).join(", ");
-      openReader({
-        kicker: "Teacher profile · School details pending",
-        title: `${teacher.subject} Teacher`,
-        subtitle: `${teacher.streams.join(" / ")} · Grades 9–12`,
-        content: `<p class="reader-intro"><strong>Profile data notice:</strong> The school has not supplied staff names, biographies, or experience details. This is a subject-teacher profile template; replace the marked fields with verified school information before presenting it as an actual staff member.</p>
-          <div class="teacher-profile-grid">
-            <div class="teacher-profile-field"><strong>Full name</strong><span>Not provided by the school</span></div>
-            <div class="teacher-profile-field"><strong>Subject(s) taught</strong><span>${teacher.subject}</span></div>
-            <div class="teacher-profile-field"><strong>Grades and stream</strong><span>${gradeList} · ${teacher.streams.join(", ")}</span></div>
-            <div class="teacher-profile-field"><strong>Teaching experience</strong><span>Not provided; school verification needed</span></div>
-            <div class="teacher-profile-field"><strong>Short bio</strong><span>Teacher biography and qualifications have not been supplied.</span></div>
-            <div class="teacher-profile-field"><strong>Office hours</strong><span>Ask the school office to confirm this teacher’s available hours.</span></div>
-          </div>
-          <h3>Study resources prepared for this subject</h3>
-          <p class="reader-intro">Open a grade-specific guide. These are synthesized drafts and are not verified against the official textbook unit sequence.</p>
-          <ul class="teacher-resource-list">${resources}</ul>
-          <h3>Ask an academic question</h3>
-          <p class="reader-intro">This static website has no messaging server. Your question is not transmitted or stored; after submitting, you can copy it and share it with the teacher or school office.</p>
-          <form class="teacher-question-form" id="teacherQuestionForm">
-            <label for="studentQuestion">Your question about ${teacher.subject}</label>
-            <textarea id="studentQuestion" name="question" required maxlength="1000" placeholder="Include the grade, topic or unit, and what you have tried."></textarea>
-            <button class="button button-primary" type="submit">Prepare question</button>
-            <div class="teacher-form-message" id="teacherFormMessage" role="status" hidden></div>
-          </form>`
-      });
-    }
-
-    function openPaper(paperIndex) {
-      const paper = entrancePapers[paperIndex];
-      const selectedQuestions = paper.questions;
-      const questionsHtml = selectedQuestions.map((question, index) =>
-        `<fieldset class="paper-question"><legend>${index + 1}. ${question.question}</legend><div class="paper-options">${question.options.map((option, optionIndex) =>
-          `<label class="paper-option"><input type="radio" name="answer-${index}" value="${optionIndex}"><span><strong>${String.fromCharCode(65 + optionIndex)}.</strong> ${option}</span></label>`
-        ).join("")}</div></fieldset>`
-      ).join("");
-      openReader({
-        kicker: "Practice paper • Not an official past paper",
-        title: paper.title,
-        subtitle: "40 multiple-choice questions • Submit to see your score and explanations",
-        content: `<p class="reader-intro">Select one answer (A–D) for every question, then submit your paper. Your score is out of 40; the answer key and explanations appear after submission.</p>
-          <form id="paperForm" data-paper-index="${paperIndex}">
-            <h3>Practice questions</h3>${questionsHtml}
-            <div class="paper-submit-row"><button class="button button-primary" type="submit">Submit paper</button></div>
-            <p class="paper-message" id="paperMessage" role="status" hidden></p>
-          </form>
-          <div id="paperResults" aria-live="polite"></div>`
-      });
-    }
-
-    document.addEventListener("click", event => {
-      const navLink = event.target.closest("nav a");
-      if (navLink) {
-        document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
-        navLink.classList.add("active");
-        document.getElementById("mainNav").classList.remove("open");
-      }
-      const noteOpen = event.target.closest("[data-note-open]");
-      if (noteOpen) {
-        const [grade, subject] = noteOpen.dataset.noteOpen.split("|");
-        openNote(grade, subject);
-        return;
-      }
-      const paperButton = event.target.closest("[data-paper]");
-      if (paperButton) {
-        openPaper(Number(paperButton.dataset.paper));
-        return;
-      }
-      const teacherCard = event.target.closest("[data-teacher]");
-      if (teacherCard) {
-        openTeacher(teacherCard.dataset.teacher);
-        return;
-      }
-      if (event.target.closest("[data-reader-close]") || event.target === reader) {
-        closeReader();
-        return;
-      }
-    const grade = event.target.closest("[data-grade]");
-    if (grade) {
-      selectedGrade = grade.dataset.grade;
-      document.querySelectorAll("[data-grade]").forEach(b => b.classList.toggle("active", b === grade));
-      renderQuestions(selectedSubject);
-      return;
-    }
-      const filter = event.target.closest("[data-filter]");
-      if (filter) {
-        document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === filter));
-        renderQuestions(filter.dataset.filter);
-      }
-      const answer = event.target.closest("[data-answer]");
-      if (answer) {
-        const card = answer.closest(".question-card");
-        if (card.querySelector(".answer.correct, .answer.wrong")) return;
-        const selected = Number(answer.dataset.answer);
-        const correct = Number(answer.dataset.correct);
-        card.querySelectorAll(".answer").forEach((button, i) => {
-          button.disabled = true;
-          if (i === correct) button.classList.add("correct");
-        });
-        if (selected !== correct) answer.classList.add("wrong");
-        card.querySelector(".explanation").classList.add("show");
-      }
-      const scrollButton = event.target.closest("[data-scroll]");
-      if (scrollButton) document.getElementById(scrollButton.dataset.scroll).scrollIntoView({behavior:"smooth"});
-    });
-
-    document.addEventListener("submit", event => {
-      const teacherForm = event.target.closest("#teacherQuestionForm");
-      if (teacherForm) {
-        event.preventDefault();
-        const question = teacherForm.elements.question.value.trim();
-        const message = teacherForm.querySelector("#teacherFormMessage");
-        if (!question) {
-          message.textContent = "Enter your academic question before preparing it.";
-          message.hidden = false;
-          return;
+      current.options.forEach((optionText, optionIndex) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option";
+        button.disabled = answers[currentIndex] !== null;
+        button.setAttribute("aria-label", `Option ${String.fromCharCode(65 + optionIndex)}: ${optionText}`);
+        const letter = document.createElement("span");
+        letter.className = "letter";
+        letter.setAttribute("aria-hidden", "true");
+        letter.textContent = String.fromCharCode(65 + optionIndex);
+        const text = document.createElement("span");
+        text.textContent = optionText;
+        button.append(letter, text);
+        if (answers[currentIndex] !== null) {
+          if (optionIndex === current.answer) button.classList.add("correct");
+          if (optionIndex === answers[currentIndex] && optionIndex !== current.answer) button.classList.add("incorrect");
         }
-        message.textContent = `Question prepared (not sent): “${question}” Copy it from the box above and share it with your teacher or school office.`;
-        message.hidden = false;
-        return;
-      }
-      const form = event.target.closest("#paperForm");
-      if (!form) return;
-      event.preventDefault();
+        button.addEventListener("click", () => selectAnswer(optionIndex));
+        optionsElement.append(button);
+      });
 
-      const questions = entrancePapers[Number(form.dataset.paperIndex)].questions;
-      const selectedAnswers = questions.map((_, index) =>
-        form.querySelector(`input[name="answer-${index}"]:checked`)
-      );
-      const unansweredIndex = selectedAnswers.findIndex(answer => !answer);
-      const message = form.querySelector("#paperMessage");
-      if (unansweredIndex !== -1) {
-        message.textContent = `Please answer all questions. Question ${unansweredIndex + 1} is unanswered.`;
-        message.hidden = false;
-        form.querySelector(`input[name="answer-${unansweredIndex}"]`).focus();
-        return;
+      const selected = answers[currentIndex];
+      feedback.classList.toggle("visible", selected !== null);
+      feedback.classList.toggle("wrong", selected !== null && selected !== current.answer);
+      if (selected !== null) {
+        feedbackHeading.textContent = selected === current.answer ? "Correct!" : `Not quite. The correct answer is ${String.fromCharCode(65 + current.answer)}.`;
+        feedbackExplanation.textContent = current.explanation;
       }
+      previousButton.disabled = currentIndex === 0;
+      nextButton.disabled = selected === null;
+      nextButton.textContent = currentIndex === questions.length - 1 ? "Finish quiz" : "Next question";
+      scoreElement.textContent = String(score);
+    }
 
-      const score = selectedAnswers.reduce((total, answer, index) =>
-        total + (Number(answer.value) === questions[index].answer ? 1 : 0), 0
-      );
-      const review = questions.map((question, index) => {
-        const selectedIndex = Number(selectedAnswers[index].value);
-        const isCorrect = selectedIndex === question.answer;
-        const correctLetter = String.fromCharCode(65 + question.answer);
-        const selectedLetter = String.fromCharCode(65 + selectedIndex);
-        return `<div class="answer-key-item ${isCorrect ? "" : "incorrect"}">
-          <strong>${index + 1}. ${isCorrect ? "Correct" : "Review"} — answer ${correctLetter}: ${question.options[question.answer]}</strong>
-          <p><strong>Your answer:</strong> ${selectedLetter}. ${question.options[selectedIndex]}</p>
-          <p><strong>Explanation:</strong> ${question.explanation}</p>
-        </div>`;
-      }).join("");
+    function selectAnswer(optionIndex) {
+      if (answers[currentIndex] !== null) return;
+      answers[currentIndex] = optionIndex;
+      if (optionIndex === questions[currentIndex].answer) score += 1;
+      renderQuestion();
+    }
 
-      form.querySelectorAll("input").forEach(input => { input.disabled = true; });
-      form.querySelector("[type='submit']").disabled = true;
-      message.hidden = true;
-      document.getElementById("paperResults").innerHTML = `
-        <section class="paper-result">
-          <div class="paper-score"><span>Your total score</span><strong>${score} / 40</strong><span>${Math.round(score / 40 * 100)}% correct</span></div>
-          <h3>Answer review and explanations</h3>${review}
-        </section>`;
-      document.getElementById("paperResults").scrollIntoView({ block: "start", behavior: "smooth" });
-    });
+    function showCompletion() {
+      questionCard.hidden = true;
+      progressFill.style.width = "100%";
+      progressLabel.textContent = `Completed ${questions.length} of ${questions.length}`;
+      completion.classList.add("visible");
+      document.getElementById("final-score").textContent = `Your score: ${score} / ${questions.length}`;
+      completion.focus();
+    }
 
-    document.addEventListener("keydown", event => {
-      if (reader.hidden) {
-        const noteCard = event.target.closest?.("[data-note-open]");
-        if (noteCard && (event.key === "Enter" || event.key === " ")) {
-          event.preventDefault();
-          const [grade, subject] = noteCard.dataset.noteOpen.split("|");
-          openNote(grade, subject);
-        }
-        return;
-      }
-      if (event.key === "Escape") {
-        closeReader();
-        return;
-      }
-      if (event.key === "Tab") {
-        const focusable = [...reader.querySelectorAll("button:not([disabled]), [href], [tabindex]:not([tabindex='-1'])")];
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
+    previousButton.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderQuestion();
       }
     });
 
-    document.getElementById("menuButton").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("open"));
-    document.getElementById("openYoutube").addEventListener("click", () => window.open("https://www.youtube.com/results?search_query=Ethiopia+Grade+12+English+entrance+exam", "_blank", "noopener"));
-    document.getElementById("playLesson").addEventListener("click", () => window.open("https://www.youtube.com/results?search_query=Ethiopia+Grade+12+English+entrance+exam", "_blank", "noopener"));
-    document.getElementById("year").textContent = new Date().getFullYear();
+    nextButton.addEventListener("click", () => {
+      if (answers[currentIndex] === null) return;
+      if (currentIndex < questions.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        showCompletion();
+      }
+    });
+
+    document.getElementById("restart-button").addEventListener("click", () => {
+      currentIndex = 0;
+      score = 0;
+      answers.fill(null);
+      questionCard.hidden = false;
+      completion.classList.remove("visible");
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderQuestion();
   </script>
 </body>
 </html>
