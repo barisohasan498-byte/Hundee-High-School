@@ -173,6 +173,10 @@
     .filter.active { border-color: #aec9bd; background: var(--green-soft); color: var(--green); }
     .grade-label { width: 100%; margin: 0 0 2px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
     .quiz-count { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+    #noteFilters { display: grid; grid-template-columns: auto minmax(140px,1fr) auto minmax(180px,1.3fr) auto minmax(180px,1.3fr); align-items: center; gap: 10px; }
+    #noteFilters .grade-label { width: auto; margin: 0; }
+    .curriculum-notice { margin-top: 16px; }
+    @media (max-width: 720px) { #noteFilters { grid-template-columns: auto minmax(0,1fr); } }
     .practice-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
     .question-card { border: 1px solid var(--line); border-radius: 12px; padding: 20px; background: white; }
     .question-card .subject { color: var(--gold); font-size: 10px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
@@ -219,6 +223,7 @@
     .reader-body h3 { margin: 24px 0 12px; color: var(--green); font-family: Georgia, serif; font-size: 19px; }
     .reader-chapter { margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: white; }
     .reader-chapter h4 { margin: 0 0 7px; color: var(--green); font-size: 15px; }
+    .reader-chapter h5 { margin: 14px 0 5px; color: var(--green-2); font-size: 12px; }
     .reader-chapter p { margin: 0; color: #56625b; font-size: 13px; line-height: 1.65; }
     .reader-list { margin: 0; padding-left: 20px; color: #56625b; font-size: 13px; line-height: 1.8; }
     .paper-question { margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; padding: 16px; background: white; }
@@ -345,12 +350,24 @@
       <div class="container">
         <div class="section-heading"><div><p class="eyebrow" style="margin:0 0 5px">Learn</p><h2>Study Notes</h2></div><p>Grades 9–12 learning materials</p></div>
         <div class="filters" id="noteFilters">
-          <button class="filter active" data-note-grade="All">All Grades</button>
-          <button class="filter" data-note-grade="9">Grade 9</button>
-          <button class="filter" data-note-grade="10">Grade 10</button>
-          <button class="filter" data-note-grade="11">Grade 11</button>
-          <button class="filter" data-note-grade="12">Grade 12</button>
+          <label class="grade-label" for="gradeFilter">Grade</label>
+          <select class="filter" id="gradeFilter">
+            <option value="All">All grades</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+          </select>
+          <label class="grade-label" for="streamFilter">Stream</label>
+          <select class="filter" id="streamFilter">
+            <option value="All">All streams</option>
+            <option value="Natural Science">Natural Science</option>
+            <option value="Social Science">Social Science</option>
+          </select>
+          <label class="grade-label" for="subjectFilter">Subject</label>
+          <select class="filter" id="subjectFilter"><option value="All">All subjects</option></select>
         </div>
+        <p class="reader-intro curriculum-notice"><strong>Curriculum note:</strong> These are synthesized study guides, not verified against the current official Ethiopian textbook editions. Unit names, order, and final-unit counts may differ; check your textbook and teacher’s syllabus.</p>
         <p class="quiz-count" id="noteCount"></p>
         <div class="cards" id="notesGrid"></div>
       </div>
@@ -551,6 +568,167 @@
       "11": ["Advanced concepts and models", "Multi-step applications", "Independent analysis and review"],
       "12": ["Concept consolidation", "Exam-style applications", "Revision, evaluation and next steps"]
     };
+
+    const gradeLearningFocus = {
+      "9": "Build foundational vocabulary, understand basic relationships, and practise with familiar examples.",
+      "10": "Connect core ideas, interpret representations, and apply concepts to everyday and Ethiopian contexts.",
+      "11": "Analyze more complex systems, use evidence, and solve multi-step subject problems independently.",
+      "12": "Integrate prior learning, evaluate evidence, and practise clear, exam-ready explanations."
+    };
+    const gradeExampleExtensions = {
+      "9": "write down the key terms, show each step, and check the result using a familiar example.",
+      "10": "represent the same idea in a table, diagram, or calculation and explain what the evidence shows.",
+      "11": "compare two possible methods, state your assumptions, and justify the conclusion with evidence.",
+      "12": "connect this idea to another unit, evaluate the limits of the example, and write a concise exam-style conclusion."
+    };
+    const gradeUnitStages = {
+      "9": ["Foundations", "Core ideas", "Guided applications", "Observation and inquiry", "Local examples", "Synthesis and review"],
+      "10": ["Principles and language", "Representations and models", "Applied reasoning", "Investigation and evidence", "Ethiopian contexts", "Synthesis and review"],
+      "11": ["Advanced concepts", "Quantitative and critical methods", "Systems and relationships", "Case studies", "Independent investigation", "Integration and review"],
+      "12": ["Concept consolidation", "Models and calculations", "Applied analysis", "Contemporary contexts", "Exam-style application", "Evaluation and revision"]
+    };
+    const studySubjects = [
+      {
+        name: "Mathematics", streams: ["Natural Science","Social Science"],
+        units: [
+          ["Number systems and algebra", "Representations, equations and functions", "Geometry and spatial reasoning", "Measurement and trigonometry", "Statistics and probability", "Mathematical modelling and reasoning"],
+          [
+            ["Compare integers, rational numbers, and real-number representations; use algebraic symbols to express patterns and simplify equivalent expressions.",["Integer: a whole number, its negative, or zero.","Rational number: a number expressible as a ratio of integers."],["Order of operations: brackets, powers, multiplication/division, addition/subtraction."],"A household budget of 1,200 birr with 15% reserved for transport leaves 1,020 birr for other costs.",["Show each operation clearly.","Check results by estimation and substitution."]],
+            ["Translate between a rule, table, graph, and equation. Solve linear equations by applying the same operation to both sides and interpret a solution in context.",["Variable: a symbol representing an unknown or changing quantity.","Function: a rule assigning each allowed input exactly one output."],["For y = mx + c, m is the rate of change and c is the value when x = 0."],"If a taxi charges a 40-birr starting fee plus 12 birr per kilometre, the cost model is C = 40 + 12d.",["Identify what each variable represents.","Test a solution in the original equation."]],
+            ["Use angle facts, triangle properties, similarity, and coordinate diagrams to justify geometric conclusions rather than relying only on appearance.",["Congruent shapes have equal corresponding sides and angles.","Similar shapes have equal corresponding angles and proportional sides."],["Triangle angle sum = 180°; rectangle area = length × width."],"A scale drawing uses 1 cm for 2 m; a 4.5 cm wall on the drawing represents 9 m.",["Label diagrams and state the property used.","Keep units consistent in every measurement."]],
+            ["Relate units and scale to real measurements; apply ratios, right-triangle reasoning, and appropriate trigonometric relationships when introduced.",["Scale: the ratio between a representation and its real size.","Hypotenuse: the longest side of a right-angled triangle."],["sin θ = opposite/hypotenuse; cos θ = adjacent/hypotenuse; tan θ = opposite/adjacent."],"For a 3 m ladder 2 m from a wall, the height reached is √(3² − 2²) = √5 m.",["Sketch the situation before calculating.","Choose a formula that matches known sides and angles."]],
+            ["Collect and organize data, select a suitable centre or spread measure, and describe chance using outcomes and sample spaces.",["Mean: total of values divided by the number of values.","Probability: a number from 0 to 1 describing the chance of an event."],["Range = maximum − minimum; P(event) = favourable outcomes / equally likely outcomes."],"A fair six-sided die has P(rolling an even number) = 3/6 = 1/2.",["Describe the group represented by the data.","Check that probabilities lie between 0 and 1."]],
+            ["Turn a real question into a mathematical representation, state assumptions, solve, and interpret whether the result is reasonable for its context.",["Model: a simplified mathematical representation of a real situation.","Estimate: an approximate value used to check plausibility."],["Percentage change = (new − original)/original × 100%."],"If 5 notebooks cost 175 birr, a proportional model estimates 8 notebooks cost 175 × 8/5 = 280 birr.",["Explain assumptions and the meaning of the answer.","Use estimation to detect calculation errors."]]
+          ]
+        ]
+      },
+      {
+        name: "Physics", streams: ["Natural Science"],
+        units: [
+          ["Measurement, vectors and motion", "Forces and Newton's laws", "Work, energy and power", "Waves, sound and light", "Electricity and magnetism", "Thermal, modern physics and investigation"],
+          [
+            ["Measure physical quantities with suitable units, distinguish scalars from vectors, and describe motion using displacement, velocity, and acceleration.",["Scalar: a quantity with magnitude only.","Vector: a quantity with magnitude and direction."],["Speed = distance/time; acceleration = change in velocity/time."],"A student walks 120 m in 60 s; average speed is 2 m/s.",["Use SI units and record measurement precision.","Choose a direction convention for vector problems."]],
+            ["Explain how forces change motion and apply Newton's laws to balanced and unbalanced situations, including friction and momentum.",["Resultant force: vector sum of forces acting on an object.","Inertia: resistance to a change in motion."],["F = ma; momentum p = mv."],"A 2 kg trolley accelerating at 1.5 m/s² has a resultant force of 3 N.",["Draw a force diagram before calculating.","Action and reaction act on different objects."]],
+            ["Track energy transfers and distinguish work from power; use conservation of energy to explain motion and simple machines.",["Work: energy transferred when a force moves an object through a distance.","Power: rate of energy transfer or work."],["W = Fd (parallel force); P = W/t; gravitational potential energy = mgh."],"Lifting a 5 kg load by 2 m transfers about 98 J of gravitational potential energy using g ≈ 9.8 m/s².",["State the system and energy transfers.","Use joules for energy and watts for power."]],
+            ["Describe wave properties and use reflection, refraction, and sound behaviour to explain observations and simple optical devices.",["Wavelength: distance between corresponding points on successive waves.","Frequency: number of complete cycles per second."],["v = fλ."],"A wave with frequency 4 Hz and wavelength 2 m travels at 8 m/s.",["Do not confuse amplitude with wavelength.","Draw incident and reflected rays with angles measured from the normal."]],
+            ["Model current in circuits and magnetic effects of current; compare series and parallel paths and apply electrical relationships safely.",["Current: rate of charge flow, measured in amperes.","Potential difference: energy transferred per unit charge."],["V = IR; electrical power P = VI."],"A 6 Ω lamp connected to 12 V draws I = 12/6 = 2 A.",["Check circuit diagrams before connecting components.","Never investigate mains electricity directly."]],
+            ["Relate heating to particle motion, distinguish temperature from thermal energy, and use evidence to discuss modern physics and experimental uncertainty.",["Thermal equilibrium: bodies have equal temperature and no net heat flow.","Half-life: time for half the unstable nuclei in a sample to decay."],["Q = mcΔT; density ρ = m/V."],"Heating 0.5 kg of water by 10°C needs about 0.5 × 4200 × 10 = 21,000 J.",["Identify controlled and measured variables.","Include uncertainty when comparing experimental results."]]
+          ]
+        ]
+      },
+      {
+        name: "Chemistry", streams: ["Natural Science"],
+        units: [
+          ["Matter and atomic structure", "Periodic table and chemical bonding", "Chemical reactions and quantities", "States, mixtures and solutions", "Acids, energy and reaction rates", "Organic chemistry and the environment"],
+          [
+            ["Classify elements, compounds, and mixtures; use particle ideas to explain states and connect atomic structure to identity.",["Element: substance containing one kind of atom.","Isotope: atoms of an element with different neutron numbers."],["Mass number = protons + neutrons; atomic number = protons."],"A sample of salty water is a mixture because salt and water retain distinct identities and can be separated physically.",["Distinguish a pure substance from a mixture.","Use particle diagrams to explain observations."]],
+            ["Use periodic-table position to describe recurring properties and explain how atoms form ionic, covalent, or metallic bonds.",["Ion: charged particle formed by gaining or losing electrons.","Covalent bond: shared pair of electrons between atoms."],["For a neutral atom, number of electrons = number of protons."],"Sodium transfers one electron to chlorine, forming Na⁺ and Cl⁻ in sodium chloride.",["Relate bonding to outer-shell electrons.","Use correct symbols and charges in diagrams."]],
+            ["Represent chemical change with word and symbol equations, conserve atoms when balancing, and use relative formula masses in quantitative work.",["Reactant: starting substance in a chemical reaction.","Mole: amount containing Avogadro's number of specified particles."],["Relative formula mass Mr = sum of relative atomic masses; n = m/M."],"For 18 g of water with Mr = 18 g/mol, n = 18/18 = 1 mol.",["Balance atoms on both sides of an equation.","Include units and show the mole calculation."]],
+            ["Explain particle arrangement in solids, liquids, and gases; describe dissolving, concentration, and methods for separating mixtures.",["Solute: substance dissolved in a solvent.","Concentration: amount of solute in a stated volume of solution."],["Concentration (g/L) = mass of solute (g)/volume of solution (L)."],"Dissolving 5 g of salt to make 0.5 L of solution gives 10 g/L.",["Choose separation methods based on physical properties.","Distinguish dissolving from a chemical reaction."]],
+            ["Use indicator evidence to classify acids and bases, describe neutralization, and relate energy changes and conditions to reaction rate.",["Acid: substance that donates H⁺ ions in aqueous solution (introductory model).","Neutralization: reaction of acid and base producing salt and water."],["Acid + base → salt + water; rate increases with suitable increases in temperature or concentration."],"Hydrochloric acid + sodium hydroxide → sodium chloride + water.",["Use indicators and protective equipment correctly.","Explain rate changes using collision frequency and energy."]],
+            ["Recognize common carbon compounds and evaluate how chemical processes and material choices affect health and the environment.",["Hydrocarbon: compound made only of carbon and hydrogen.","Polymer: large molecule built from repeating smaller units."],["Combustion of a hydrocarbon: hydrocarbon + O₂ → CO₂ + H₂O (complete combustion)."],"Burning methane completely produces carbon dioxide and water; limited oxygen can produce harmful carbon monoxide.",["Use evidence when discussing pollution and material use.","Balance equations and identify products before calculating."]]
+          ]
+        ]
+      },
+      {
+        name: "Biology", streams: ["Natural Science"],
+        units: [
+          ["Cells and biological organization", "Nutrition, respiration and transport", "Inheritance and variation", "Evolution and diversity", "Ecology and conservation", "Human health and biotechnology"],
+          [
+            ["Compare cell structures and explain how cells specialize and form tissues, organs, and systems.",["Cell: the smallest structural and functional unit of an organism.","Tissue: a group of similar cells working together."],["Magnification = image size / actual size."],"Root hair cells have a large surface area that supports water and mineral uptake.",["Relate structure to function.","Use labelled diagrams and correct scale when observing cells."]],
+            ["Explain how organisms obtain materials and energy, and describe digestion, gas exchange, circulation, and waste removal as coordinated processes.",["Enzyme: biological catalyst that speeds reactions without being used up.","Respiration: cellular process releasing energy from nutrients."],["Aerobic respiration: glucose + oxygen → carbon dioxide + water + energy."],"During exercise, breathing and heart rate increase to deliver more oxygen to respiring muscles.",["Distinguish breathing from cellular respiration.","Connect organ systems to the cells they support."]],
+            ["Describe DNA and genes as sources of inherited information, model simple inheritance, and explain how reproduction creates variation.",["Gene: DNA region associated with an inherited characteristic.","Allele: alternative form of a gene."],["For a simple heterozygous cross Aa × Aa, expected genotype ratio is 1 AA : 2 Aa : 1 aa."],"A Punnett square predicts possible offspring genotypes; it does not guarantee the outcome for a small family.",["Separate inherited variation from environmental effects.","State assumptions behind simple genetic models."]],
+            ["Use evidence to explain biological diversity, adaptation, and change in populations over generations.",["Adaptation: inherited feature that can improve survival or reproduction in a particular environment.","Natural selection: differential survival and reproduction of heritable variants."],["Population change depends on variation, inheritance, and different reproductive success."],"If drought-resistant plants leave more seeds during dry years, that trait may become more common over generations.",["Evolution acts on populations across generations.","Avoid describing individuals as evolving during their lifetimes."]],
+            ["Trace energy and matter through ecosystems, analyze species interactions, and evaluate threats and conservation responses.",["Food web: connected feeding relationships in an ecosystem.","Biodiversity: variety of life at genetic, species, and ecosystem levels."],["Energy transfer between trophic levels is incomplete; energy is lost as heat and through life processes."],"Protecting a watershed can help conserve soil, water quality, and habitats used by many species.",["Distinguish energy flow from nutrient cycling.","Use local ecosystem evidence to evaluate conservation choices."]],
+            ["Apply biological knowledge to personal and community health and assess benefits, limits, and responsible use of biotechnology.",["Pathogen: microorganism or agent that can cause disease.","Biotechnology: use of organisms, cells, or biological processes for practical purposes."],["Risk = likelihood of harm considered alongside its potential consequence."],"Vaccination prepares immune memory, reducing the chance of severe illness after later exposure.",["Use reliable evidence when assessing health claims.","Consider safety, ethics, access, and environmental effects."]]
+          ]
+        ]
+      },
+      {
+        name: "English", streams: ["Natural Science","Social Science"],
+        units: [
+          ["Reading for meaning and evidence", "Vocabulary and word formation", "Grammar and sentence control", "Paragraph and essay writing", "Literature and interpretation", "Communication, research and presentation"],
+          [
+            ["Read informational and literary texts actively; identify the central idea, supporting evidence, purpose, tone, and implied meaning.",["Inference: a reasoned conclusion supported by clues in a text.","Tone: the writer's attitude conveyed through language."],["Reading strategy: preview → question → read closely → cite evidence."],"When asked why a character changes a decision, cite the sentence showing the new information they learned.",["Answer from textual evidence.","Separate a fact stated directly from an inference."]],
+            ["Use context, word parts, and word relationships to infer vocabulary; choose precise words for audience and purpose.",["Root: the central part of a word carrying core meaning.","Prefix: word part placed before a root to modify meaning."],["Meaning in context = dictionary meaning refined by surrounding clues."],"In “The path was steep, so the climb was strenuous,” “strenuous” is supported by the clue “steep climb.”",["Check the part of speech as well as meaning.","Keep a vocabulary record with example sentences."]],
+            ["Use tense, agreement, clauses, connectors, punctuation, and reported or passive structures to make sentences clear and accurate.",["Clause: word group with a subject and verb.","Conjunction: word joining words, phrases, or clauses."],["A complete sentence needs an independent clause; subject and verb must agree."],"Correct: “Each learner has a book”; “each” is singular and takes “has.”",["Proofread one grammar feature at a time.","Use punctuation to clarify sentence structure."]],
+            ["Plan, draft, revise, and edit paragraphs and essays with a clear purpose, logical organization, relevant evidence, and an appropriate voice.",["Thesis: central claim an essay develops.","Coherence: clear logical connections among ideas."],["Paragraph structure: topic sentence → support/evidence → explanation → link or concluding sentence."],"For an essay about school gardens, group evidence about nutrition, learning, and maintenance into separate paragraphs.",["Support claims with examples or evidence.","Revise organization before correcting minor spelling errors."]],
+            ["Interpret characters, setting, conflict, imagery, and theme; support an interpretation with details from the work.",["Theme: a central idea explored through a literary work.","Imagery: descriptive language that appeals to the senses."],["Interpretation = claim + relevant textual detail + explanation."],"A repeated image of rain may reinforce a mood, but explain how the surrounding scene supports that reading.",["More than one interpretation can be reasonable when supported.","Distinguish author, narrator, and character."]],
+            ["Communicate for different audiences, evaluate sources, take useful notes, and deliver an organized oral or visual presentation.",["Audience: people a message is intended to reach.","Credible source: source whose evidence, expertise, and purpose can be assessed."],["Research note: record key idea + source details + your own paraphrase."],"Compare two reports on a local issue, check their evidence and dates, then present the shared facts and disagreements.",["Paraphrase rather than copy source wording.","Cite sources and practise delivery before presenting."]]
+          ]
+        ]
+      },
+      {
+        name: "Geography", streams: ["Social Science"],
+        units: [
+          ["Geographic skills, maps and data", "Earth systems, landforms and climate", "Population, settlement and migration", "Resources, agriculture and economic activity", "Development and environmental change", "Fieldwork, GIS and regional planning"],
+          [
+            ["Use direction, scale, symbols, coordinates, graphs, and tables to describe spatial patterns and compare places.",["Scale: relationship between map distance and ground distance.","Latitude: angular position north or south of the Equator."],["Ground distance = map distance × scale factor (after matching units)."],"At 1:50,000, 2 cm on a map represents 100,000 cm or 1 km on the ground.",["Read the legend and scale before interpreting a map.","Describe pattern first, then explain possible causes."]],
+            ["Explain how atmosphere, water, rocks, and landforms interact to shape landscapes and create varied climate conditions.",["Weather: short-term state of the atmosphere.","Climate: long-term pattern of atmospheric conditions."],["Temperature and precipitation are key variables used to describe climate."],"Compare a highland and lowland location: elevation can affect temperature, while relief can influence rainfall.",["Distinguish climate from a single day's weather.","Connect physical processes to observable landforms."]],
+            ["Analyze population distribution, growth, urbanization, and migration using demographic evidence and human-environment relationships.",["Population density = population/area.","Migration: movement of people to a new place to live, temporarily or permanently."],["Population change = births − deaths + immigration − emigration."],"A town near a new road may attract services and residents; use census data to test this explanation.",["Consider push and pull factors together.","Avoid explaining population patterns from one cause alone."]],
+            ["Explore how land, water, minerals, labour, and transport support livelihoods and how production varies across regions.",["Resource: something in the environment or society that people can use.","Land use: the way people manage or develop a given area."],["Agricultural productivity = output/input (state which output and input are compared)."],"Compare crop choices in two districts by considering rainfall, soils, elevation, markets, and local knowledge.",["Resources are shaped by both physical availability and human decisions.","Use maps and local examples to explain economic patterns."]],
+            ["Evaluate development indicators and environmental change, including the distribution of benefits, risks, and resource pressures.",["Sustainable development: meeting present needs while safeguarding future generations' options.","Hazard: a process or event that can cause harm."],["Rate = change in a measured quantity/time period."],"A community tree-planting plan should consider survival rates, water access, land users, and long-term maintenance.",["Distinguish a hazard from a disaster's social impacts.","Assess who benefits and who bears environmental costs."]],
+            ["Plan simple field observations, organize spatial evidence, and explain how GIS and remote sensing support planning.",["GIS: tools for storing, analyzing, and displaying location-based data.","Remote sensing: collecting information about a place without direct contact."],["A good field sample uses a stated method, location, time, and recording format."],"Map nearby water points and compare their distance to homes to identify areas needing improved access.",["Record method and limitations with findings.","Maps support decisions but do not replace local consultation."]]
+          ]
+        ]
+      },
+      {
+        name: "History", streams: ["Social Science"],
+        units: [
+          ["Historical inquiry and evidence", "Early societies and African civilizations", "Ethiopian state formation and regional histories", "World connections, trade and empire", "Modern Ethiopia, Africa and global change", "Heritage, memory and historical interpretation"],
+          [
+            ["Ask historical questions, place events in chronology, and distinguish evidence from later interpretation.",["Primary source: evidence created during the period under study.","Chronology: arrangement of events in time order."],["Source analysis: origin + purpose + content + context + corroboration."],"Compare a dated letter with a later textbook account; note what each can and cannot establish.",["Cite evidence for historical claims.","A source's perspective affects what it records."]],
+            ["Study early communities, states, technologies, belief systems, and exchange in African contexts through evidence.",["Archaeology: study of past people through material remains.","Civilization: a complex society with institutions, livelihoods, and cultural practices."],["Historical periodization is an organizing tool, not a claim that change happened everywhere at once."],"Trade goods found far from their origin can indicate exchange networks, but not alone explain who controlled them.",["Avoid treating Africa as one uniform historical experience.","Explain both continuity and change."]],
+            ["Analyze state formation, leadership, community relations, and regional change in Ethiopian history using multiple perspectives.",["State formation: development of political institutions and authority over a territory.","Centralization: concentration of decision-making in a central authority."],["Historical claim = interpretation supported by contextual evidence."],"A timeline of political events can be compared with evidence about local communities and economic life.",["Include regional context and varied experiences.","Separate established evidence from debated interpretation."]],
+            ["Explain how trade, migration, diplomacy, empire, and technology connected societies and shaped power over time.",["Empire: political authority extending over multiple peoples or territories.","Diplomacy: management of relations through negotiation and representation."],["Cause and consequence are often multiple, connected, and separated by time."],"A new trade route can increase exchange while also shifting power among towns and political authorities.",["Trace short- and long-term consequences.","Use maps and timelines to show connections."]],
+            ["Examine modern political, social, and economic transformations in Ethiopia, Africa, and the wider world with attention to evidence.",["Revolution: substantial political or social change over a relatively short period.","Decolonization: ending formal colonial rule and establishing political independence."],["Compare developments by period, region, and affected group."],"When comparing two reform movements, identify goals, methods, responses, and outcomes rather than only dates.",["Avoid single-cause explanations.","Recognize the agency of ordinary people and organized groups."]],
+            ["Evaluate how heritage and public memory are preserved, represented, contested, and used in present-day communities.",["Heritage: cultural or historical practices and places passed between generations.","Historiography: study of how history is written and interpreted."],["Corroboration: checking a claim against independent sources."],"A monument can be studied through its inscription, construction context, community stories, and later uses.",["Respect cultural heritage and oral testimony.","Ask whose perspective is present or missing."]]
+          ]
+        ]
+      },
+      {
+        name: "Economics", streams: ["Social Science"],
+        units: [
+          ["Scarcity, choice and economic systems", "Demand, supply and markets", "Production, costs and entrepreneurship", "Money, banking and inflation", "National income, trade and public finance", "Development, employment and policy"],
+          [
+            ["Explain scarcity, opportunity cost, incentives, and how households, firms, and public institutions make choices.",["Scarcity: limited resources relative to wants.","Opportunity cost: next-best alternative forgone when a choice is made."],["Opportunity cost = value of the best alternative not chosen."],"Using a school plot for vegetables means giving up the alternative crop or activity that plot could support.",["Identify the decision-maker and constraint.","Resources include time, skills, land, and capital."]],
+            ["Use demand and supply to explain market prices and quantities and consider how changes shift market conditions.",["Demand: quantities buyers are willing and able to purchase at different prices.","Supply: quantities sellers are willing and able to offer at different prices."],["At equilibrium, quantity demanded = quantity supplied."],"A drought reducing coffee supply can put upward pressure on price if demand and other conditions stay similar.",["Distinguish a movement along a curve from a shift of the curve.","State assumptions when predicting price changes."]],
+            ["Describe production, specialization, costs, revenues, and the role of enterprise in organizing resources to provide goods and services.",["Fixed cost: cost that does not vary with output over a stated short period.","Revenue = price × quantity sold."],["Profit = total revenue − total cost; total cost = fixed + variable costs."],"A cooperative compares seed, labour, and transport costs with expected sales before choosing its production plan.",["Include non-cash and opportunity costs when relevant.","Use records to support business decisions."]],
+            ["Explain money's functions, how financial institutions support transactions, and how changes in the general price level affect households.",["Inflation: sustained increase in the general price level.","Interest: payment for borrowing or reward for saving money."],["Inflation rate = (new price index − old index)/old index × 100%."],"If a basket costs 500 birr then 550 birr, the increase is 10% for that basket over the period.",["Distinguish a price rise for one good from general inflation.","Compare nominal values with purchasing power."]],
+            ["Measure broad economic activity, explain trade and government budgets, and interpret simple national income indicators.",["GDP: market value of final goods and services produced within a country in a period.","Budget: plan of expected public revenue and expenditure."],["Expenditure identity: GDP = C + I + G + (X − M)."],"Exports of 100 units and imports of 80 units contribute net exports of 20 units in the identity.",["Avoid double counting intermediate goods.","Indicators summarize activity but do not show every household's wellbeing."]],
+            ["Assess development, unemployment, productivity, inequality, and policy choices using evidence and considering trade-offs.",["Productivity: output produced per unit of input.","Unemployment: people without work who are available and seeking employment (definition depends on measure)."],["Labour productivity = output/labour input."],"A training program may improve a worker's skills, but evaluate outcomes using participation, job quality, and earnings evidence.",["Compare policy benefits, costs, and distributional effects.","Use current data and name its source and period."]]
+          ]
+        ]
+      },
+      {
+        name: "Citizenship", streams: ["Social Science"],
+        units: [
+          ["Identity, citizenship and community", "Constitution, law and public institutions", "Human rights and responsibilities", "Democracy and participation", "Diversity, dialogue and conflict resolution", "Public issues, accountability and action"],
+          [
+            ["Explore personal and shared identities, citizenship, belonging, and responsible contributions to community life.",["Citizenship: membership in a political community with associated rights and responsibilities.","Identity: ways individuals and groups understand and express who they are."],["Community action cycle: identify need → consult → plan → act → reflect."],"Students identify a school safety concern, consult classmates, and propose a practical improvement.",["Respect multiple identities and experiences.","Connect rights with responsibilities toward others."]],
+            ["Describe how constitutions and public institutions establish authority, define limits, and provide processes for public decisions.",["Constitution: fundamental framework for public authority, institutions, and rights.","Rule of law: public power is exercised under publicly known laws and procedures."],["Accountability chain: decision → reason/evidence → review or response."],"A public service decision can be assessed by asking which institution is responsible and what review process exists.",["Use current legal sources for specific legal questions.","Distinguish a legal rule from an opinion about it."]],
+            ["Understand human rights principles, equality, responsibilities, and ways institutions and communities can protect dignity.",["Human right: basic entitlement grounded in human dignity and applicable legal frameworks.","Equality: equal recognition and protection, with attention to barriers that prevent fair access."],["Rights analysis: identify right → duty-bearer → possible remedy or support."],"If a learner is excluded from a school activity, identify the concern, relevant school policy, and safe reporting route.",["Rights apply without discrimination.","Seek trusted, appropriate help when a right may be at risk."]],
+            ["Compare forms of participation and explain how informed citizens can contribute to decisions and public life.",["Democracy: system in which people participate in and influence public decision-making under agreed rules.","Representation: acting or speaking on behalf of a group."],["Informed participation = question + evidence + respectful engagement."],"A class council gathers views, records options, and shares a reasoned proposal with school leadership.",["Participation includes more than voting.","Check claims before sharing them publicly."]],
+            ["Practise respectful dialogue across differences and use non-violent approaches to understand and address conflict.",["Conflict: disagreement over needs, interests, values, or resources.","Mediation: supported dialogue helping parties explore a voluntary resolution."],["Conflict response: listen → clarify interests → identify options → agree next steps."],"Two groups sharing a field can map schedules and agree a fair rotation after hearing each group's needs.",["Criticize ideas without demeaning people.","Prioritize safety and seek a trusted mediator when needed."]],
+            ["Investigate a public issue, identify relevant decision-makers, evaluate evidence, and propose a lawful and constructive action.",["Transparency: public access to relevant information about decisions and processes.","Civic action: organized effort to address a shared concern."],["Evidence-based proposal = problem statement + evidence + feasible action + evaluation."],"A litter survey can support a proposal for bins and collection schedules, followed by a check of whether litter decreases.",["Use reliable, current evidence.","Evaluate outcomes and revise the proposal when needed."]]
+          ]
+        ]
+      },
+      {
+        name: "Agriculture", streams: ["Natural Science","Social Science"],
+        units: [
+          ["Agriculture, soils and farm ecosystems", "Crop production and plant health", "Livestock and animal care", "Water, climate and farm resources", "Farm management and agricultural markets", "Sustainable agriculture and innovation"],
+          [
+            ["Describe farming systems and soil properties, and explain how soil organisms, nutrients, and land management affect production.",["Soil texture: relative proportions of sand, silt, and clay.","Soil fertility: capacity to supply nutrients and support plant growth."],["Soil organic matter supports structure, water retention, and nutrient cycling."],"Adding compost to a small garden can improve soil structure; compare treated and untreated beds over time.",["Protect topsoil from erosion.","Match management to local soil and rainfall conditions."]],
+            ["Plan crop establishment and care, including seed choice, planting, nutrient management, pest prevention, and harvest.",["Germination: resumption of growth from a viable seed under suitable conditions.","Integrated pest management: combining monitoring and appropriate controls to reduce crop damage."],["Germination percentage = germinated seeds/total seeds tested × 100%."],"If 36 of 40 tested seeds germinate, germination is 90%; adjust sowing rate accordingly.",["Use healthy seed and appropriate planting depth.","Monitor crops before choosing a pest-control response."]],
+            ["Explain basic livestock needs and responsible husbandry, including feed, water, housing, hygiene, breeding, and animal health.",["Ration: planned daily feed supplied to an animal.","Biosecurity: practices that reduce introduction and spread of disease."],["Feed conversion ratio = feed consumed/live-weight gain (interpret with species and production system)."],"Keep clean water available and separate a sick animal while seeking trained veterinary advice.",["Prioritize animal welfare and safe handling.","Use qualified veterinary guidance for diagnosis and treatment."]],
+            ["Plan water use and interpret local weather and climate information to reduce production risks and protect land and water.",["Irrigation: controlled application of water to crops.","Water-use efficiency: useful production relative to water used."],["Water-use efficiency = crop output/water applied (state units and period)."],"Mulching a vegetable bed can reduce evaporation; compare soil moisture and plant condition before and after.",["Use water efficiently and prevent contamination.","Weather forecasts support decisions but do not guarantee outcomes."]],
+            ["Use farm records to plan labour and inputs, calculate costs and returns, and understand storage, transport, cooperatives, and markets.",["Farm budget: estimate of planned income and expenditure for a farm activity.","Value chain: connected steps from input supply and production to processing and sale."],["Gross margin = total value of output − variable costs."],"A farmer estimates seed, labour, and transport costs before comparing expected tomato sales at different market prices.",["Keep dated records of inputs, output, and sales.","Account for post-harvest losses and market variation."]],
+            ["Evaluate sustainable practices, climate resilience, appropriate technology, and the balance between productivity and environmental stewardship.",["Agroforestry: integrating trees with crops and/or livestock on the same land.","Resilience: capacity to prepare for, withstand, and recover from disturbances."],["Diversification can reduce dependence on a single crop or income source."],"Combining suitable trees with crops may provide shade and reduce erosion, but species and spacing must fit local conditions.",["Choose technologies suitable to local needs and resources.","Assess long-term soil, water, biodiversity, and livelihood effects."]]
+          ]
+        ]
+      }
+    ];
     function makeMcq(category, question, correct, distractors, explanation, seed) {
       const answerIndex = (seed * 7 + category.length) % 4;
       const options = distractors.slice();
@@ -816,23 +994,50 @@
 
     const noteResources = [];
     for (let grade = 9; grade <= 12; grade++) {
-      subjects.forEach((subject, index) => {
+      studySubjects.forEach((subject, index) => {
         noteResources.push({
           grade: String(grade),
-          subject: subject[0],
-          description: `Grade ${grade} ${subject[0]}: ${subject[1]}`,
-          accent: ["#153c32","#d9a44c","#6b927f","#4d7b69","#9a7752","#5b6fa6","#9a665d","#7a8664","#6c7897","#9e8061","#5f8a91","#7d9b72"][index]
+          subject: subject.name,
+          streams: subject.streams,
+          unitCount: subject.units[0].length,
+          description: `A six-unit synthesized review sequence for Grade ${grade} ${subject.name}.`,
+          accent: ["#153c32","#4d7b69","#d9a44c","#5b6fa6","#6b927f","#9a665d","#7a8664","#6c7897","#9e8061","#5f8a91"][index]
         });
       });
     }
 
-    function renderNotes(grade = "All") {
-      const filtered = grade === "All" ? noteResources : noteResources.filter(note => note.grade === grade);
-      document.getElementById("noteCount").textContent = `${filtered.length} curriculum study resources`;
+    const gradeFilter = document.getElementById("gradeFilter");
+    const streamFilter = document.getElementById("streamFilter");
+    const subjectFilter = document.getElementById("subjectFilter");
+    let selectedNoteGrade = "All";
+    let selectedNoteStream = "All";
+    let selectedNoteSubject = "All";
+
+    function renderNotes() {
+      const eligibleSubjects = studySubjects.filter(subject =>
+        selectedNoteStream === "All" || subject.streams.includes(selectedNoteStream)
+      );
+      if (selectedNoteSubject !== "All" && !eligibleSubjects.some(subject => subject.name === selectedNoteSubject)) {
+        selectedNoteSubject = "All";
+      }
+      subjectFilter.innerHTML = `<option value="All">All subjects</option>${eligibleSubjects.map(subject =>
+        `<option value="${subject.name}">${subject.name}</option>`
+      ).join("")}`;
+      subjectFilter.value = selectedNoteSubject;
+
+      const filtered = noteResources.filter(note =>
+        (selectedNoteGrade === "All" || note.grade === selectedNoteGrade) &&
+        (selectedNoteStream === "All" || note.streams.includes(selectedNoteStream)) &&
+        (selectedNoteSubject === "All" || note.subject === selectedNoteSubject)
+      );
+      document.getElementById("noteCount").textContent = `${filtered.length} study guides · 6 synthesized units each`;
       document.getElementById("notesGrid").innerHTML = filtered.map(note =>
-        `<article class="card resource-card" tabindex="0" role="button" aria-label="Open Grade ${note.grade} ${note.subject} study notes" data-note-open="${note.grade}|${note.subject}"><div class="card-accent" style="background:${note.accent}"></div><div class="card-body"><span class="card-kicker">${note.subject}</span><h3>Grade ${note.grade} Study Notes</h3><div class="resource-meta"><span>Ethiopian curriculum study guide</span><span>Grade ${note.grade}</span></div><p>${note.description}</p><span class="card-link">Read notes →</span></div></article>`
+        `<article class="card resource-card" tabindex="0" role="button" aria-label="Open Grade ${note.grade} ${note.subject} study notes" data-note-open="${note.grade}|${note.subject}"><div class="card-accent" style="background:${note.accent}"></div><div class="card-body"><span class="card-kicker">${note.streams.join(" / ")}</span><h3>Grade ${note.grade} ${note.subject}</h3><div class="resource-meta"><span>Draft study guide · sequence unverified</span><span>${note.unitCount} units</span></div><p>${note.description}</p><span class="card-link">Read unit notes →</span></div></article>`
       ).join("");
     }
+    gradeFilter.addEventListener("change", () => { selectedNoteGrade = gradeFilter.value; renderNotes(); });
+    streamFilter.addEventListener("change", () => { selectedNoteStream = streamFilter.value; renderNotes(); });
+    subjectFilter.addEventListener("change", () => { selectedNoteSubject = subjectFilter.value; renderNotes(); });
     renderNotes();
 
     const teachers = [
@@ -965,21 +1170,31 @@
     }
 
     function openNote(grade, subject) {
-      const outline = noteOutlines[subject];
-      const chapterTitles = gradeChapters[grade];
-      const chapters = outline.chapters.map((chapter, index) =>
-        `<article class="reader-chapter"><h4>${index + 1}. ${chapterTitles[index]}: ${chapter[0]}</h4><p>${chapter[1]}</p></article>`
-      ).join("");
-      const terms = outline.terms.map(term => `<li>${term}</li>`).join("");
-      const takeaways = outline.takeaways.map(point => `<li>${point}</li>`).join("");
+      const subjectGuide = studySubjects.find(item => item.name === subject);
+      if (!subjectGuide) return;
+      const unitTitles = subjectGuide.units[0];
+      const unitNotes = subjectGuide.units[1];
+      const units = unitTitles.map((topic, index) => {
+        const [summary, definitions, formulas, example, takeaways] = unitNotes[index];
+        const definitionList = definitions.map(item => `<li>${item}</li>`).join("");
+        const formulaList = formulas.map(item => `<li>${item}</li>`).join("");
+        const takeawayList = takeaways.map(item => `<li>${item}</li>`).join("");
+        return `<article class="reader-chapter">
+          <span class="card-kicker">Unit ${index + 1} · ${gradeUnitStages[grade][index]}</span>
+          <h4>${topic}</h4>
+          <p>${summary}</p>
+          <h5>Key definitions and ideas</h5><ul class="reader-list">${definitionList}</ul>
+          <h5>Formulas and frameworks</h5><ul class="reader-list">${formulaList}</ul>
+          <h5>Practical example</h5><p>${example}</p><p><strong>Grade ${grade} extension:</strong> ${gradeExampleExtensions[grade]}</p>
+          <h5>Key takeaways</h5><ul class="reader-list">${takeawayList}</ul>
+        </article>`;
+      }).join("");
       openReader({
-        kicker: "Ethiopian curriculum study guide",
+        kicker: "Synthesized study guide · Unit order unverified",
         title: `Grade ${grade} ${subject}`,
-        subtitle: "Chapter summaries, key definitions and revision points",
-        content: `<p class="reader-intro"><strong>Grade ${grade} learning focus:</strong> ${gradeFocus[grade]} These notes are a concise study guide; use your teacher's lesson plan and current textbook for the complete syllabus.</p>
-          <h3>Chapter summaries</h3>${chapters}
-          <h3>Key formulas and definitions</h3><ul class="reader-list">${terms}</ul>
-          <h3>Key takeaways</h3><ul class="reader-list">${takeaways}</ul>`
+        subtitle: `${unitTitles.length} draft units · ${subjectGuide.streams.join(" / ")}`,
+        content: `<p class="reader-intro curriculum-notice"><strong>Important:</strong> This is original synthesized revision material, not verified against the current official Ethiopian textbook. Unit titles, order, and the textbook’s final unit may differ. Confirm coverage with your teacher and textbook. <br><strong>Grade ${grade} focus:</strong> ${gradeLearningFocus[grade]}</p>
+          <h3>Unit-by-unit study notes</h3>${units}`
       });
     }
 
@@ -1011,12 +1226,6 @@
         document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
         navLink.classList.add("active");
         document.getElementById("mainNav").classList.remove("open");
-      }
-      const noteGrade = event.target.closest("[data-note-grade]");
-      if (noteGrade) {
-        document.querySelectorAll("[data-note-grade]").forEach(b => b.classList.toggle("active", b === noteGrade));
-        renderNotes(noteGrade.dataset.noteGrade);
-        return;
       }
       const noteOpen = event.target.closest("[data-note-open]");
       if (noteOpen) {
